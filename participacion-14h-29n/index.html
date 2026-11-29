@@ -32,13 +32,13 @@ const f2=v=>v.toFixed(2).replace('.',','),fn=v=>String(Math.round(v)).replace(/\
 const mix=(a,b,u)=>`rgb(${a.map((c,i)=>Math.round(c+(b[i]-c)*u)).join(',')})`;
 const SQ=[[238,242,247],[157,182,208],[70,105,143],[30,53,80]];
 function cP(p){let t=Math.max(0,Math.min(1,(p-36)/(62-36)))*3;const i=Math.min(2,Math.floor(t));return mix(SQ[i],SQ[i+1],t-i)}
-function cD(d){const N=[245,242,236],U=[30,53,80],B=[196,103,43],u=Math.min(1,Math.abs(d)/10);return mix(N,d>=0?U:B,.15+.85*u)}
+function cD(d){const N=[245,242,236],U=[30,53,80],B=[196,103,43],u=Math.min(1,Math.abs(d)/10);return mix(N,d>=0?B:U,.15+.85*u)}
 let mode='p',sel=null;const P={},pr=D.prov,ms=Object.values(D.mun);
 const sv=$('sv');sv.setAttribute('viewBox',`-200 -200 ${D.W+400} ${D.H+400}`);
 Object.entries(D.mun).forEach(([k,m])=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',m.d);p._k=k;sv.appendChild(p);P[k]=p});
 function paint(){Object.entries(P).forEach(([k,p])=>{const m=D.mun[k];p.style.fill=mode==='p'?cP(m.p):cD(m.dv)});
  $('leg').innerHTML=mode==='p'?`<span>36%</span><i style="background:linear-gradient(90deg,${[36,44,53,62].map(cP).join(',')})"></i><span>62%</span>`:`<span>Baja 10 pts</span><i style="background:linear-gradient(90deg,${[-10,-5,0,5,10].map(cD).join(',')})"></i><span>Sube 10 pts</span>`}
-function card(k){const m=D.mun[k];$('card').innerHTML=`<h3>${m.n}</h3><div class="r"><span>14:00 de hoy</span><b>${f2(m.p)}%</b></div><div class="r"><span>14:00 de 2023</span><b>${f2(m.p23)}%</b></div><div class="r"><span>Diferencia</span><b style="color:${m.dv>=0?'#1e3550':'#c4672b'}">${sg(m.dv)} pts</b></div><div class="r"><span>Votantes</span><b>${fn(m.v)}</b></div>`}
+function card(k){const m=D.mun[k];$('card').innerHTML=`<h3>${m.n}</h3><div class="r"><span>14:00 de hoy</span><b>${f2(m.p)}%</b></div><div class="r"><span>14:00 de 2023</span><b>${f2(m.p23)}%</b></div><div class="r"><span>Diferencia</span><b style="color:${m.dv>=0?'#c4672b':'#1e3550'}">${sg(m.dv)} pts</b></div><div class="r"><span>Votantes</span><b>${fn(m.v)}</b></div>`}
 function pick(k){if(sel)P[sel].classList.remove('sel');sel=k;P[k].classList.add('sel');sv.appendChild(P[k]);card(k)}
 sv.onmousemove=e=>{if(e.target._k)card(e.target._k)};sv.onmouseleave=()=>{if(sel)card(sel)};sv.onclick=e=>{if(e.target._k)pick(e.target._k)};
 $('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;[...$('seg').children].forEach(x=>x.classList.toggle('on',x===b));paint()};
