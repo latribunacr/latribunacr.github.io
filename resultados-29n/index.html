@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>El mapa del 29N</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resultados del 29N</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--noche:#1e3550;--az:#46698f;--gris:#f0f3f7;--linea:#dfe5ec;--mute:#5d7188}
@@ -15,13 +15,12 @@ h1{font:800 28px/1.1 'Bricolage Grotesque',Georgia,serif;margin:0 0 12px;letter-
 .card{border:1.5px solid var(--linea);border-radius:14px;padding:14px}
 .card h3{margin:0;font:800 21px/1.1 'Bricolage Grotesque'}.tag{display:inline-block;margin:6px 0 10px;font:800 12px Inter;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:99px;color:#fff}
 .row{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center;margin:7px 0}.row b{font:800 13px Inter}
-.bb{display:grid;gap:3px}.b{position:relative;height:16px;background:var(--gris);border-radius:4px}.b i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}.b span{position:absolute;right:5px;top:0;font:700 11.5px/16px Inter}
-.yr{display:flex;gap:12px;font-size:12px;color:var(--mute);margin-top:8px}.yr span{display:inline-flex;align-items:center;gap:5px}.yr i{width:14px;height:9px;border-radius:2px;display:inline-block}
+.bb{display:grid;gap:3px}.b{position:relative;height:20px;background:var(--gris);border-radius:4px}.b i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}.b span{position:absolute;right:5px;top:0;font:700 12px/20px Inter}
+.vv{font-size:11.5px;color:var(--mute)}.pt{margin-top:10px;padding-top:8px;border-top:1px solid var(--linea);font-size:13.5px}.yr{display:flex;gap:12px;font-size:12px;color:var(--mute);margin-top:8px}.yr span{display:inline-flex;align-items:center;gap:5px}.yr i{width:14px;height:9px;border-radius:2px;display:inline-block}
 .leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:8px 2px 0}.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:13px;height:13px;border-radius:3px;display:inline-block}
 .foot{font-size:12px;color:var(--mute);margin-top:12px}
 @media(max-width:720px){.grid{grid-template-columns:1fr}.side{position:static}h1{font-size:23px}.tabs button{font-size:13.5px}}
 </style></head><body><div class="w"><h1>Quién gana en cada pueblo</h1>
-<div class="tabs" id="tabs"><button data-m="b" class="on">29N 2026</button><button data-m="a">23J 2023</button><button data-m="c">Qué cambia</button></div>
 <div class="grid"><div class="map"><svg id="sv"></svg><div class="leg" id="leg"></div></div>
 <div class="side"><div class="search"><input id="q" placeholder="Busca tu municipio" autocomplete="off"><div class="sug" id="sug"></div></div><div class="card" id="card"></div></div></div>
 <p class="foot">La Tribuna de Ciudad Real. Fuente: Ministerio del Interior. Datos de 2026 provisionales.</p></div>
@@ -39,13 +38,12 @@ function paint(){Object.entries(P).forEach(([k,p])=>{const m=D.mun[k];let col;
  p.style.fill=col});
  $('leg').innerHTML=mode==='c'?`<span><i style="background:${C.PP}"></i>Pasa al PP</span><span><i style="background:${C.PSOE}"></i>Pasa al PSOE</span><span><i style="background:${C.EMP}"></i>Empate</span><span><i style="background:#dde3ea"></i>Repite ganador</span>`:
  `<span><i style="background:${C.PP}"></i>Gana el PP</span><span><i style="background:${C.PSOE}"></i>Gana el PSOE</span>${mode==='b'?`<span><i style="background:${C.EMP}"></i>Empate</span>`:''}<span>Color más intenso, victoria más amplia</span>`}
-function card(k){const m=D.mun[k],w=m.w26,ch=m.w23!==m.w26;
- const tg=ch?(w==='EMP'?`<span class="tag" style="background:${C.EMP}">Del ${L[m.w23]} al empate</span>`:`<span class="tag" style="background:${C[w]}">Del ${L[m.w23]} al ${L[w]}</span>`):`<span class="tag" style="background:${C[w]||C.EMP}">${L[w]} repite</span>`;
- $('card').innerHTML=`<h3>${m.n}</h3>${tg}`+['PP','PSOE','VOX'].map(p=>`<div class="row"><b style="color:${C[p]}">${L[p]}</b><div class="bb"><div class="b"><i style="width:${m.b[p][1]/70*100}%;background:${C[p]}"></i><span>${f2(m.b[p][1])}%</span></div><div class="b"><i style="width:${m.a[p][1]/70*100}%;background:${mix(C[p],.38)}"></i><span>${f2(m.a[p][1])}%</span></div></div></div>`).join('')+
- `<div class="yr"><span><i style="background:var(--noche)"></i>2026</span><span><i style="background:#b9c3cf"></i>2023</span></div>`}
+function card(k){const m=D.mun[k],w=m.w26;
+ const tg=`<span class="tag" style="background:${C[w]||C.EMP}">${w==='EMP'?'Empate':'Gana el '+L[w]}</span>`;
+ $('card').innerHTML=`<h3>${m.n}</h3>${tg}`+['PP','PSOE','VOX'].sort((x,y)=>m.b[y][0]-m.b[x][0]).map(p=>`<div class="row"><b style="color:${C[p]}">${L[p]}</b><div class="bb"><div class="b"><i style="width:${m.b[p][1]/70*100}%;background:${C[p]}"></i><span>${f2(m.b[p][1])}%</span></div><small class="vv">${fn(m.b[p][0])} votos</small></div></div>`).join('')+
+ `<div class="pt">Participación <b>${f2(m.pa)}%</b>${m.cs<100?` · Escrutado ${f2(m.cs)}%`:''}</div>`}
 function pick(k){if(sel)P[sel].classList.remove('sel');sel=k;P[k].classList.add('sel');sv.appendChild(P[k]);card(k)}
 sv.onmousemove=e=>{if(e.target._k)card(e.target._k)};sv.onmouseleave=()=>{if(sel)card(sel)};sv.onclick=e=>{if(e.target._k)pick(e.target._k)};
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;[...$('tabs').children].forEach(x=>x.classList.toggle('on',x===b));paint()};
 const q=$('q'),sug=$('sug'),norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(),ALL=Object.entries(D.mun).map(([k,m])=>[k,m.n]).sort((a,b)=>a[1].localeCompare(b[1],'es'));let hl=0,res=[];
 const draw=()=>{sug.innerHTML=res.map(([k,n],i)=>`<div class="${i===hl?'on':''}" data-k="${k}">${n}</div>`).join('');sug.style.display=res.length?'block':'none'};
 q.oninput=()=>{const t=norm(q.value.trim());res=t?ALL.filter(([,n])=>norm(n).includes(t)).slice(0,8):[];hl=0;draw()};
