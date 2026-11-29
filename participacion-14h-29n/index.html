@@ -11,13 +11,13 @@ h1{font:800 30px/1.08 'Bricolage Grotesque',Georgia,serif;margin:0 0 4px;letter-
 .seg{display:inline-flex;background:var(--gris);border-radius:99px;padding:3px}.seg button{border:0;background:none;font:700 13.5px Inter,sans-serif;color:var(--noche);padding:8px 14px;border-radius:99px;cursor:pointer}.seg button.on{background:var(--noche);color:#fff}
 .search{position:relative;flex:1;min-width:220px;max-width:340px}.search input{width:100%;font:600 14.5px Inter;padding:9px 12px;border:1.5px solid #c7d2de;border-radius:10px;color:var(--noche);outline:none}.search input:focus{border-color:var(--noche)}
 .sug{position:absolute;left:0;right:0;top:100%;margin-top:3px;background:#fff;border:1px solid var(--linea);border-radius:10px;box-shadow:0 8px 20px rgba(30,53,80,.14);z-index:5;display:none;max-height:240px;overflow:auto}.sug div{padding:8px 12px;cursor:pointer;font-weight:600}.sug div:hover,.sug div.on{background:var(--gris)}
-.map{position:relative;background:var(--gris);border-radius:16px;padding:6px}.map svg{display:block;width:100%;height:auto}
+.map{position:relative;background:var(--gris);border-radius:16px;padding:6px;display:grid;grid-template-columns:1fr 230px;gap:8px;align-items:start}.map svg{display:block;width:100%;height:auto}
 .map path{stroke:#fff;stroke-width:.7;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .6s}.map path.sel{stroke:var(--noche);stroke-width:3}
-.card{position:absolute;right:12px;top:12px;background:#fff;border-radius:12px;padding:10px 13px;box-shadow:0 4px 16px rgba(30,53,80,.16);min-width:200px;pointer-events:none}
+.card{background:#fff;border-radius:12px;padding:12px 14px;margin:6px 6px 6px 0;pointer-events:none}
 .card h3{margin:0 0 4px;font:800 17px 'Bricolage Grotesque'}.card .r{display:flex;justify-content:space-between;gap:14px;font-size:13.5px;padding:2px 0}.card .r b{font-weight:800}
 .leg{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);margin:8px 4px 0;flex-wrap:wrap}.leg i{width:160px;height:10px;border-radius:6px;display:block}
 .foot{font-size:12px;color:var(--mute);margin-top:10px}
-@media(max-width:620px){.kpis{grid-template-columns:1fr 1fr}.kpi.main{grid-column:1/-1}.card{position:static;margin-top:8px;box-shadow:none;background:#fff;border:1px solid var(--linea)}.leg i{width:110px}}
+@media(max-width:620px){.kpis{grid-template-columns:1fr 1fr}.kpi.main{grid-column:1/-1}.map{grid-template-columns:1fr}.card{margin:0}.leg i{width:110px}}
 </style></head><body><div class="w"><h1>Participación a las 14:00, pueblo a pueblo</h1><p class="sub">Primer avance de las elecciones generales del 29 de noviembre en la provincia de Ciudad Real</p>
 
 <div class="bar"><div class="seg" id="seg"><button data-m="p" class="on">Participación</button><button data-m="d">Frente a 2023</button></div>
