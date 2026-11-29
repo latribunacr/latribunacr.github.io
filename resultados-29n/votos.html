@@ -1,0 +1,34 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Más votos, mismo reparto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#1e3550;--gris:#f0f3f7;--linea:#dfe5ec;--mute:#5d7188}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--noche);font:15px/1.45 Inter,system-ui,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:14px 14px 18px}
+h1{font:800 28px/1.1 'Bricolage Grotesque',Georgia,serif;margin:0 0 14px;letter-spacing:-.02em}body.emb h1{display:none}
+.it{padding:12px 0 14px;border-bottom:1px solid var(--linea)}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}.hd b{font:800 19px 'Bricolage Grotesque'}.hd em{font-style:normal;font:800 15px Inter}
+.tr{position:relative;height:26px}.tr .ax{position:absolute;left:0;right:0;top:12px;height:2px;background:var(--gris)}
+.tr .ln{position:absolute;top:10px;height:6px;border-radius:3px;opacity:.35;transition:all 1.1s cubic-bezier(.2,.8,.2,1)}
+.tr .d{position:absolute;top:4px;width:18px;height:18px;margin-left:-9px;border-radius:50%;transition:left 1.1s cubic-bezier(.2,.8,.2,1)}.tr .d.a{background:#fff;border:3px solid}
+.nums{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}.nums b{color:var(--noche)}
+.seats{display:grid;grid-template-columns:70px 1fr;gap:8px 10px;align-items:center;margin:18px 0 4px}.seats small{font:700 13px Inter;color:var(--mute)}
+.ss{display:flex;gap:6px}.ss i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 10px Inter;font-style:normal}
+.leg{display:flex;gap:16px;font-size:12.5px;color:var(--mute);margin:10px 0 0}.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:13px;height:13px;border-radius:50%;display:inline-block}
+.foot{font-size:12px;color:var(--mute);margin-top:12px}
+</style></head><body><div class="w"><h1>Más votos, mismo reparto</h1>
+<div id="list"></div>
+<div class="seats"><small>2023</small><div class="ss" id="s23"></div><small>2026</small><div class="ss" id="s26"></div></div>
+<div class="leg"><span><i style="border:3px solid var(--noche);background:#fff"></i>23J 2023</span><span><i style="background:var(--noche)"></i>29N 2026</span></div>
+<p class="foot">La Tribuna de Ciudad Real. Fuente: Ministerio del Interior. Datos de 2026 provisionales.</p></div>
+<script>
+if(/[?&]embed/.test(location.search))document.body.classList.add('emb');
+const R=[['PP','#0556a1',114709,40.53,129861,42.59],['PSOE','#e11318',100102,35.37,100227,32.87],['Vox','#2fa52b',46046,16.27,60018,19.68],['Frente Amplio','#9bbf3a',null,null,7208,2.36],['Sumar','#e5306d',17405,6.15,null,null]];
+const MX=140000,fn=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.'),f2=v=>v.toFixed(2).replace('.',',');
+document.getElementById('list').innerHTML=R.map(([n,c,a,pa,b,pb])=>{const d=a!=null&&b!=null?b-a:null;
+ const em=d==null?(b==null?'Sin candidatura en 2026':'Sin candidatura en 2023'):(d>=0?'+':'−')+fn(Math.abs(d))+' votos';
+ return`<div class="it"><div class="hd"><b style="color:${c}">${n}</b><em style="color:${c}">${em}</em></div><div class="tr"><div class="ax"></div>${a!=null&&b!=null?`<div class="ln" data-l="${Math.min(a,b)/MX*100}" data-w="${Math.abs(b-a)/MX*100}" style="background:${c};left:${a/MX*100}%;width:0"></div>`:''}${a!=null?`<div class="d a" style="border-color:${c};left:${a/MX*100}%"></div>`:''}${b!=null?`<div class="d b" data-x="${b/MX*100}" style="background:${c};left:${(a??0)/MX*100}%"></div>`:''}</div>
+ <div class="nums"><span>${a!=null?`2023: <b>${fn(a)}</b> (${f2(pa)}%)`:''}</span><span>${b!=null?`2026: <b>${fn(b)}</b> (${f2(pb)}%)`:''}</span></div></div>`}).join('');
+requestAnimationFrame(()=>setTimeout(()=>{document.querySelectorAll('.d.b').forEach(d=>d.style.left=d.dataset.x+'%');document.querySelectorAll('.ln').forEach(l=>{l.style.left=l.dataset.l+'%';l.style.width=l.dataset.w+'%'})},150));
+const S=[['PP','#0556a1'],['PP','#0556a1'],['PSOE','#e11318'],['PSOE','#e11318'],['VOX','#2fa52b']];
+['s23','s26'].forEach(id=>document.getElementById(id).innerHTML=S.map(([n,c])=>`<i style="background:${c}">${n}</i>`).join(''));
+</script></body></html>
