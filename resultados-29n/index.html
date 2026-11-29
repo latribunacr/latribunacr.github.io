@@ -10,9 +10,9 @@ h1{font:800 28px/1.1 'Bricolage Grotesque',Georgia,serif;margin:0 0 12px;letter-
 .grid{display:grid;grid-template-columns:1fr 290px;gap:14px;align-items:start}
 .map svg{display:block;width:100%;height:auto}.map path{stroke:#fff;stroke-width:.8;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .5s}.map path.sel{stroke:var(--noche);stroke-width:3}
 .side{position:sticky;top:8px}
-.search{position:relative;margin-bottom:10px}.search input{width:100%;font:600 14.5px Inter;padding:10px 12px;border:1.5px solid #c7d2de;border-radius:10px;color:var(--noche);outline:none}
+.search{position:relative;margin-bottom:10px;max-width:420px}.search input{width:100%;font:600 14.5px Inter;padding:10px 12px;border:1.5px solid #c7d2de;border-radius:10px;color:var(--noche);outline:none}
 .sug{position:absolute;left:0;right:0;top:100%;margin-top:3px;background:#fff;border:1px solid var(--linea);border-radius:10px;box-shadow:0 8px 20px rgba(30,53,80,.14);z-index:5;display:none;max-height:240px;overflow:auto}.sug div{padding:8px 12px;cursor:pointer;font-weight:600}.sug div.on,.sug div:hover{background:var(--gris)}
-.card{border:1.5px solid var(--linea);border-radius:14px;padding:14px}
+.card{border:1.5px solid var(--linea);border-radius:14px;padding:14px;margin-top:12px}.rows{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}@media(max-width:560px){.rows{grid-template-columns:1fr}}.hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}.hd .tag{margin:0}
 .card h3{margin:0;font:800 21px/1.1 'Bricolage Grotesque'}.tag{display:inline-block;margin:6px 0 10px;font:800 12px Inter;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:99px;color:#fff}
 .row{display:grid;grid-template-columns:84px 1fr 52px;gap:8px;align-items:center;margin:5px 0}.row b{font:800 12.5px/1.15 Inter}
 .bb{display:grid;gap:3px}.b{position:relative;height:20px;background:var(--gris);border-radius:4px}.b i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}.b span{position:absolute;right:5px;top:0;font:700 12px/20px Inter}
@@ -21,8 +21,9 @@ h1{font:800 28px/1.1 'Bricolage Grotesque',Georgia,serif;margin:0 0 12px;letter-
 .foot{font-size:12px;color:var(--mute);margin-top:12px}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.side{order:-1}.side{position:static}h1{font-size:23px}.tabs button{font-size:13.5px}}
 </style></head><body><div class="w"><h1>Quién gana en cada pueblo</h1>
-<div class="grid"><div class="map"><svg id="sv"></svg><div class="leg" id="leg"></div></div>
-<div class="side"><div class="search"><input id="q" placeholder="Busca tu municipio o toca el mapa" autocomplete="off"><div class="sug" id="sug"></div></div><div class="card" id="card"></div></div></div>
+<div class="search"><input id="q" placeholder="Busca tu municipio o toca el mapa" autocomplete="off"><div class="sug" id="sug"></div></div>
+<div class="map"><svg id="sv"></svg><div class="leg" id="leg"></div></div>
+<div class="card" id="card"></div>
 <p class="foot">La Tribuna de Ciudad Real. Fuente: Ministerio del Interior. Datos de 2026 provisionales.</p></div>
 <script>
 if(/[?&]embed/.test(location.search))document.body.classList.add('emb');
@@ -40,7 +41,7 @@ function paint(){Object.entries(P).forEach(([k,p])=>{const m=D.mun[k];let col;
  `<span><i style="background:${C.PP}"></i>Gana el PP</span><span><i style="background:${C.PSOE}"></i>Gana el PSOE</span>${mode==='b'?`<span><i style="background:${C.EMP}"></i>Empate</span>`:''}<span>Color más intenso, victoria más amplia</span>`}
 function card(k){const m=D.mun[k],w=m.w26;
  const tg=`<span class="tag" style="background:${C[w]||C.EMP}">${w==='EMP'?'Empate':'Gana el '+L[w]}</span>`;
- $('card').innerHTML=`<h3>${m.n}</h3>${tg}`+Object.keys(m.b).sort((x,y)=>m.b[y][0]-m.b[x][0]).map(p=>`<div class="row"><b style="color:${C[p]}">${L[p]}</b><div class="b"><i style="width:${m.b[p][1]/100*100}%;background:${C[p]}"></i><span>${f2(m.b[p][1])}%</span></div><small class="vv">${fn(m.b[p][0])}</small></div>`).join('')+
+ $('card').innerHTML=`<div class="hd"><h3>${m.n}</h3>${tg}</div><div class="rows">`+Object.keys(m.b).sort((x,y)=>m.b[y][0]-m.b[x][0]).map(p=>`<div class="row"><b style="color:${C[p]}">${L[p]}</b><div class="b"><i style="width:${m.b[p][1]/100*100}%;background:${C[p]}"></i><span>${f2(m.b[p][1])}%</span></div><small class="vv">${fn(m.b[p][0])}</small></div>`).join('')+'</div>'+
  `<div class="pt">En blanco <b>${fn(m.bl[0])}</b> (${f2(m.bl[1])}%) · Participación <b>${f2(m.pa)}%</b></div>`}
 function pick(k){if(sel)P[sel].classList.remove('sel');sel=k;P[k].classList.add('sel');sv.appendChild(P[k]);card(k)}
 sv.onmousemove=e=>{if(e.target._k)card(e.target._k)};sv.onmouseleave=()=>{if(sel)card(sel)};sv.onclick=e=>{if(e.target._k)pick(e.target._k)};
