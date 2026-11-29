@@ -2,7 +2,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--noche:#1e3550;--az:#46698f;--gris:#f0f3f7;--linea:#dfe5ec;--mute:#5d7188}
-*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--noche);font:15px/1.45 Inter,system-ui,sans-serif}
+*{box-sizing:border-box}html,body{overflow:hidden}body{margin:0;background:#fff;color:var(--noche);font:15px/1.45 Inter,system-ui,sans-serif}
 .w{max-width:980px;margin:0 auto;padding:14px 14px 18px}
 h1{font:800 28px/1.1 'Bricolage Grotesque',Georgia,serif;margin:0 0 12px;letter-spacing:-.02em}body.emb h1{display:none}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--noche);border-radius:12px;overflow:hidden;margin:0 0 12px}
@@ -51,5 +51,5 @@ q.onkeydown=e=>{if(e.key==='ArrowDown'){hl=Math.min(res.length-1,hl+1);draw();e.
 sug.onclick=e=>{const d=e.target.closest('[data-k]');if(d){q.value=D.mun[d.dataset.k].n;pick(d.dataset.k);res=[];draw()}};
 document.addEventListener('click',e=>{if(!e.target.closest('.search')){res=[];draw()}});
 paint();pick('13005');
-function alto(){try{parent.postMessage({tribunaAlto:document.documentElement.scrollHeight,id:'resultados29n'},'*')}catch(e){}}alto();addEventListener('resize',alto);new ResizeObserver(alto).observe(document.body);
+function alto(){try{parent.postMessage({tribunaAlto:Math.ceil(document.querySelector('.w').getBoundingClientRect().height),id:'resultados29n'},'*')}catch(e){}}alto();addEventListener('resize',alto);new ResizeObserver(alto).observe(document.body);
 </script></body></html>
