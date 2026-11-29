@@ -24,14 +24,14 @@ h1{font:800 28px/1.1 'Bricolage Grotesque',Georgia,serif;margin:0 0 14px;letter-
 <p class="foot">La Tribuna de Ciudad Real. Fuente: Ministerio del Interior. Datos de 2026 provisionales.</p></div>
 <script>
 if(/[?&]embed/.test(location.search))document.body.classList.add('emb');
-const R=[['PP','#0556a1',114709,40.53,130539,42.6],['PSOE','#e11318',100102,35.37,100734,32.87],['Vox','#2fa52b',46046,16.27,60283,19.67],['Sumar → Frente Amplio','#c2387a',17405,6.15,7241,2.36,'Sumar 2023','Frente Amplio 2026']];
+const R=[['PP','#0556a1',114709,40.53,130827,42.62],['PSOE','#e11318',100102,35.37,100872,32.86],['Vox','#2fa52b',46046,16.27,60371,19.66],['Sumar → Frente Amplio','#c2387a',17405,6.15,7259,2.36,'Sumar 2023','Frente Amplio 2026']];
 const MX=140000,fn=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.'),f2=v=>v.toFixed(2).replace('.',',');
 document.getElementById('list').innerHTML=R.map(([n,c,a,pa,b,pb,la,lb])=>{const d=a!=null&&b!=null?b-a:null;
  const em=d==null?(b==null?'Sin candidatura en 2026':'Sin candidatura en 2023'):(d>=0?'+':'−')+fn(Math.abs(d))+' votos';
  return`<div class="it"><div class="hd"><b style="color:${c}">${n}</b><em style="color:${c}">${em}</em></div><div class="tr"><div class="ax"></div>${a!=null&&b!=null?`<div class="ln" data-l="${Math.min(a,b)/MX*100}" data-w="${Math.abs(b-a)/MX*100}" style="background:${c};left:${a/MX*100}%;width:0"></div>`:''}${a!=null?`<div class="d a" style="border-color:${c};left:${a/MX*100}%"></div>`:''}${b!=null?`<div class="d b" data-x="${b/MX*100}" style="background:${c};left:${(a??0)/MX*100}%"></div>`:''}</div>
  <div class="nums"><span>${a!=null?`${la||'2023'}: <b>${fn(a)}</b> (${f2(pa)}%)`:''}</span><span>${b!=null?`${lb||'2026'}: <b>${fn(b)}</b> (${f2(pb)}%)`:''}</span></div></div>`}).join('');
 requestAnimationFrame(()=>setTimeout(()=>{document.querySelectorAll('.d.b').forEach(d=>d.style.left=d.dataset.x+'%');document.querySelectorAll('.ln').forEach(l=>{l.style.left=l.dataset.l+'%';l.style.width=l.dataset.w+'%'})},150));
-const O=[['Frente Obrero',447,0.15,1341,0.43],['Podemos',null,null,974,0.31],['PACMA',1319,0.46,null,null],['PUM+J',365,0.12,null,null],['Recortes Cero',233,0.08,null,null]];
+const O=[['Frente Obrero',447,0.15,1342,0.43],['Podemos',null,null,975,0.31],['PACMA',1319,0.46,null,null],['PUM+J',365,0.12,null,null],['Recortes Cero',233,0.08,null,null]];
 document.getElementById('ot').innerHTML='<tr><th></th><th>2023</th><th>2026</th></tr>'+O.map(([n,a,pa,b,pb])=>`<tr><td>${n}</td>${a!=null?`<td>${fn(a)} <span style="color:var(--mute)">(${f2(pa)}%)</span></td>`:'<td class="sc">No se presentó</td>'}${b!=null?`<td>${fn(b)} <span style="color:var(--mute)">(${f2(pb)}%)</span></td>`:'<td class="sc">No se presenta</td>'}</tr>`).join('');
 const S=[['PP','#0556a1'],['PP','#0556a1'],['PSOE','#e11318'],['PSOE','#e11318'],['VOX','#2fa52b']];
 ['s23','s26'].forEach(id=>document.getElementById(id).innerHTML=S.map(([n,c])=>`<i style="background:${c}">${n}</i>`).join(''));
