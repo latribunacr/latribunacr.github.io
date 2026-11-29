@@ -19,7 +19,7 @@ h1{font:800 30px/1.08 'Bricolage Grotesque',Georgia,serif;margin:0 0 4px;letter-
 .foot{font-size:12px;color:var(--mute);margin-top:10px}
 @media(max-width:620px){.kpis{grid-template-columns:1fr 1fr}.kpi.main{grid-column:1/-1}.card{position:static;margin-top:8px;box-shadow:none;background:#fff;border:1px solid var(--linea)}.leg i{width:110px}}
 </style></head><body><div class="w"><h1>Participación a las 14:00, pueblo a pueblo</h1><p class="sub">Primer avance de las elecciones generales del 29 de noviembre en la provincia de Ciudad Real</p>
-<div class="kpis"><div class="kpi main"><small>Provincia · 14:00</small><b id="k1"></b><span id="k1s"></span></div><div class="kpi"><small>Frente a 2023</small><b id="k2"></b><span>misma hora</span></div><div class="kpi"><small>Pueblos</small><b id="k3"></b><span id="k3s"></span></div></div>
+
 <div class="bar"><div class="seg" id="seg"><button data-m="p" class="on">Participación</button><button data-m="d">Frente a 2023</button></div>
 <div class="search"><input id="q" placeholder="Busca tu municipio" autocomplete="off"><div class="sug" id="sug"></div></div></div>
 <div class="map"><svg id="sv"></svg><div class="card" id="card"></div></div>
@@ -34,8 +34,6 @@ const SQ=[[238,242,247],[157,182,208],[70,105,143],[30,53,80]];
 function cP(p){let t=Math.max(0,Math.min(1,(p-36)/(62-36)))*3;const i=Math.min(2,Math.floor(t));return mix(SQ[i],SQ[i+1],t-i)}
 function cD(d){const N=[245,242,236],U=[30,53,80],B=[196,103,43],u=Math.min(1,Math.abs(d)/10);return mix(N,d>=0?U:B,.15+.85*u)}
 let mode='p',sel=null;const P={},pr=D.prov,ms=Object.values(D.mun);
-$('k1').textContent=f2(pr.p)+'%';$('k1s').textContent=fn(pr.v)+' votantes';$('k2').textContent=sg(pr.p-pr.p23)+' pts';
-const up=ms.filter(m=>m.dv>0).length;$('k3').textContent=up+' suben';$('k3s').textContent=(ms.length-up)+' bajan respecto a 2023';
 const sv=$('sv');sv.setAttribute('viewBox',`-200 -200 ${D.W+400} ${D.H+400}`);
 Object.entries(D.mun).forEach(([k,m])=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',m.d);p._k=k;sv.appendChild(p);P[k]=p});
 function paint(){Object.entries(P).forEach(([k,p])=>{const m=D.mun[k];p.style.fill=mode==='p'?cP(m.p):cD(m.dv)});
