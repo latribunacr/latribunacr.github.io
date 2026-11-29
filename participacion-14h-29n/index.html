@@ -11,9 +11,9 @@ h1{font:800 30px/1.08 'Bricolage Grotesque',Georgia,serif;margin:0 0 4px;letter-
 .seg{display:inline-flex;background:var(--gris);border-radius:99px;padding:3px}.seg button{border:0;background:none;font:700 13.5px Inter,sans-serif;color:var(--noche);padding:8px 14px;border-radius:99px;cursor:pointer}.seg button.on{background:var(--noche);color:#fff}
 .search{position:relative;flex:1;min-width:220px;max-width:340px}.search input{width:100%;font:600 14.5px Inter;padding:9px 12px;border:1.5px solid #c7d2de;border-radius:10px;color:var(--noche);outline:none}.search input:focus{border-color:var(--noche)}
 .sug{position:absolute;left:0;right:0;top:100%;margin-top:3px;background:#fff;border:1px solid var(--linea);border-radius:10px;box-shadow:0 8px 20px rgba(30,53,80,.14);z-index:5;display:none;max-height:240px;overflow:auto}.sug div{padding:8px 12px;cursor:pointer;font-weight:600}.sug div:hover,.sug div.on{background:var(--gris)}
-.map{position:relative;background:var(--gris);border-radius:16px;padding:6px;display:grid;grid-template-columns:1fr 230px;gap:8px;align-items:start}.map svg{display:block;width:100%;height:auto}
+.map{position:relative;background:var(--gris);border-radius:16px;padding:6px;display:grid;grid-template-columns:1fr;gap:6px}.map svg{display:block;width:100%;height:auto}
 .map path{stroke:#fff;stroke-width:.7;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .6s}.map path.sel{stroke:var(--noche);stroke-width:3}
-.card{background:#fff;border-radius:12px;padding:12px 14px;margin:6px 6px 6px 0;pointer-events:none}
+.card{background:#fff;border-radius:12px;padding:10px 14px;margin:0 4px 4px;pointer-events:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}.card h3{flex:1 0 100%}.card .r{flex-direction:column;gap:0!important;padding:0!important}.card .r span{font-size:12px;color:var(--mute)}.card .r b{font-size:17px}
 .card h3{margin:0 0 4px;font:800 17px 'Bricolage Grotesque'}.card .r{display:flex;justify-content:space-between;gap:14px;font-size:13.5px;padding:2px 0}.card .r b{font-weight:800}
 .leg{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);margin:8px 4px 0;flex-wrap:wrap}.leg i{width:160px;height:10px;border-radius:6px;display:block}
 .foot{font-size:12px;color:var(--mute);margin-top:10px}
@@ -35,7 +35,7 @@ const SC={h14:{lo:36,hi:62,d:10},h18:{lo:58,hi:82,d:20}};let H='h18';
 function cP(p){const lo=SC[H].lo,hi=SC[H].hi;let t=Math.max(0,Math.min(1,(p-lo)/(hi-lo)))*3;const i=Math.min(2,Math.floor(t));return mix(SQ[i],SQ[i+1],t-i)}
 function cD(d){const N=[245,242,236],U=[30,53,80],B=[196,103,43],u=Math.min(1,Math.abs(d)/SC[H].d);return mix(N,d>=0?B:U,.15+.85*u)}
 let mode='p',sel=null;const P={},pr=D.prov,ms=Object.values(D.mun);
-const sv=$('sv');sv.setAttribute('viewBox',`-200 -200 ${D.W+400} ${D.H+400}`);
+const sv=$('sv');sv.setAttribute('viewBox',`-60 -60 ${D.W+120} ${D.H+120}`);
 Object.entries(D.mun).forEach(([k,m])=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',m.d);p._k=k;sv.appendChild(p);P[k]=p});
 function paint(){Object.entries(P).forEach(([k,p])=>{const m=D.mun[k][H];p.style.fill=mode==='p'?cP(m.p):cD(m.dv)});
  const s=SC[H];$('leg').innerHTML=mode==='p'?`<span>${s.lo}%</span><i style="background:linear-gradient(90deg,${[0,1/3,2/3,1].map(f=>cP(s.lo+f*(s.hi-s.lo))).join(',')})"></i><span>${s.hi}%</span>`:`<span>Baja ${s.d} pts</span><i style="background:linear-gradient(90deg,${[-1,-.5,0,.5,1].map(f=>cD(f*s.d)).join(',')})"></i><span>Sube ${s.d} pts</span>`}
