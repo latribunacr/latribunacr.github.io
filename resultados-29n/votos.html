@@ -14,9 +14,11 @@ h1{font:800 28px/1.1 'Bricolage Grotesque',Georgia,serif;margin:0 0 14px;letter-
 .seats{display:grid;grid-template-columns:70px 1fr;gap:8px 10px;align-items:center;margin:18px 0 4px}.seats small{font:700 13px Inter;color:var(--mute)}
 .ss{display:flex;gap:6px}.ss i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 10px Inter;font-style:normal}
 .leg{display:flex;gap:16px;font-size:12.5px;color:var(--mute);margin:10px 0 0}.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:13px;height:13px;border-radius:50%;display:inline-block}
+.ot{margin-top:16px}.ot h2{font:800 17px 'Bricolage Grotesque';margin:0 0 6px}.ot table{width:100%;border-collapse:collapse;font-size:14px}.ot th{font:700 11.5px Inter;color:var(--mute);text-align:right;padding:4px 6px;border-bottom:1.5px solid var(--linea)}.ot th:first-child,.ot td:first-child{text-align:left}.ot td{padding:7px 6px;border-bottom:1px solid var(--linea);text-align:right}.ot td:first-child{font-weight:700}.ot td.sc{color:var(--mute);font-size:12.5px}
 .foot{font-size:12px;color:var(--mute);margin-top:12px}
 </style></head><body><div class="w"><h1>Más votos, mismo reparto</h1>
 <div id="list"></div>
+<div class="ot"><h2>Resto de candidaturas</h2><table id="ot"></table></div>
 <div class="seats"><small>2023</small><div class="ss" id="s23"></div><small>2026</small><div class="ss" id="s26"></div></div>
 <div class="leg"><span><i style="border:3px solid var(--noche);background:#fff"></i>23J 2023</span><span><i style="background:var(--noche)"></i>29N 2026</span></div>
 <p class="foot">La Tribuna de Ciudad Real. Fuente: Ministerio del Interior. Datos de 2026 provisionales.</p></div>
@@ -29,6 +31,8 @@ document.getElementById('list').innerHTML=R.map(([n,c,a,pa,b,pb,la,lb])=>{const 
  return`<div class="it"><div class="hd"><b style="color:${c}">${n}</b><em style="color:${c}">${em}</em></div><div class="tr"><div class="ax"></div>${a!=null&&b!=null?`<div class="ln" data-l="${Math.min(a,b)/MX*100}" data-w="${Math.abs(b-a)/MX*100}" style="background:${c};left:${a/MX*100}%;width:0"></div>`:''}${a!=null?`<div class="d a" style="border-color:${c};left:${a/MX*100}%"></div>`:''}${b!=null?`<div class="d b" data-x="${b/MX*100}" style="background:${c};left:${(a??0)/MX*100}%"></div>`:''}</div>
  <div class="nums"><span>${a!=null?`${la||'2023'}: <b>${fn(a)}</b> (${f2(pa)}%)`:''}</span><span>${b!=null?`${lb||'2026'}: <b>${fn(b)}</b> (${f2(pb)}%)`:''}</span></div></div>`}).join('');
 requestAnimationFrame(()=>setTimeout(()=>{document.querySelectorAll('.d.b').forEach(d=>d.style.left=d.dataset.x+'%');document.querySelectorAll('.ln').forEach(l=>{l.style.left=l.dataset.l+'%';l.style.width=l.dataset.w+'%'})},150));
+const O=[['Frente Obrero',447,0.15,1341,0.43],['Podemos',null,null,974,0.31],['PACMA',1319,0.46,null,null],['PUM+J',365,0.12,null,null],['Recortes Cero',233,0.08,null,null]];
+document.getElementById('ot').innerHTML='<tr><th></th><th>2023</th><th>2026</th></tr>'+O.map(([n,a,pa,b,pb])=>`<tr><td>${n}</td>${a!=null?`<td>${fn(a)} <span style="color:var(--mute)">(${f2(pa)}%)</span></td>`:'<td class="sc">No se presentó</td>'}${b!=null?`<td>${fn(b)} <span style="color:var(--mute)">(${f2(pb)}%)</span></td>`:'<td class="sc">No se presenta</td>'}</tr>`).join('');
 const S=[['PP','#0556a1'],['PP','#0556a1'],['PSOE','#e11318'],['PSOE','#e11318'],['VOX','#2fa52b']];
 ['s23','s26'].forEach(id=>document.getElementById(id).innerHTML=S.map(([n,c])=>`<i style="background:${c}">${n}</i>`).join(''));
 </script></body></html>
