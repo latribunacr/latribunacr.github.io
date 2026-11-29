@@ -60,7 +60,7 @@ h2{font:800 clamp(24px,4.6vw,34px)/1.1 'Bricolage Grotesque',Georgia,serif;lette
 
 <section class="blk" id="b5"><div class="txt"><p class="k">Ciudad Real capital</p><h2>Los dos barrios que nunca han fallado</h2>
 <p>Si se baja al detalle de las secciones censales, sí aparece el espejo perfecto. Desde 1982, primer año con resultados por sección, solo dos zonas de toda la provincia han votado siempre lo mismo que España, y las dos están en la capital: catorce generales, catorce aciertos.</p>
-<p>Una es la del entorno de la calle Madrid, Islas Canarias, Nuestra Señora de los Ángeles y la ronda de Granada. La otra, la de las calles con nombres de ríos: Azuer, Bullaque, Guadalmez, Jabalón o Záncara. En 2008, esta última acertó por dos votos: 181 para el PSOE y 179 para el PP.</p></div>
+<p>Una está en el barrio de Larache, en la zona de la calle Madrid, Islas Canarias, Nuestra Señora de los Ángeles y la ronda de Granada. La otra, en el de Puerta de Santa María, en torno a las calles Azuer, Bullaque, Guadalmez, Jabalón o Záncara. Ninguna abarca el barrio entero: son las secciones censales que reúnen esas calles. En 2008, la de Puerta de Santa María acertó por dos votos: 181 para el PSOE y 179 para el PP.</p></div>
 <div class="panel map"><svg id="mc"></svg></div>
 <div class="two" id="two"></div></section>
 
@@ -104,15 +104,15 @@ const DU=[['2004','acertó por 11 votos',[['PSOE',443],['PP',432]]],['2023','ace
 $('duels').innerHTML=DU.map(([y,t,b])=>`<div class="duel"><h4>${y}<span>${t}</span></h4>${b.map(([n,v])=>`<div class="bar"><span style="color:${PC[n]}">${n}</span><i data-w="${v/450*100}" style="background:${PC[n]}"></i><em>${v}</em></div>`).join('')}</div>`).join('');
 $('b4')._on=()=>{count($('c1'),423,1500);count($('c2'),422,1500);document.querySelectorAll('.bar i').forEach((i,j)=>setTimeout(()=>i.style.width=i.dataset.w+'%',600+j*120))};
 // capital
-(function(){const sv=$('mc'),[x,y,w,h]=D.cap.vb;sv.setAttribute('viewBox',`${x-w*.08} ${y-h*.06} ${w*1.16} ${h*1.12}`);const HL={'1303402007':'Calles de los ríos','1303401005':'Calle Madrid · Islas Canarias'};const P=[];
+(function(){const sv=$('mc'),[x,y,w,h]=D.cap.vb;sv.setAttribute('viewBox',`${x-w*.08} ${y-h*.06} ${w*1.16} ${h*1.12}`);const HL={'1303402007':'Puerta de Santa María','1303401005':'Larache'};const P=[];
  Object.entries(D.cap.p).forEach(([k,d])=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p._k=k;sv.appendChild(p);P.push(p)});
  let bx=null;P.filter(p=>HL[p._k]).forEach(p=>{const b=p.getBBox();bx=bx?{x1:Math.min(bx.x1,b.x),y1:Math.min(bx.y1,b.y),x2:Math.max(bx.x2,b.x+b.width),y2:Math.max(bx.y2,b.y+b.height)}:{x1:b.x,y1:b.y,x2:b.x+b.width,y2:b.y+b.height}});
  let cw=bx.x2-bx.x1,ch=bx.y2-bx.y1,cx=(bx.x1+bx.x2)/2,cy=(bx.y1+bx.y2)/2,W2=Math.max(cw*1.5,ch*1.5*1.35),H2=W2/1.35;sv.setAttribute('viewBox',`${cx-W2/2} ${cy-H2/2} ${W2} ${H2}`);
  const lbl=(k,txt)=>{const b=P.find(p=>p._k===k).getBBox(),t=document.createElementNS(NS,'text');t.setAttribute('x',b.x+b.width/2);t.setAttribute('y',b.y-W2*.012);t.setAttribute('text-anchor','middle');t.setAttribute('style',`font-size:${W2*.03}px;stroke-width:${W2*.008}px`);t.textContent=txt;sv.appendChild(t);return t};
- sv._lb=()=>{lbl('1303402007','Calles de los ríos');lbl('1303401005','Calle Madrid')};
+ sv._lb=()=>{lbl('1303402007','Puerta de Santa María');lbl('1303401005','Larache')};
  const tip=$('tip');sv.onmousemove=e=>{const p=e.target;if(!p._k){tip.style.opacity=0;return}tip.innerHTML=HL[p._k]?`<b>${HL[p._k]}</b><br>14 de 14 generales iguales que España`:`Distrito ${+p._k.slice(5,7)}, sección ${+p._k.slice(7)}`;tip.style.left=Math.min(innerWidth-250,e.clientX+12)+'px';tip.style.top=(e.clientY+12)+'px';tip.style.opacity=1};sv.onmouseleave=()=>tip.style.opacity=0;
  $('b5')._on=()=>{P.forEach(p=>{if(HL[p._k]){p.style.fill='#1e3550';sv.appendChild(p)}else p.style.fill='#c9d3de'});sv._lb()};
  const Y14=D.Y.slice(2),NW14=D.nw.slice(2);
- $('two').innerHTML=[['034|02|007','Calles de los ríos','Azuer, Bullaque, Guadalmez, Jabalón, Záncara, Sorolla. En 2008 acertó por 2 votos.'],['034|01|005','Calle Madrid e Islas Canarias','Nuestra Señora de los Ángeles, ronda de Granada, Cantabria. En 2023 acertó por 17 votos.']].map(([k,n,t])=>`<div class="bc"><h4>${n}</h4><p>${t}</p><div data-k="${k}"></div><div class="yrs" style="--n:14">${Y14.map(y=>`<span>${ys(y)}</span>`).join('')}</div></div>`).join('');
+ $('two').innerHTML=[['034|02|007','Puerta de Santa María','Zona de Azuer, Bullaque, Guadalmez, Jabalón, Záncara y Sorolla. En 2008 acertó por 2 votos.'],['034|01|005','Larache','Zona de la calle Madrid, Islas Canarias, Nuestra Señora de los Ángeles y la ronda de Granada. En 2023 acertó por 17 votos.']].map(([k,n,t])=>`<div class="bc"><h4>${n}</h4><p>${t}</p><div data-k="${k}"></div><div class="yrs" style="--n:14">${Y14.map(y=>`<span>${ys(y)}</span>`).join('')}</div></div>`).join('');
  document.querySelectorAll('.bc [data-k]').forEach(el=>el.append(strip(null,D.capw[el.dataset.k],NW14,0,14)));})();
 </script></body></html>
