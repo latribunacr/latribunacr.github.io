@@ -33,6 +33,7 @@ h2{font:800 clamp(24px,4.6vw,34px)/1.1 'Bricolage Grotesque',Georgia,serif;lette
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.bc{border:2px solid var(--noche);border-radius:16px;padding:14px 16px}.bc h4{margin:0 0 4px;font:800 20px 'Bricolage Grotesque'}.bc p{margin:0 0 10px;font-size:14px;color:var(--mute)}.bc .strip,.bc .yrs{grid-template-columns:repeat(14,1fr);gap:3px}
 .end{text-align:center}.end .txt{text-align:left}
 @media(max-width:600px){.strip,.yrs{grid-template-columns:74px repeat(var(--n),1fr);gap:2px}.strip .lb{font-size:11px;padding-right:5px}.yrs{font-size:8px}.sq{border-radius:2px}.sq.x::after{inset:-3px;border-width:2px;border-radius:4px}body{font-size:16px}.duels,.two{grid-template-columns:1fr}.big{grid-template-columns:1fr 1fr}.big div:last-child{grid-column:1/-1}}
+#mg{display:block;width:100%;height:auto}#mg text{font:600 11px Inter;fill:#5d7188}#mg .ln{fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:2000;stroke-dashoffset:2000;transition:stroke-dashoffset 2.4s ease}.in #mg .ln{stroke-dashoffset:0}
 </style></head><body>
 <section class="blk hero" id="b0"><p class="k">Noche electoral · 29N</p><h1>¿Qué pueblo de Ciudad Real vota como España?</h1>
 <div class="txt"><p>Esta noche, hasta que termine el recuento en todo el país, habrá quien busque una pista antes de tiempo. ¿Existe en la provincia un pueblo, o un barrio, que siempre vote lo mismo que España? La respuesta está en los resultados de los 102 municipios en las dieciséis elecciones generales celebradas desde 1977.</p>
@@ -45,16 +46,28 @@ h2{font:800 clamp(24px,4.6vw,34px)/1.1 'Bricolage Grotesque',Georgia,serif;lette
 
 
 
+<section class="blk" id="bm"><div class="txt"><p class="k">El mapa del parecido</p><h2>Dónde se vota más como España</h2>
+<p>Cuanto más oscuro, más veces ha coincidido el pueblo con el ganador en el conjunto del país. Los que más se parecen no están en una sola zona: se reparten por distintos puntos de la provincia.</p></div>
+<div class="panel map"><svg id="mh"></svg></div><div class="leg"><span><i style="background:#e4e9ef"></i>Menos coincidencias</span><span><i style="background:#7f93a8"></i></span><span><i style="background:#1e3550"></i>Quince de dieciséis</span></div></section>
+
 <section class="blk" id="b3"><div class="txt"><p class="k">Los siete que más se parecen</p><h2>Quince de dieciséis</h2>
 <p>Ningún pueblo ha coincidido con España en todas las generales, pero siete se quedan muy cerca: en quince de las dieciséis ha ganado en ellos el mismo partido que en el conjunto del país.</p></div>
 <div class="seven" id="seven"></div></section>
 
 
 
+<section class="blk" id="bp"><div class="txt"><p class="k">Por la mínima</p><h2>Coincidir por un puñado de votos</h2>
+<p>Estos pueblos no se parecen a España porque arrase un partido. Muchas veces el ganador sale por muy poco, igual que en el conjunto del país. En San Carlos del Valle, el PP fue el más votado en 2023 por dos papeletas, y en 2004 el PSOE ganó por once.</p></div>
+<div class="duels" id="duels"></div></section>
+
+<section class="blk" id="bg"><div class="txt"><p class="k">No solo quién gana</p><h2>Manzanares, el que mejor copia la distancia</h2>
+<p>Si en lugar de mirar quién gana se mira por cuánto, el municipio que mejor reproduce la diferencia entre PP y PSOE en España es Manzanares. Desde 1982 se ha separado de ella unos tres puntos de media. Le siguen Socuéllamos y San Carlos del Valle.</p></div>
+<div class="panel"><svg id="mg" viewBox="0 0 700 330"></svg></div><div class="leg"><span><i style="background:#1e3550"></i>España</span><span><i style="background:#46698f"></i>Manzanares</span><span><i style="background:#b7c3d0"></i>San Carlos del Valle</span></div></section>
+
 <section class="blk" id="b5"><div class="txt"><p class="k">Ciudad Real capital</p><h2>Los dos barrios que siempre han votado como España</h2>
 <p>Al bajar a los barrios sí aparece el espejo exacto. Desde 1982, solo dos zonas de toda la provincia han votado siempre lo mismo que España, y las dos están en la capital.</p>
-<p>Una está en Larache, en la zona de la calle Madrid y la ronda de Granada. La otra, en Puerta de Santa María, en torno a las calles Azuer, Bullaque y Jabalón.</p></div>
-<div class="panel map"><svg id="mc"></svg></div>
+<p>Una está en Larache, en la zona de la calle Madrid y la ronda de Granada. La otra, en Puerta de Santa María, en torno a las calles Azuer, Bullaque y Jabalón. Catorce generales y catorce veces el mismo ganador que España, a veces por muy poco: en 2008, en Puerta de Santa María, el PSOE se impuso por 181 votos a 179.</p></div>
+<div class="panel map"><svg id="mc"></svg></div><div class="two" id="two"></div>
 </section>
 
 <section class="blk end" id="b6"><p class="k">Esta noche</p><h2>Dónde mirar</h2>
@@ -84,6 +97,24 @@ $('lg').innerHTML=['UCD','PSOE','PP'].map(p=>`<span><i style="background:${PC[p]
 // siete
 const SVN=['San Carlos del Valle','Cózar','Pedro Muñoz','Piedrabuena','Villarrubia de los Ojos','Granátula de Calatrava','Carrión de Calatrava'];
 $('seven').innerHTML=SVN.map(n=>`<div class="sv"><h4>${n}</h4><div class="mini">${D.mun[K(n)].w.map((p,i)=>`<i style="background:${p===D.nw[i]?PC[p]:'#d5dce4'}"></i>`).join('')}</div></div>`).join('');
+// mapa del parecido
+(function(){const sv=$('mh');sv.setAttribute('viewBox',`-300 -900 ${D.W+600} ${D.H+1200}`);const P=[];
+ Object.values(D.mun).forEach(m=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',m.d);p._m=m;sv.appendChild(p);P.push(p)});
+ const g=t=>{const s=[[228,233,239],[127,147,168],[30,53,80]];t=Math.max(0,Math.min(1,t))*2;const i=Math.min(1,Math.floor(t)),u=t-i;return `rgb(${s[i].map((c,k)=>Math.round(c+(s[i+1][k]-c)*u)).join(',')})`};
+ ['San Carlos del Valle','Carrión de Calatrava','Villarrubia de los Ojos'].forEach(n=>{const bb=P.find(p=>p._m.n===n).getBBox(),t=document.createElementNS(NS,'text');t.setAttribute('x',bb.x+bb.width/2);t.setAttribute('y',bb.y-120);t.setAttribute('text-anchor','middle');t.textContent=n;sv.appendChild(t)});
+ const tip=$('tip');sv.onmousemove=e=>{const p=e.target;if(!p._m){tip.style.opacity=0;return}tip.innerHTML=`<b>${p._m.n}</b><br>Coincidió con España en ${p._m.h} de ${p._m.t} generales`;tip.style.left=Math.min(innerWidth-250,e.clientX+12)+'px';tip.style.top=(e.clientY+12)+'px';tip.style.opacity=1};sv.onmouseleave=()=>tip.style.opacity=0;
+ $('bm')._on=()=>P.forEach((p,i)=>setTimeout(()=>p.style.fill=p._m.h>=15?'#1e3550':g((p._m.h/p._m.t-.4)/.55),i*8))})();
+// por la mínima
+const DU=[['San Carlos del Valle · 2023','el mismo ganador que España',[['PP',313],['PSOE',311]]],['San Carlos del Valle · 2004','el mismo ganador que España',[['PSOE',443],['PP',432]]]];
+$('duels').innerHTML=DU.map(([y,t,b])=>`<div class="duel"><h4>${y}</h4>${b.map(([n,v])=>`<div class="bar"><span style="color:${PC[n]}">${n}</span><i data-w="${v/450*100}" style="background:${PC[n]}"></i><em>${v}</em></div>`).join('')}</div>`).join('');
+$('bp')._on=()=>document.querySelectorAll('#duels .bar i').forEach((i,j)=>setTimeout(()=>i.style.width=i.dataset.w+'%',j*140));
+// Manzanares
+(function(){const sv=$('mg'),W=700,H=330,l=74,r=14,tp=18,b=34,idx=D.Y.map((y,i)=>i).filter(i=>D.marg.nat[i]!=null),all=[...D.marg.nat,...D.marg.man,...D.marg.scv].filter(v=>v!=null),lo=Math.floor(Math.min(...all)/10)*10,hi=Math.ceil(Math.max(...all)/10)*10;
+ const X=j=>l+j*(W-l-r)/(idx.length-1),Yv=v=>tp+(hi-v)/(hi-lo)*(H-tp-b);let h='';
+ for(let v=lo;v<=hi;v+=10)h+=`<line x1="${l}" x2="${W-r}" y1="${Yv(v)}" y2="${Yv(v)}" stroke="${v===0?'#9fb0c2':'#e1e7ee'}" stroke-width="${v===0?1.5:1}"/><text x="${l-6}" y="${Yv(v)+4}" text-anchor="end">${v>0?'PP +'+v:v<0?'PSOE +'+(-v):'0'}</text>`;
+ idx.forEach((i,j)=>{if(j%2===0||j===idx.length-1)h+=`<text x="${X(j)}" y="${H-10}" text-anchor="middle">${ys(D.Y[i])}</text>`});
+ const ln=(a,c,w)=>`<path class="ln" d="${idx.map((i,j)=>(j?'L':'M')+X(j)+' '+Yv(a[i])).join(' ')}" stroke="${c}" stroke-width="${w}"/>`+idx.map((i,j)=>`<circle cx="${X(j)}" cy="${Yv(a[i])}" r="3.5" fill="${c}"><title>${D.Y[i]}</title></circle>`).join('');
+ h+=ln(D.marg.scv,'#b7c3d0',2)+ln(D.marg.man,'#46698f',3)+ln(D.marg.nat,'#1e3550',3.5);sv.innerHTML=h})();
 // capital
 (function(){const sv=$('mc'),[x,y,w,h]=D.cap.vb;sv.setAttribute('viewBox',`${x-w*.08} ${y-h*.06} ${w*1.16} ${h*1.12}`);const HL={'1303402007':'Puerta de Santa María','1303401005':'Larache'};const P=[];
  Object.entries(D.cap.p).forEach(([k,d])=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p._k=k;sv.appendChild(p);P.push(p)});
@@ -92,6 +123,9 @@ $('seven').innerHTML=SVN.map(n=>`<div class="sv"><h4>${n}</h4><div class="mini">
  const lbl=(k,txt)=>{const b=P.find(p=>p._k===k).getBBox(),t=document.createElementNS(NS,'text');t.setAttribute('x',b.x+b.width/2);t.setAttribute('y',b.y-W2*.012);t.setAttribute('text-anchor','middle');t.setAttribute('style',`font-size:${W2*.03}px;stroke-width:${W2*.008}px`);t.textContent=txt;sv.appendChild(t);return t};
  sv._lb=()=>{lbl('1303402007','Puerta de Santa María');lbl('1303401005','Larache')};
  const tip=$('tip');sv.onmousemove=e=>{const p=e.target;if(!p._k){tip.style.opacity=0;return}tip.innerHTML=HL[p._k]?`<b>${HL[p._k]}</b><br>14 de 14 generales iguales que España`:`Distrito ${+p._k.slice(5,7)}, sección ${+p._k.slice(7)}`;tip.style.left=Math.min(innerWidth-250,e.clientX+12)+'px';tip.style.top=(e.clientY+12)+'px';tip.style.opacity=1};sv.onmouseleave=()=>tip.style.opacity=0;
+ const Y14=D.Y.slice(2),NW14=D.nw.slice(2);
+ $('two').innerHTML=[['034|02|007','Puerta de Santa María','Zona de Azuer, Bullaque, Guadalmez, Jabalón, Záncara y Sorolla.'],['034|01|005','Larache','Zona de la calle Madrid, Islas Canarias, Nuestra Señora de los Ángeles y la ronda de Granada.']].map(([k,n,tx])=>`<div class="bc"><h4>${n}</h4><p>${tx}</p><div data-k="${k}"></div><div class="yrs" style="--n:14">${Y14.map(y=>`<span>${ys(y)}</span>`).join('')}</div></div>`).join('');
+ document.querySelectorAll('.bc [data-k]').forEach(el=>el.append(strip(null,D.capw[el.dataset.k],NW14,0,14)));
  $('b5')._on=()=>{P.forEach(p=>{if(HL[p._k]){p.style.fill='#1e3550';sv.appendChild(p)}else p.style.fill='#c9d3de'});sv._lb()};
 })();
 </script></body></html>
