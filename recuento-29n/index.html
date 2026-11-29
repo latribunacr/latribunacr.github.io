@@ -88,7 +88,8 @@ q.onkeydown=e=>{if(e.key==='ArrowDown'){hl=Math.min(res.length-1,hl+1);draw();e.
 sug.onclick=e=>{const d=e.target.closest('[data-k]');if(d){q.value=G.mun[d.dataset.k].n;pick(d.dataset.k);res=[];draw()}};
 document.addEventListener('click',e=>{if(!e.target.closest('.search')){res=[];draw()}});
 function alto(){try{parent.postMessage({tribunaAlto:document.documentElement.scrollHeight,id:'recuento'},'*')}catch(e){}}
-async function tick(){try{const r=await fetch(URLP+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;render(await r.json())}catch(e){$('upd').textContent='Reconectando…'}}
+async function get(u){const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!j.scope)throw 0;return j}
+let viaW=true;async function tick(){try{let j;if(viaW){try{j=await get(URLP)}catch(e){viaW=false}}if(!j)j=await get('data.json');render(j)}catch(e){$('upd').textContent='Reconectando…'}}
 (async()=>{try{const c=await fetch(URLN).then(r=>r.json());const e=c.elecciones.find(x=>x.eleccion==2),k=Object.keys(e.convocatoria).sort().find(x=>x.endsWith('-26'))||Object.keys(e.convocatoria).pop();Object.assign(NOM,e.convocatoria[k].partidos)}catch(e){}
  if(window.__MOCK__)render(window.__MOCK__);else{await tick();setInterval(tick,30000)}})();
 pick('13034');addEventListener('resize',alto);
