@@ -13,7 +13,7 @@
   --oro:#d4a72c; --texto:#1b2733; --gris:#5b6b7a; --blanco:#fff;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--blanco);color:var(--texto);font-family:"Open Sans",system-ui,sans-serif;font-size:15px;line-height:1.45}
+html,body{height:auto;background:var(--blanco);color:var(--texto);font-family:"Open Sans",system-ui,sans-serif;font-size:15px;line-height:1.45}
 .wrap{max-width:860px;margin:0 auto}
 
 /* CABECERA */
@@ -344,8 +344,9 @@ pintar();
 // altura automática para iframe
 (function(){
   let ult=0;
-  const env=()=>{ const h=document.documentElement.scrollHeight; if(h!==ult){ ult=h; parent.postMessage({iframeHeight:h},"*"); } };
-  new ResizeObserver(env).observe(document.body); addEventListener("load",env);
+  const w=document.querySelector(".wrap");
+  const env=()=>{ const h=Math.ceil(w.getBoundingClientRect().height); if(h!==ult){ ult=h; parent.postMessage({iframeHeight:h},"*"); } };
+  new ResizeObserver(env).observe(w); addEventListener("load",env); document.fonts&&document.fonts.ready.then(env);
 })();
 </script>
 </body>
