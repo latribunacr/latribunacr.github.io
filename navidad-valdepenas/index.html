@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navidad en Valdepeñas 2026-2027 · Programación completa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul-osc:#1d4568; --azul:#2a5f8f; --azul-cl:#3d7ab5; --hielo:#eef4fa; --linea:#d8e3ee;
+  --oro:#d4a72c; --texto:#1b2733; --gris:#5b6b7a; --blanco:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--blanco);color:var(--texto);font-family:"Open Sans",system-ui,sans-serif;font-size:15px;line-height:1.45}
+.wrap{max-width:860px;margin:0 auto}
+
+/* CABECERA */
+.hero{position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(120% 140% at 85% 0%,#3d7ab5 0%,#2a5f8f 38%,#1d4568 72%,#132f49 100%);
+  padding:26px 20px 22px;border-radius:0 0 18px 18px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
+.hero-in{position:relative;z-index:1}
+.kicker{font-family:"Barlow Condensed",sans-serif;font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:13px;color:#cfe0f1;display:flex;align-items:center;gap:8px}
+.kicker svg{width:15px;height:15px;fill:var(--oro)}
+h1{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(34px,7vw,56px);line-height:.95;margin:8px 0 6px;letter-spacing:.005em}
+h1 em{font-style:normal;color:var(--oro)}
+.fechas{font-size:14px;color:#dbe7f3}
+.cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px;max-width:560px}
+.cifra{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:8px 14px;backdrop-filter:blur(3px)}
+.cifra b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:28px;line-height:1;color:#fff}
+.cifra span{display:block;font-size:11px;line-height:1.25;color:#cfe0f1;text-transform:uppercase;letter-spacing:.06em}
+
+/* BARRA */
+.barra{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);padding:12px 14px 8px;border-bottom:1px solid var(--linea)}
+.busca{position:relative}
+.busca svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--azul);fill:none;stroke-width:2.2}
+.busca input{width:100%;font:inherit;font-size:16px;padding:11px 40px 11px 40px;border:2px solid var(--linea);border-radius:999px;background:var(--hielo);color:var(--texto);outline:none;transition:border-color .2s,background .2s}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.busca input:focus{border-color:var(--azul-cl);background:#fff}
+.borrar{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:var(--azul);color:#fff;width:26px;height:26px;border-radius:50%;font-size:15px;cursor:pointer;display:none}
+.sugs{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.sugs::-webkit-scrollbar{display:none}
+.sug{flex:none;border:1px solid var(--linea);background:#fff;color:var(--azul-osc);font:600 12.5px "Open Sans";padding:4px 11px;border-radius:999px;cursor:pointer}
+.sug:hover{border-color:var(--azul-cl)}
+
+/* CALENDARIO */
+.cal{display:flex;gap:4px;overflow-x:auto;padding:10px 2px 4px;scroll-behavior:smooth;scrollbar-width:thin}
+.mes{flex:none;display:flex;align-items:stretch;gap:4px}
+.mes-et{writing-mode:vertical-rl;transform:rotate(180deg);font:700 11px "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--azul);padding:2px 0;border-left:2px solid var(--oro);margin-left:6px}
+.dia{flex:none;width:44px;border:0;border-radius:10px;background:var(--hielo);color:var(--azul-osc);cursor:pointer;padding:5px 0 6px;font-family:"Barlow Condensed","Arial Narrow",sans-serif;position:relative;transition:transform .15s,background .15s}
+.dia small{display:block;font-size:11px;font-weight:600;text-transform:uppercase;opacity:.7}
+.dia b{display:block;font-size:21px;line-height:1}
+.dia i{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);display:flex;gap:2px}
+.dia i u{display:block;width:4px;height:4px;border-radius:50%;background:var(--azul-cl)}
+.dia:disabled{background:transparent;color:#b9c6d2;cursor:default}
+.dia.pasado{opacity:.55}
+.dia.hoy{box-shadow:inset 0 0 0 2px var(--oro)}
+.dia.sel{background:var(--azul);color:#fff;transform:translateY(-2px)}
+.dia.sel i u{background:#fff}
+.dia.marca::after{content:"★";position:absolute;top:-3px;right:2px;font-size:10px;color:var(--oro)}
+.estado{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--gris);padding:6px 2px 0}
+.estado button{border:0;background:none;color:var(--azul);font:700 13px "Open Sans";cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* LISTA */
+main{padding:6px 14px 20px}
+.jornada{margin-top:18px}
+.jornada h2{display:flex;align-items:baseline;gap:10px;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:22px;color:var(--azul-osc);text-transform:uppercase;letter-spacing:.02em;padding-bottom:6px;border-bottom:2px solid var(--azul-osc)}
+.jornada h2 .n{font:600 12px "Open Sans";color:var(--gris);text-transform:none;letter-spacing:0;margin-left:auto}
+.jornada.pasada h2{color:var(--gris);border-color:#b9c6d2}
+.jornada.pasada h2::after{content:"Ya celebrado";font:600 11px "Open Sans";color:#fff;background:#9aa8b5;padding:1px 7px;border-radius:6px;text-transform:none;letter-spacing:0}
+.abiertos{margin:10px 0 2px;padding:9px 12px;border-radius:10px;background:linear-gradient(90deg,#fbf5e3,#fff);border-left:3px solid var(--oro);font-size:13px;color:#5a4a1a}
+.abiertos b{color:#7a5e10}
+.abiertos a{color:var(--azul-osc);cursor:pointer;text-decoration:underline;text-decoration-color:rgba(42,95,143,.35);text-underline-offset:2px}
+
+.ev{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--linea);animation:entra .35s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hora{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;color:var(--azul);font-size:22px;line-height:1}
+.hora small{display:block;font-size:13px;font-weight:600;color:var(--gris);margin-top:2px}
+.hora.sin{font-size:13px;line-height:1.15;color:var(--gris)}
+.cuerpo{min-width:0}
+.cab{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:4px}
+.tag{font:700 10.5px "Open Sans";text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:5px;color:#fff}
+.tag.alt{background:#fff;color:var(--azul-osc);border:1px solid var(--linea)}
+.tag.pre{background:var(--oro);color:#3a2c05}
+.tit{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:19px;line-height:1.12;color:var(--texto);text-transform:uppercase;letter-spacing:.01em}
+.sub{font-weight:600;font-size:13.5px;color:var(--azul);margin-top:2px}
+.lug{display:flex;gap:5px;align-items:flex-start;font-size:13.5px;color:var(--azul-osc);font-weight:600;margin-top:5px}
+.lug svg{flex:none;width:14px;height:14px;margin-top:2px;fill:var(--azul-cl)}
+.det{font-size:13.5px;color:var(--gris);margin-top:5px}
+.det p{margin-top:2px}
+.det p.li{padding-left:12px}
+.det p.li2{padding-left:26px;font-size:13px}
+.mas{border:0;background:none;color:var(--azul);font:700 12.5px "Open Sans";cursor:pointer;margin-top:4px;padding:0}
+.ev.pasado .tit,.ev.pasado .hora{opacity:.6}
+mark{background:#ffe79a;color:inherit;border-radius:2px;padding:0 1px}
+.vacio{text-align:center;padding:50px 10px;color:var(--gris)}
+.vacio b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:24px;color:var(--azul-osc);margin-bottom:4px}
+footer{font-size:12px;color:var(--gris);padding:14px;border-top:1px solid var(--linea);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer b{color:var(--azul-osc)}
+@media (max-width:520px){
+  .ev{grid-template-columns:58px 1fr;gap:10px}
+  .hora{font-size:19px}
+  .tit{font-size:17.5px}
+  .hero{padding:22px 16px 18px}
+  .cifra{padding:8px 10px}
+  .cifra span{font-size:10px;letter-spacing:.03em}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <canvas id="nieve"></canvas>
+    <div class="hero-in">
+      <div class="kicker"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6 2 7.1L12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>Programación completa</div>
+      <h1>Navidad en <em>Valdepeñas</em></h1>
+      <div class="fechas">Del 26 de noviembre de 2026 al 17 de enero de 2027</div>
+      <div class="cifras" id="cifras"></div>
+    </div>
+  </header>
+
+  <div class="barra">
+    <div class="busca">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="Busca actividad, lugar, colectivo…" autocomplete="off" aria-label="Buscar en la programación">
+      <button class="borrar" id="borrar" aria-label="Borrar búsqueda">×</button>
+    </div>
+    <div class="sugs" id="sugs"></div>
+    <div class="cal" id="cal"></div>
+    <div class="estado"><span id="estado"></span><button id="todo" hidden>Ver toda la programación</button></div>
+  </div>
+
+  <main id="lista"></main>
+
+  <footer><span>Fuente: <b>Ayuntamiento de Valdepeñas</b>. La organización puede introducir cambios.</span><span><b>La Tribuna de Ciudad Real</b></span></footer>
+</div>
+
+<script>
+const EV = [{"f":"2026-11-26","h":"18:30","hf":"","t":"ENCENDIDO DE LA ILUMINACIÓN NAVIDEÑA","d":["Animación con personajes Disney, Chocolate y tortas (a beneficio de la AECC), encendido de la iluminación, con la actuación del Coro “Dulcimer” y fuegos artificiales."],"l":"Plaza de España","c":"belenes","p":""},{"f":"2026-12-01","h":"16:00","hf":"20:00","t":"CHOCOLATADA “MI PUEBLO SIN BASURALEZA”","d":["En caso de lluvia, la chocolatada se realizará en el Colegio Lorenzo Medina. C/ Bataneros.","Esta actividad se puede disfrutar gracias al Proyecto LIBERA “Platea”, en colaboración con el Ayuntamiento de Valdepeñas."],"l":"Plaza de España","c":"solidario","p":""},{"f":"2026-12-02","h":"19:30","hf":"","t":"ESPECTÁCULO DE TEATRO Y MÚSICA “LOS NIÑOS TONTOS”","d":["Basado en la obra de Ana María Matute.","A cargo de Zarándula Comunicación Cultural.","Interpretan: Esther Sanz, Raúl Jiménez del Río y Carles García Domingo.","Dirigido a público joven y adulto.","Retirada de invitaciones en la Biblioteca pública."],"l":"Centro Cultural “La Confianza”. Salón de actos. C/ Real","c":"escena","p":"","ins":1},{"f":"2026-12-04","h":"21:00","hf":"","t":"REPRESENTACIÓN DE LA OBRA DE TEATRO “MALQUERIDA”","d":["De Producciones OFF.","Precio localidad: 15 euros. Venta de localidades en www.giglon.com y en La Confianza.","Esta función se puede disfrutar gracias al Programa “Platea”, en colaboración con el Ayuntamiento de Valdepeñas."],"l":"Teatro-Auditorio “Francisco Nieva”. Plaza San Nicasio","c":"escena","p":"15 euros"},{"f":"2026-12-05","h":"21:15","hf":"","t":"INAUGURACIÓN DEL BELÉN","d":["Organizado por la Hermandad Nuestra Señora de la Soledad de la Parroquia del Cristo de la Misericordia."],"l":"Casa Hermandad de Nuestra Señora de la Soledad. C/ Acera del Cristo","c":"belenes","p":""},{"f":"2026-12-06","h":"13:00","hf":"","t":"IX ZAMBOMBÁ ROCIERA","d":["A cargo del Coro “Alma Rociera”."],"l":"Plaza de España","c":"musica","p":""},{"f":"2026-12-08","h":"18:00","hf":"","t":"INAUGURACIÓN DEL BELÉN MANCHEGO","d":["Organizado por la Asociación de Folklore “Raigambre”.","Hasta el 6 de enero."],"l":"Punto de lectura. Avenida 1º de Julio","c":"belenes","p":"","r":["2026-12-08","2027-01-06"]},{"f":"2026-12-10","h":"17:30","hf":"","t":"CAFÉ-TERTULIA: “ESTRÉS OXIDATIVO Y GLUTATIÓN, CUANDO LA CÉLULA PIERDE EL EQUILIBRIO”","d":["A cargo de Miriam Rodríguez Breña (Trabajadora Social) y Sergio Espadas (Fisioterapeuta, Enfermero Especialista en M.T.C.).","Organizado por la A.VV. Zona Centro Nuestra Señora de Consolación."],"l":"Edificio Valcentro, 1ª Planta, Salón de actos. C/ Virgen","c":"cultura","p":""},{"f":"2026-12-10","h":"17:30","hf":"","t":"“LOS CUENTOS DE CHISPA” A CARGO DE PILAR GONZÁLEZ","d":["Cuentacuentos familiar sobre gestión de emociones.","Dirigido a público infantil de 5 a 9 años, acompañados.","Inscripciones en la Biblioteca Pública."],"l":"Sala de Usos Múltiples. Centro Cultural “La Confianza”. C/ Real","c":"infantil","p":"","ins":1},{"f":"2026-12-11","h":"10:00","hf":"13:30","t":"XXIII OPERACIÓN KILO","d":["Lleva un kilo de alimentos no perecederos o productos de limpieza e higiene personal.","A beneficio de Cáritas, Proyecto Sueños (Salesianas) y Hogar de Nazaret.","Organizado por la Hermandad del Santo Sepulcro y Nuestra Señora de la Soledad."],"l":"Supermercado “La Despensa”. C/ Veracruz","c":"solidario","p":""},{"f":"2026-12-11","h":"19:00","hf":"","t":"INAUGURACIÓN DEL IX CERTAMEN INTERNACIONAL DE FOTOGRAFÍA CONTEMPORÁNEA DE VALDEPEÑAS PHOCO 26","d":["Hasta el 17 de enero."],"l":"Museo Municipal. C/ Real","c":"cultura","p":"","r":["2026-12-11","2027-01-17"]},{"f":"2026-12-12","h":"10:00","hf":"13:30","t":"XXIII OPERACIÓN KILO","d":["Lleva un kilo de alimentos no perecederos o productos de limpieza e higiene personal.","A beneficio de Cáritas, Proyecto Sueños (Salesianas) y Hogar de Nazaret.","Organizado por la Hermandad del Santo Sepulcro y Nuestra Señora de la Soledad."],"l":"Supermercado “La Despensa”. C/ Veracruz","c":"solidario","p":""},{"f":"2026-12-12","h":"12:00","hf":"14:00","t":"VILLANCICOS EN LA CALLE","d":["A cargo del Coro “Alma Rociera”.","Organizado por la Concejalía de Festejos."],"l":"Calles céntricas","c":"musica","p":""},{"f":"2026-12-12","h":"18:30","hf":"","t":"MANUALIDADES INFANTILES Y BINGO NAVIDEÑO","d":["Organizado por la A.C.V. Virgen de Los Llanos."],"l":"Centro Social “Virgen de Los Llanos”. C/ Jorge Juan Medina","c":"infantil","p":""},{"f":"2026-12-12","h":"19:00","hf":"","t":"CONCIERTO A CARGO DE EGERIA “EN TERRAS DESPANYA”","d":["Organizado por la Fundación “Gregorio Prieto”.","Retirada de invitaciones a partir del 28 de noviembre en el Museo Gregorio Prieto y en la web del museo."],"l":"Museo Gregorio Prieto (Patio de columnas). C/ Unión","c":"musica","p":"","ins":1},{"f":"2026-12-12","h":"20:30","hf":"","t":"XXIX FESTIVAL DE VILLANCICOS","d":["Organizado por el Coro Rociero “Santo Cristo”","Entrada: 4 euros. A beneficio de AECC.","Con la participación de los grupos:","• Grupo “Entrepinares”, Linares (Jaén).","• Coro Rociero “Alma Flamenca”, Tomelloso.","• Sheila Jiménez, acompañada por Antonio Piqueras (guitarra) y Álvaro Moreno (percusión), Valdepeñas.","• Coro Rociero “Santo Cristo”, Valdepeñas."],"l":"Teatro-Auditorio “Francisco Nieva”. Plaza San Nicasio","c":"musica","p":"4 euros"},{"f":"2026-12-13","h":"12:30","hf":"","t":"ZAMBOMBADA","d":["Con la colaboración del Coro “Alma Rociera”, Ampa Trinitarios y Colegio Santísima Trinidad."],"l":"Colegio Santísima Trinidad. C/ Virgen","c":"musica","p":""},{"f":"2026-12-13","h":"13:00","hf":"","t":"BAILA POR NAVIDAD","d":["A cargo de la Escuela de Danza “Marta Serrano”."],"l":"Plaza de España","c":"musica","p":""},{"f":"2026-12-13","h":"20:00","hf":"","t":"INAUGURACIÓN DEL BELÉN Y EL ÁRBOL DE NAVIDAD","d":["Organizado por la A.VV. Juan Alcaide."],"l":"Centro Social “Cachiporro”. C/ Cachiporro","c":"belenes","p":""},{"f":"2026-12-14","h":"17:00","hf":"","t":"INSTALACIÓN DEL NACIMIENTO Y ENCENDIDO DE ILUMINACIÓN NAVIDEÑA","d":["Organizado por la A.VV. Zona Centro Nuestra Señora de Consolación."],"l":"Edificio Valcentro, 2ª Planta, Sede de la Asociación. C/ Virgen","c":"belenes","p":""},{"f":"2026-12-15","h":"","hf":"","t":"MESA PARA RECOGIDA DE ALIMENTOS","d":["Organizado por la Hermandad Nuestra Señora de la Esperanza Macarena y Jesús Cautivo.","Antes y después de las misas del Triduo a Nuestra Señora de la Esperanza Macarena."],"l":"Plaza de la Santa Paz. C/ Cardencha","c":"solidario","p":""},{"f":"2026-12-15","h":"14:00","hf":"","t":"COMIDA DE NAVIDAD PARA MAYORES","d":["Organizado por el Centro Municipal de Mayores “Lucero” y el Centro de Mayores “Bonillas” de la JCCM.","Inscripción previa."],"l":"Restaurante – Asador “Vieja Casona”. C/ Cristo","c":"convivencia","p":"","ins":1},{"f":"2026-12-15","h":"19:00","hf":"","t":"FALLO DEL JURADO DEL CONCURSO INFANTIL DE POSTALES DE NAVIDEÑAS","d":["Organizado por la A.VV. Zona Centro Nuestra Señora de Consolación."],"l":"Edificio Valcentro, 2ª Planta. C/ Virgen","c":"infantil","p":""},{"f":"2026-12-16","h":"","hf":"","t":"MESA PARA RECOGIDA DE ALIMENTOS","d":["Organizado por la Hermandad Nuestra Señora de la Esperanza Macarena y Jesús Cautivo.","Antes y después de las misas del Triduo a Nuestra Señora de la Esperanza Macarena."],"l":"Plaza de la Santa Paz. C/ Cardencha","c":"solidario","p":""},{"f":"2026-12-16","h":"10:45","hf":"","t":"RECITAL DE VILLANCICOS","d":["A cargo del Centro de Día Municipal “Lucero”."],"l":"Escuela Infantil “Cachiporro”. C/ Colombia","c":"musica","p":""},{"f":"2026-12-16","h":"18:30","hf":"","t":"APERTURA DEL BELÉN MUNICIPAL","d":["Con la actuación de la Coral del Centro de Mayores Bonillas.","Hasta el 5 de enero, de 10:00 a 13:00 horas y de 17:00 a 20:30 horas (coincidiendo con los días de apertura del Centro)."],"l":"Centro Cultural “La Confianza”. C/ Real","c":"belenes","p":"","r":["2026-12-16","2027-01-05"]},{"f":"2026-12-16","h":"19:00","hf":"","t":"CONCURSO DE POSTRES NAVIDEÑOS","d":["Al finalizar, exhibición de bailes en línea, a cargo del taller de Baile de la A.VV. Zona Centro.","Organizado por la A.VV. Zona Centro Nuestra Señora de Consolación."],"l":"Edificio Valcentro, 2ª Planta, Sede de la Asociación. C/ Virgen","c":"convivencia","p":""},{"f":"2026-12-16","h":"20:00","hf":"","t":"PRESENTACIÓN DEL LIBRO “LA CASA DE LA LALA”","d":["De Tomás Megía.","Entrada libre hasta completar aforo."],"l":"Auditorio “Inés Ibáñez Braña”. Plaza de la Veracruz","c":"cultura","p":""},{"f":"2026-12-17","h":"","hf":"","t":"MESA PARA RECOGIDA DE ALIMENTOS","d":["Organizado por la Hermandad Nuestra Señora de la Esperanza Macarena y Jesús Cautivo.","Antes y después de las misas del Triduo a Nuestra Señora de la Esperanza Macarena."],"l":"Plaza de la Santa Paz. C/ Cardencha","c":"solidario","p":""},{"f":"2026-12-17","h":"18:30","hf":"","t":"FALLO DEL JURADO Y ENTREGA DE PREMIOS CONCURSO LOCAL DE BELENES","d":[],"l":"Salón de Plenos del Excmo. Ayuntamiento. Plaza de España","c":"belenes","p":""},{"f":"2026-12-17","h":"19:00","hf":"","t":"INAUGURACIÓN DE LA EXPOSICIÓN “EL CASCANUECES: EL VESTUARIO DETRÁS DE LA MAGIA”","d":["De Héctor Caro Estudio de Danza.","Hasta el 8 de enero."],"l":"Centro Cultural “La Confianza”. C/ Real","c":"cultura","p":"","r":["2026-12-17","2027-01-08"]},{"f":"2026-12-18","h":"10:00","hf":"13:00","t":"MESA PARA RECOGIDA DE ALIMENTOS","d":["Organizado por la Hermandad Nuestra Señora de la Esperanza Macarena y Jesús Cautivo."],"l":"Plaza del Ejército Español (Mercadona). C/ Seis de Junio","c":"solidario","p":""},{"f":"2026-12-18","h":"19:00","hf":"","t":"CATA DE ESPUMOSOS CON MARIDAJE","d":["Organizado por la A.VV. Zona Centro Nuestra Señora de Consolación."],"l":"Bodega Los Llanos. Autovía N-IV","c":"cultura","p":""},{"f":"2026-12-18","h":"19:30","hf":"","t":"INAUGURACIÓN DE LA EXPOSICIÓN “CAVILACIONES” DE JOSÉ LILLO GALIANI","d":["Hasta el 22 de enero."],"l":"Centro Cultural “La Confianza”. C/ Real","c":"cultura","p":"","r":["2026-12-18","2027-01-22"]},{"f":"2026-12-18","h":"20:15","hf":"","t":"RECITAL DE NAVIDAD A CARGO DE LA AGRUPACIÓN CORAL “MAESTRO IBÁÑEZ”","d":[],"l":"Parroquia de la Asunción de Nuestra Señora. Plaza de España","c":"musica","p":""},{"f":"2026-12-18","h":"20:30","hf":"","t":"ENCENDIDO DEL ÁRBOL","d":["Organizado por la A.VV. Barrio Virgen de Fátima."],"l":"Centro Social “Virgen de Fátima”. C/ Cantarranas","c":"belenes","p":""},{"f":"2026-12-18","h":"20:30","hf":"","t":"ZAMBOMBÁ","d":["A cargo del Coro Rociero “Santo Cristo”."],"l":"Colegio “Nuestra Señora de los Dolores”. C/ Real","c":"musica","p":""},{"f":"2026-12-18","h":"21:00","hf":"","t":"CONCIERTO “WE LOVE DISCO”","d":["Precio localidad: 15 euros. Venta de localidades en www.giglon.com y en La Confianza.","Esta función se puede disfrutar gracias al programa “Actuamos” de la Red de Artes Escénicas de Castilla La Mancha, en colaboración con el Ayuntamiento de Valdepeñas."],"l":"Teatro-Auditorio “Francisco Nieva”. Plaza San Nicasio","c":"musica","p":"15 euros"},{"f":"2026-12-19","h":"10:00","hf":"14:00","t":"VISITA LA CASA DE PAPÁ NOEL","d":["Inscripción previa."],"l":"Centro de la Juventud. C/ Bernardo Balbuena","c":"reyes","p":"","ins":1},{"f":"2026-12-19","h":"10:00","hf":"","t":"SEMINARIO MULTIDISCIPLINAR DE INVIERNO DE KÁRATE","d":["Organizado por el Club Deportivo Okinawa."],"l":"Pabellón Multiusos. Ciudad Deportiva “Virgen de la Cabeza”. Avenida del Sur","c":"deporte","p":""},{"f":"2026-12-19","h":"11:00","hf":"","t":"PARTIDO DE BALONCESTO","d":["Infantil Femenino Regional – CBA Albacete.","Organizado por la Asociación El Candil Club de Baloncesto."],"l":"Polideportivo “La Molineta”","c":"deporte","p":""},{"f":"2026-12-19","h":"11:00","hf":"15:00","t":"MERCADILLO DE NAVIDAD","d":["Organizado por La Alegría de la Huerta Manchega, con la colaboración del Ayuntamiento de Valdepeñas."],"l":"Paseo de la Estación","c":"convivencia","p":""},{"f":"2026-12-19","h":"12:00","hf":"","t":"RONDA DE VILLANCICOS","d":["A cargo de la Asociación de Folklore “Raigambre”."],"l":"Calles céntricas","c":"musica","p":""},{"f":"2026-12-19","h":"12:45","hf":"","t":"PARTIDO DE BALONCESTO","d":["Cadete Femenino Regional – CBA Albacete.","Organizado por la Asociación El Candil Club de Baloncesto."],"l":"Polideportivo “La Molineta”","c":"deporte","p":""},{"f":"2026-12-19","h":"16:00","hf":"","t":"MUESTRA DE FOLCLORE Y VILLANCICOS TRADICIONALES","d":["A cargo de la Asociación de Coros y Danzas “Fermento”."],"l":"Residencia para mayores “DomusVi Monteval”. C/ Amapola","c":"musica","p":""},{"f":"2026-12-19","h":"16:00","hf":"20:00","t":"VISITA LA CASA DE PAPÁ NOEL","d":["Inscripción previa."],"l":"Centro de la Juventud. C/ Bernardo Balbuena","c":"reyes","p":"","ins":1},{"f":"2026-12-19","h":"16:30","hf":"","t":"PARTIDO DE BALONCESTO","d":["BV Crea Tu Sabor Junior Masculino – C.B. Daimiel.","Organizado por la Asociación El Candil Club de Baloncesto."],"l":"Polideportivo “La Molineta”","c":"deporte","p":""},{"f":"2026-12-19","h":"17:00","hf":"","t":"CONCURSO DE POSTRES NAVIDEÑOS","d":["Organizado por la Hermandad Nuestra Señora de la Esperanza Macarena y Jesús Cautivo."],"l":"Plaza de la Santa Paz. C/ Cardencha","c":"convivencia","p":""},{"f":"2026-12-19","h":"17:00","hf":"","t":"MUESTRA DE FOLCLORE Y VILLANCICOS TRADICIONALES","d":["A cargo de la Asociación de Coros y Danzas “Fermento”."],"l":"Residencia “Ntra. Sra. de Consolación”. C/ San Juan","c":"musica","p":""},{"f":"2026-12-19","h":"17:00","hf":"19:00","t":"MESA PARA RECOGIDA DE ALIMENTOS","d":["Organizado por la Hermandad Nuestra Señora de la Esperanza Macarena y Jesús Cautivo."],"l":"Plaza de la Santa Paz. C/ Cardencha","c":"solidario","p":""},{"f":"2026-12-19","h":"17:30","hf":"","t":"VISITA DE PAPÁ NOEL Y CHOCOLATADA","d":["Organizado por la A.VV. Barrio Virgen de Fátima."],"l":"Centro Social “Virgen de Fátima”. C/ Cantarranas","c":"reyes","p":""},{"f":"2026-12-19","h":"17:30","hf":"","t":"II MERIENDA NAVIDEÑA SOLIDARIA","d":["Manualidades, juegos, animaciones y visita de los pajes de los Reyes Magos de Oriente.","Organizado por el Grupo Joven y vocalía de Caridad de la Hermandad de Nuestra Señora de la Soledad de la Parroquia del Cristo de la Misericordia."],"l":"Centro Parroquial del Cristo de la Misericordia. C/ Acera del Cristo","c":"solidario","p":""},{"f":"2026-12-19","h":"18:30","hf":"","t":"PARTIDO DE BALONCESTO","d":["BV Sistemas Valcom Senior Masculino – C.B. Almagro.","Organizado por la Asociación El Candil Club de Baloncesto."],"l":"Polideportivo “La Molineta”","c":"deporte","p":""},{"f":"2026-12-19","h":"19:00","hf":"","t":"CONCIERTO DE NAVIDAD A CARGO DE LA AGRUPACIÓN MUSICAL “MAESTRO IBÁÑEZ”","d":[],"l":"Teatro-Auditorio “Francisco Nieva”. Plaza de San Nicasio","c":"musica","p":""},{"f":"2026-12-19","h":"20:00","hf":"","t":"INAUGURACIÓN DEL BELÉN","d":["Organizado por la A.VV. Barrio del Lucero."],"l":"Centro Social Lucero. C/ Luz","c":"belenes","p":""},{"f":"2026-12-20","h":"10:00","hf":"","t":"XXVI CARRERA CICLISTA DEL PAVO","d":["Organizado por el Club Ciclista Valdepeñas."],"l":"Salida: Calle Francisco López de Lerma","c":"deporte","p":""},{"f":"2026-12-20","h":"11:00","hf":"","t":"RECITAL DE NAVIDAD A CARGO DE LA AGRUPACIÓN CORAL “MAESTRO IBÁÑEZ”","d":[],"l":"Residencia de ancianos “Nuestra Señora de Consolación”. C/ San Juan","c":"musica","p":""},{"f":"2026-12-20","h":"11:00","hf":"13:00","t":"MESA PARA RECOGIDA DE ALIMENTOS","d":["Organizado por la Hermandad Nuestra Señora de la Esperanza Macarena y Jesús Cautivo."],"l":"Plaza de la Santa Paz. C/ Cardencha","c":"solidario","p":""},{"f":"2026-12-20","h":"12:00","hf":"","t":"FIESTA DE NAVIDAD","d":["Organizado por la A.VV. “Peral, Aguas y Entorno”."],"l":"Sede Social del Peral. Paraje del Peral","c":"convivencia","p":""},{"f":"2026-12-20","h":"12:00","hf":"","t":"XV CARRERA SOLIDARIA DE PAPÁ NOEL","d":["Organizado por Valdepeñas Athletics Club."],"l":"Salida: Plaza de España","c":"reyes","p":""},{"f":"2026-12-20","h":"12:00","hf":"14:00","t":"RONDA DE VILLANCICOS “PATRONA, QUEDÉ CON DIOS”","d":["A cargo del Colectivo Etnográfico Cuadrilla del Jerimoje.","Recorre las calles céntricas."],"l":"Salida: Plazoleta del Convento","c":"musica","p":""},{"f":"2026-12-20","h":"12:30","hf":"","t":"PARTIDO DE BALONCESTO","d":["BV Albert Junior Femenino – CEI Toledo.","Organizado por la Asociación El Candil Club de Baloncesto."],"l":"Polideportivo “La Molineta”","c":"deporte","p":""},{"f":"2026-12-20","h":"17:00","hf":"","t":"BINGO NAVIDEÑO","d":["Organizado por la A.VV. Barrio del Lucero."],"l":"Centro Social Lucero. C/ Luz","c":"convivencia","p":""},{"f":"2026-12-20","h":"17:30","hf":"","t":"RECITAL DE VILLANCICOS","d":["A cargo del Coro Rociero “Santo Cristo”."],"l":"Residencia “Nuestra Señora de Consolación”. C/ San Juan","c":"musica","p":""},{"f":"2026-12-20","h":"18:00","hf":"","t":"ZAMBOMBÁ DE VILLANCICOS Y MERCADILLO NAVIDEÑO","d":["Organizado por la Hermandad Nuestra Señora de la Esperanza Macarena y Jesús Cautivo."],"l":"Plaza de la Santa Paz. C/ Cardencha","c":"musica","p":""},{"f":"2026-12-20","h":"19:45","hf":"","t":"RECITAL DE NAVIDAD A CARGO DE LA AGRUPACIÓN CORAL “MAESTRO IBÁÑEZ”","d":[],"l":"Convento de los Padres Trinitarios. C/ Virgen","c":"musica","p":""},{"f":"2026-12-21","h":"17:00","hf":"20:30","t":"MERCADILLO SOLIDARIO","d":["Organizado por la A.C.V. Virgen de Los Llanos."],"l":"Plazoleta de la Yenka","c":"solidario","p":""},{"f":"2026-12-21","h":"17:30","hf":"19:30","t":"DECORA TU NAVIDAD CON CÁSCARA DE HUEVO","d":["Organizado por la Asociación de Folklore “Raigambre”.","Inscripción previa en la Biblioteca Pública “Ana de Castro”."],"l":"Sala de Usos Múltiples. Centro Cultural “La Confianza”. C/ Real","c":"infantil","p":"","ins":1},{"f":"2026-12-21","h":"18:00","hf":"","t":"CUENTACUENTOS “LA FAMILIA EN NAVIDAD”","d":["A cargo de Carmen Lara.","Posteriormente, se degustará una gran chocolatada con tortas.","Organizado por la A.VV. Zona Centro Nuestra Señora de Consolación."],"l":"Edificio Valcentro, 1ª Planta, Salón de actos. C/ Virgen","c":"infantil","p":""},{"f":"2026-12-21","h":"18:30","hf":"","t":"ENTREGA DE PREMIOS VII CONCURSO DE DECORACIÓN NAVIDEÑA EN FACHADAS Y ESTABLECIMIENTOS DE HOSTELERÍA","d":["El lugar se comunicará previamente a través de los medios de comunicación, redes sociales y directamente a los participantes."],"l":"Lugar por confirmar","c":"convivencia","p":""},{"f":"2026-12-22","h":"11:30","hf":"","t":"ENCUENTRO NAVIDEÑO CON FAMILIARES DE PERSONAS USUARIAS DEL CENTRO DE DÍA","d":["Organizado por el Centro de Día Municipal “Lucero”.","Acceso con invitación."],"l":"Centro Municipal de Mayores “Lucero”. C/ Zarzas","c":"convivencia","p":"","ins":1},{"f":"2026-12-22","h":"17:00","hf":"","t":"RECITAL DE NAVIDAD A CARGO DE LA AGRUPACIÓN CORAL “MAESTRO IBÁÑEZ”","d":[],"l":"Hospital General de Valdepeñas","c":"musica","p":""},{"f":"2026-12-22","h":"17:00","hf":"20:30","t":"TARDE DE JUEGOS DE MESA","d":["De 7 a 99 años."],"l":"Sala de Usos Múltiples. Centro Cultural “La Confianza”. C/ Real","c":"convivencia","p":""},{"f":"2026-12-22","h":"18:00","hf":"","t":"CONCURSO DE JUEGOS DE MESA","d":["Organizado por la A.VV. Zona Centro Nuestra Señora de Consolación."],"l":"Edificio Valcentro, 2ª Planta, Sede de la Asociación. C/ Virgen","c":"convivencia","p":""},{"f":"2026-12-22","h":"19:00","hf":"","t":"EXHIBICIÓN DE NAVIDAD DE NATACIÓN ARTÍSTICA","d":["Organizado por la Escuela Deportiva Municipal de Natación Artística."],"l":"Piscina cubierta. Complejo Deportivo “Ciudad de Valdepeñas”. C/ Postas","c":"deporte","p":""},{"f":"2026-12-22","h":"19:00","hf":"20:00","t":"BAILE DE VILLANCICOS","d":["A cargo del alumnado del Estudio de Ballet “Irene Campillo”."],"l":"Plaza de España","c":"musica","p":""},{"f":"2026-12-22","h":"20:30","hf":"","t":"MARIANELA, UN NUEVO MUSICAL","d":["A cargo del Grupo de Teatro “Lorenzo Medina”.","Precio de la entrada: 15 euros. Venta de entradas: a partir del 1 de diciembre, de lunes a viernes, de 18:00 a 19:00 horas en el Centro Cultural “La Confianza”. Y desde fuera de Valdepeñas, a partir del 2 de diciembre, de lunes a viernes, llamando al 626 902 092, de 16:30 a 17:30 horas."],"l":"Teatro-Auditorio “Francisco Nieva”. Plaza San Nicasio","c":"escena","p":"15 euros"},{"f":"2026-12-23","h":"11:00","hf":"14:00","t":"MESA REPARTIENDO ESPERANZA","d":["Organizado por la Hermandad Nuestra Señora de la Esperanza Macarena y Jesús Cautivo."],"l":"Plaza de España","c":"solidario","p":""},{"f":"2026-12-23","h":"17:00","hf":"","t":"LLEGADA DE PAPÁ NOEL A LA PLAZOLETA DE LA YENKA","d":["Organizado por la A.C.V. Virgen de Los Llanos."],"l":"Plazoleta de la Yenka. Avenida de los Estudiantes","c":"reyes","p":""},{"f":"2026-12-23","h":"19:00","hf":"","t":"CANTOS POR LA CALLE A CARGO DE LA AGRUPACIÓN CORAL “MAESTRO IBÁÑEZ”","d":[],"l":"Salida: Centro Cultural “La Confianza”. C/ Real","c":"musica","p":""},{"f":"2026-12-23","h":"19:00","hf":"","t":"ESPECTÁCULO DE NARRACIÓN ORAL “LA OTRA HISTORIA DE LA NAVIDAD”","d":["A cargo de Begoña Sánchez.","Dirigido a público familiar e infantil a partir de 5 años.","Retirada de invitaciones en la Biblioteca pública."],"l":"Salón de actos. Centro Cultural “La Confianza”. C/ Real","c":"infantil","p":"","ins":1},{"f":"2026-12-23","h":"20:30","hf":"","t":"MARIANELA, UN NUEVO MUSICAL","d":["A cargo del Grupo de Teatro “Lorenzo Medina”.","Precio de la entrada: 15 euros. Venta de entradas: a partir del 1 de diciembre, de lunes a viernes, de 18:00 a 19:00 horas en el Centro Cultural “La Confianza”. Y desde fuera de Valdepeñas, a partir del 2 de diciembre, de lunes a viernes, llamando al 626 902 092, de 16:30 a 17:30 horas."],"l":"Teatro-Auditorio “Francisco Nieva”. Plaza San Nicasio","c":"escena","p":"15 euros"},{"f":"2026-12-26","h":"09:00","hf":"","t":"INICIO DEL II TORNEO DE NAVIDAD","d":["Días de celebración: 26 y 27 de diciembre.","Organizado por C.D.E.F.B. Atlético Valdepeñas."],"l":"Ciudad Deportiva “Virgen de la Cabeza”. Avenida del Sur","c":"deporte","p":""},{"f":"2026-12-26","h":"09:30","hf":"","t":"INICIO DEL IV TORNEO DE NAVIDAD DE VOLEIBOL","d":["Organizado por el C.D. Voleibol Valdepeñas K13."],"l":"Pabellón Cubierto. Polideportivo “La Molineta”","c":"deporte","p":""},{"f":"2026-12-26","h":"16:00","hf":"","t":"XIV TORNEO DE AJEDREZ DE NAVIDAD","d":["Organizado por el Club de Ajedrez “Los Molinos”."],"l":"Museo del Vino. C/ Princesa","c":"deporte","p":""},{"f":"2026-12-26","h":"16:00","hf":"","t":"I SAN SILVESTRE DE VALDEPEÑAS","d":["Organizado por Run Inteligente.","Inscripciones en DXT Chiprun."],"l":"Salida y meta: Avenida 1º de Julio","c":"deporte","p":"","ins":1},{"f":"2026-12-26","h":"17:00","hf":"","t":"VELADA NAVIDEÑA","d":["Con villancicos y Mercadillo de Arte Joven.","Organizada por la A.VV. Barrio del Lucero."],"l":"Explanada del Centro Social Lucero (C/ Luz) y Parque Nuestra Señora de la Paz","c":"convivencia","p":""},{"f":"2026-12-26","h":"18:00","hf":"","t":"ZAMBOMBÁ","d":["A cargo del Coro Rociero “Santo Cristo”."],"l":"Explanada del Centro Social Lucero. C/ Luz","c":"musica","p":""},{"f":"2026-12-26","h":"19:30","hf":"","t":"CONCIERTO DE NAVIDAD “25 NAVIDADES DE PELÍCULA” A CARGO DE LA UNIÓN MUSICAL “CIUDAD DE VALDEPEÑAS”","d":[],"l":"Teatro-Auditorio “Francisco Nieva”. Plaza de San Nicasio","c":"musica","p":""},{"f":"2026-12-27","h":"11:00","hf":"","t":"APERTURA DEL SALÓN DE INFANCIA Y JUVENTUD “CHICOLANDIA”","d":["Del 27 al 30 de diciembre y del 2 al 4 de enero, de 11:00 a 14:00 horas y de 16:30 a 20:00 horas.","AUTOBÚS CHICOLANDIA:","• Domingo 27 de diciembre, sábado 2 y domingo 3 de enero: Línea 1. Horario: De 10:30 a 14:00 y de 16:00 a 20:00 horas, con la ampliación de las siguientes paradas:","  • Capilla Virgen de Fátima.","  • Camino del Ratón.","  • Seis de Junio, esquina Virgen.","  • Seis de Junio, esquina Cantarranas.","• Lunes 28, martes 29, miércoles 30 de diciembre y lunes 4 de enero: Líneas 1 y 2. Horario habitual de recorrido y paradas."],"l":"Pabellón Ferial “Esteban López Vega”. Avenida del Vino","c":"infantil","p":"","dias":["2026-12-27","2026-12-28","2026-12-29","2026-12-30","2027-01-02","2027-01-03","2027-01-04"]},{"f":"2026-12-27","h":"17:00","hf":"","t":"VISITA DE LOS CARTEROS REALES A LOS NIÑOS DEL BARRIO","d":["Organizado por la A.VV. Barrio del Lucero."],"l":"Explanada del Centro Social Lucero. C/ Luz","c":"reyes","p":""},{"f":"2026-12-27","h":"17:30","hf":"","t":"RECITAL DE VILLANCICOS","d":["A cargo del Coro Rociero “Santo Cristo”."],"l":"Residencia “Monteval”. C/ Amapola","c":"musica","p":""},{"f":"2026-12-28","h":"20:30","hf":"","t":"ENTREGA DE PREMIOS DE LOS DIFERENTES CONCURSOS","d":["A continuación, actuación de villancicos, a cargo de “Alma Rociera”.","Organizado por la A.VV. Zona Centro Nuestra Señora de Consolación."],"l":"Edificio Valcentro, 2ª Planta. C/ Virgen","c":"convivencia","p":""},{"f":"2026-12-28","h":"21:00","hf":"","t":"INICIO DEL TORNEO DE NAVIDAD DE FÚTBOL SALA","d":["Días de celebración: 28 y 29 de diciembre, 2 y 3 de enero.","Organizado por el C.D. Fútbol Sala Valdepeñas."],"l":"Ciudad Deportiva “Virgen de la Cabeza”. Avenida del Sur","c":"deporte","p":""},{"f":"2026-12-29","h":"17:00","hf":"20:30","t":"MERCADILLO DE LIBROS OLVIDADOS","d":["Venta de libros de segunda mano, provenientes de donaciones, a beneficio de “Proyecto Sueños”, que desarrolla la comunidad Salesiana de Valdepeñas."],"l":"Patio de columnas del Centro Cultural “La Confianza”. C/ Real","c":"cultura","p":""},{"f":"2026-12-30","h":"11:00","hf":"","t":"PRE – CAMPANADAS FIN DE AÑO","d":["Con la actuación de la Cuadrilla del Jerimoje.","Organizado por el Centro Municipal de Mayores “Lucero”","Actividad dirigida a las personas socias del Centro."],"l":"Centro Municipal de Mayores “Lucero”. C/ Zarzas","c":"convivencia","p":""},{"f":"2026-12-30","h":"17:00","hf":"20:30","t":"MERCADILLO DE LIBROS OLVIDADOS","d":["Venta de libros de segunda mano, provenientes de donaciones, a beneficio de “Proyecto Sueños”, que desarrolla la comunidad Salesiana de Valdepeñas."],"l":"Patio de columnas del Centro Cultural “La Confianza”. C/ Real","c":"cultura","p":""},{"f":"2027-01-02","h":"12:00","hf":"","t":"SALIDA PROCESIONAL A COSTAL DE LA IMAGEN DEL SANTÍSIMO NOMBRE DE JESÚS","d":["Organizado por el Grupo Joven de la Hermandad de Nuestra Señora de la Soledad de la Parroquia del Cristo de la Misericordia.","Recorrido: Constitución, Cristo, Acera del Cristo, Norte, Avenida 1º de Julio, Luis Madrid Sánchez, Sor Cándida, Bernardo de Balbuena y Constitución."],"l":"Salida: Parroquia del Cristo de la Misericordia","c":"tradicion","p":""},{"f":"2027-01-03","h":"11:00","hf":"13:30","t":"TREN NEUMÁTICO INFANTIL","d":["Paradas: Centro Social “Cachiporro” (Parque de Las Infantas) y Plazoleta del Carmen (C/ Amapola)."],"l":"Centro Social “Cachiporro”","sub":"Barrios: Cachiporro y La Manzana","c":"infantil","p":""},{"f":"2027-01-03","h":"12:00","hf":"14:00","t":"VILLANCICOS EN LA CALLE","d":["A cargo del Coro Rociero “Santo Cristo”.","Organizado por la Concejalía de Festejos."],"l":"Calles céntricas","c":"musica","p":""},{"f":"2027-01-03","h":"17:00","hf":"19:30","t":"TREN NEUMÁTICO INFANTIL","d":["Paradas: Plazoleta de la Yenka (Avenida de los Estudiantes) y Paseo de la Estación (Frente al edificio “Manserja”)."],"l":"Plazoleta de la Yenka","sub":"Barrios: Los Llanos y Santo Cristo","c":"infantil","p":""},{"f":"2027-01-04","h":"11:00","hf":"13:30","t":"TREN NEUMÁTICO INFANTIL","d":["Paradas: Plaza de Toros (C/ General Margallo), Ermita Virgen de la Cabeza (C/ Virgen) y Plazoleta de Fátima (Travesía Calvario)."],"l":"Plaza de Toros","sub":"Barrios: Lucero, Virgen de la Cabeza, Fátima y San Pedro","c":"infantil","p":""},{"f":"2027-01-04","h":"17:00","hf":"19:30","t":"TREN NEUMÁTICO INFANTIL","d":[],"l":"Plaza de España (Calle Virgen)","sub":"Barrio: Zona Centro","c":"infantil","p":""},{"f":"2027-01-04","h":"18:00","hf":"","t":"LLEGADA DE LOS EMISARIOS REALES","d":["Recogida de cartas para SS.MM. Los Reyes Magos, animada por un espectáculo infantil.","En caso de lluvia, la recogida de cartas se realizará en el interior del Ayuntamiento."],"l":"Plaza de España","c":"reyes","p":""},{"f":"2027-01-04","h":"18:00","hf":"","t":"XVIII ROSCÓN SOLIDARIO","d":["Organizado por la Bolsa de Caridad “Stmo. Cristo de la Misericordia”."],"l":"Plaza de España","c":"solidario","p":""},{"f":"2027-01-05","h":"11:00","hf":"14:00","t":"TREN NEUMÁTICO INFANTIL","d":[],"l":"Plazoleta del Convento (Calle Virgen)","sub":"Barrio: Zona Centro","c":"infantil","p":""},{"f":"2027-01-05","h":"11:00","hf":"","t":"DESAYUNO CON ROSCÓN","d":["Organizado por el Centro Municipal de Mayores “Lucero”.","Inscripción previa. Actividad dirigida a las personas socias del Centro."],"l":"Centro Municipal de Mayores “Lucero”. C/ Zarzas","c":"convivencia","p":"","ins":1},{"f":"2027-01-05","h":"17:30","hf":"","t":"RECEPCIÓN DE SS.MM. LOS REYES MAGOS POR PARTE DE LAS AUTORIDADES","d":[],"l":"Avenida Gregorio Prieto (frente al Molino “Gregorio Prieto”)","c":"reyes","p":""},{"f":"2027-01-05","h":"18:00","hf":"","t":"CABALGATA DE REYES MAGOS","d":["Con la participación de los grupos: “Redacción Marchosa”, “Kachico Pan, Kachico Queso”, “Chocolatinas”, “Tritón Charanga”, “Los Justos y más”, la agrupación musical “Maestro Ibáñez” y la Unión Musical “Ciudad de Valdepeñas”.","Recorrido: Avenida Gregorio Prieto, Seis de Junio, Avenida Primero de Julio, Virgen y Plaza de España."],"l":"Salida: Molino “Gregorio Prieto”","c":"reyes","p":""},{"f":"2027-01-05","h":"20:30","hf":"","t":"MENSAJE DE S.M. EL REY MELCHOR","d":[],"l":"Balcón del Ayuntamiento. Plaza de España","c":"reyes","p":""},{"f":"2027-01-05","h":"21:00","hf":"","t":"SORTEO “VALDEPEÑAS TE REGALA NAVIDAD”","d":[],"l":"Salón de Plenos del Excmo. Ayuntamiento. Plaza de España","c":"convivencia","p":""},{"f":"2027-01-05","h":"22:30","hf":"","t":"LLEGADA DE SS.MM. LOS REYES MAGOS DE ORIENTE A CONSOLACIÓN N-IV","d":["Entrega de regalos."],"l":"Centro Social “Consolación N-IV”. Consolación N-IV","c":"reyes","p":""},{"f":"2027-01-06","h":"11:00","hf":"","t":"DESAYUNO DE CHOCOLATE CON TORTAS Y LLEGADA DE SS.MM. LOS REYES MAGOS","d":["Organizado por la A.C.V. Virgen de Los Llanos."],"l":"Plazoleta de la Yenka. Avenida de los Estudiantes","c":"reyes","p":""},{"f":"2027-01-14","h":"17:30","hf":"","t":"CAFÉ-TERTULIA","d":["A cargo de Begoña Delgado Moya, Psicóloga en el Centro de la Mujer de Valdepeñas.","Organizado por la A.VV. Zona Centro Nuestra Señora de Consolación."],"l":"Edificio Valcentro, 1ª Planta, Salón de actos. C/ Virgen","c":"cultura","p":""},{"f":"2027-01-16","h":"19:00","hf":"","t":"HOGUERA DE SAN ANTÓN","d":["Organizado por la Hermandad de Jesús Orando en el Huerto y María Santísima de la Amargura."],"l":"C/ Tercia, junto a la Plaza de la Independencia","c":"tradicion","p":""},{"f":"2027-01-16","h":"19:30","hf":"","t":"HOGUERA DE SAN ANTÓN","d":["Organizado por la A.VV. Juan Alcaide."],"l":"Explanada del Centro Social “Cachiporro” (junto al Parque de Las Infantas)","c":"tradicion","p":""},{"f":"2027-01-16","h":"19:30","hf":"","t":"HOGUERA DE SAN ANTÓN","d":["Organizado por la A.VV. Zona Centro Nuestra Señora de Consolación."],"l":"C/ Veracruz (solar junto al Auditorio “Inés Ibáñez Braña”)","c":"tradicion","p":""},{"f":"2027-01-16","h":"20:00","hf":"","t":"HOGUERA DE SAN ANTÓN","d":["Organizado por la A.VV. Barrio del Lucero."],"l":"Explanada del Centro Social Lucero. C/ Luz","c":"tradicion","p":""},{"f":"2027-01-17","h":"10:00","hf":"","t":"XXIX TROFEO DE NAVIDAD DE TIRO CON ARCO","d":["Organizado por el C.D. Tiro con Arco “Aljaba”."],"l":"Ciudad Deportiva “Virgen de la Cabeza”. Avenida del Sur","c":"deporte","p":""}];
+const CAT = {
+  reyes:{n:"Reyes y Papá Noel",c:"#b8322a"},
+  infantil:{n:"Infantil",c:"#d1792a"},
+  escena:{n:"Teatro",c:"#7a3e8e"},
+  musica:{n:"Música",c:"#2a5f8f"},
+  belenes:{n:"Belenes y luces",c:"#2f7d5b"},
+  deporte:{n:"Deporte",c:"#167a8c"},
+  solidario:{n:"Solidario",c:"#c2477a"},
+  cultura:{n:"Cultura",c:"#4b5f9e"},
+  tradicion:{n:"Tradición",c:"#8a5a2b"},
+  convivencia:{n:"Convivencia",c:"#5b6b7a"}
+};
+const SUGS = ["Belén","Villancicos","Zambombá","Papá Noel","Reyes","Chicolandia","Baloncesto","Teatro","Hoguera","La Confianza","Plaza de España","Mercadillo"];
+const DS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const MS = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+
+const pad = n => String(n).padStart(2,"0");
+const iso = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const fecha = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); };
+const HOY = iso(new Date());
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+EV.forEach((e,i)=>{
+  e.id=i;
+  e.txt = norm([e.t,e.sub||"",e.l,...e.d,CAT[e.c].n].join(" "));
+});
+
+// días que tienen actividad
+const porDia = {};
+EV.forEach(e=>{ (porDia[e.f] ||= []).push(e); });
+const largos = EV.filter(e=>e.r||e.dias);
+function abiertoEn(e,f){
+  if(e.dias) return e.dias.includes(f) && e.f!==f;
+  return e.r && f>e.r[0] && f<=e.r[1];
+}
+
+// cifras
+const nDias = Object.keys(porDia).length;
+const lugares = new Set(EV.map(e=>e.l)).size;
+document.getElementById("cifras").innerHTML =
+  `<div class="cifra"><b>${EV.length}</b><span>actividades</span></div>
+   <div class="cifra"><b>${nDias}</b><span>días con programa</span></div>
+   <div class="cifra"><b>${EV.filter(e=>/villancic|zambomb/.test(e.txt)).length}</b><span>citas con villancicos y zambombás</span></div>`;
+
+// sugerencias
+document.getElementById("sugs").innerHTML = SUGS.map(s=>`<button class="sug">${s}</button>`).join("");
+document.getElementById("sugs").addEventListener("click",ev=>{
+  if(ev.target.classList.contains("sug")){ q.value=ev.target.textContent; diaSel=null; pintar(); }
+});
+
+// calendario
+const cal = document.getElementById("cal");
+(function(){
+  let d=fecha("2026-11-26"), fin=fecha("2027-01-22"), html="", mesAct=-1;
+  const marcas = new Set(["2026-11-26","2026-12-24","2026-12-25","2026-12-31","2027-01-01","2027-01-05","2027-01-06"]);
+  while(d<=fin){
+    const f=iso(d), m=d.getMonth();
+    if(m!==mesAct){ if(mesAct>=0) html+="</div>"; html+=`<div class="mes"><span class="mes-et">${MS[m].slice(0,3)}</span>`; mesAct=m; }
+    const n=(porDia[f]||[]).length;
+    const dots = n? `<i>${"<u></u>".repeat(Math.min(3,Math.ceil(n/4)))}</i>`:"";
+    const cls = ["dia", f<HOY?"pasado":"", f===HOY?"hoy":"", marcas.has(f)?"marca":""].join(" ");
+    html+=`<button class="${cls}" data-f="${f}" ${n?"":"disabled"} title="${n?n+" actividades":"Sin actividades"}"><small>${DS[d.getDay()].slice(0,2)}</small><b>${d.getDate()}</b>${dots}</button>`;
+    d.setDate(d.getDate()+1);
+  }
+  cal.innerHTML = html+"</div>";
+})();
+let diaSel=null;
+cal.addEventListener("click",ev=>{
+  const b=ev.target.closest(".dia"); if(!b||b.disabled) return;
+  diaSel = diaSel===b.dataset.f ? null : b.dataset.f;
+  q.value=""; pintar(); arriba();
+});
+
+const q=document.getElementById("q"), borrar=document.getElementById("borrar");
+let t; q.addEventListener("input",()=>{ clearTimeout(t); t=setTimeout(()=>{ if(q.value.trim()) diaSel=null; pintar(); },120); });
+borrar.onclick=()=>{ q.value=""; pintar(); q.focus(); };
+document.getElementById("todo").onclick=()=>{ q.value=""; diaSel=null; pintar(); };
+
+function resalta(texto,terms){
+  let h=esc(texto); if(!terms.length) return h;
+  // resaltado insensible a tildes
+  const n=norm(h); let out="",i=0; const marks=[];
+  terms.forEach(tm=>{ let p=n.indexOf(tm); while(p>-1){ marks.push([p,p+tm.length]); p=n.indexOf(tm,p+tm.length);} });
+  if(!marks.length) return h;
+  marks.sort((a,b)=>a[0]-b[0]);
+  const m2=[]; marks.forEach(m=>{ const u=m2[m2.length-1]; if(u&&m[0]<=u[1]) u[1]=Math.max(u[1],m[1]); else m2.push([...m]); });
+  m2.forEach(([a,b])=>{ out+=h.slice(i,a)+"<mark>"+h.slice(a,b)+"</mark>"; i=b; });
+  return out+h.slice(i);
+}
+const PIN='<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+
+function tarjeta(e,terms){
+  const hora = e.h ? `<div class="hora">${e.h}${e.hf?`<small>a ${e.hf}</small>`:""}</div>` : `<div class="hora sin">Antes y después de misa</div>`;
+  const tags = `<span class="tag" style="background:${CAT[e.c].c}">${CAT[e.c].n}</span>`
+    + (e.p?`<span class="tag pre">${e.p}</span>`:"")
+    + (e.ins?`<span class="tag alt">Inscripción o invitación</span>`:"")
+    + (e.r?`<span class="tag alt">Hasta el ${fecha(e.r[1]).getDate()} de ${MS[fecha(e.r[1]).getMonth()]}</span>`:"");
+  const ps = e.d.map(x=>{
+    const cls = x.startsWith("  • ")?"li2":x.startsWith("• ")?"li":"";
+    return `<p class="${cls}">${resalta(x.trim(),terms)}</p>`;
+  });
+  const abrir = terms.length && e.d.some(x=>terms.some(tm=>norm(x).includes(tm)));
+  let det="";
+  if(ps.length<=2 || abrir) det=`<div class="det">${ps.join("")}</div>`;
+  else det=`<div class="det">${ps.slice(0,1).join("")}<div hidden>${ps.slice(1).join("")}</div></div><button class="mas">Más información +</button>`;
+  return `<article class="ev ${e.f<HOY?"pasado":""}">
+    ${hora}
+    <div class="cuerpo">
+      <div class="cab">${tags}</div>
+      <div class="tit">${resalta(e.t,terms)}</div>
+      ${e.sub?`<div class="sub">${resalta(e.sub,terms)}</div>`:""}
+      ${e.l?`<div class="lug">${PIN}<span>${resalta(e.l,terms)}</span></div>`:""}
+      ${det}
+    </div></article>`;
+}
+document.getElementById("lista").addEventListener("click",ev=>{
+  if(ev.target.classList.contains("mas")){
+    const h=ev.target.previousElementSibling.querySelector("[hidden]");
+    if(h){ h.hidden=false; ev.target.remove(); }
+  }
+  const a=ev.target.closest("a[data-q]");
+  if(a){ q.value=a.dataset.q; diaSel=null; pintar(); arriba(); }
+});
+
+function cabecera(f,n){
+  const d=fecha(f);
+  return `<h2>${DS[d.getDay()]} ${d.getDate()} de ${MS[d.getMonth()]}<span class="n">${n} ${n===1?"actividad":"actividades"}</span></h2>`;
+}
+
+function pintar(){
+  const raw=q.value.trim();
+  borrar.style.display = raw?"block":"none";
+  const terms = norm(raw).split(/\s+/).filter(Boolean);
+  document.querySelectorAll(".dia").forEach(b=>b.classList.toggle("sel",b.dataset.f===diaSel));
+  let res = EV;
+  if(diaSel) res = res.filter(e=>e.f===diaSel);
+  if(terms.length) res = res.filter(e=>terms.every(tm=>e.txt.includes(tm)));
+  const grupos={}; res.forEach(e=>(grupos[e.f] ||= []).push(e));
+  const fechas = Object.keys(grupos).sort();
+  let html="";
+  fechas.forEach(f=>{
+    const lst=grupos[f].sort((a,b)=>(a.h||"00")<(b.h||"00")?-1:1);
+    html+=`<section class="jornada ${f<HOY?"pasada":""}">${cabecera(f,lst.length)}`;
+    if(diaSel){
+      const ab=largos.filter(e=>abiertoEn(e,f));
+      if(ab.length) html+=`<div class="abiertos"><b>Además, abiertos este día:</b> ${ab.map(e=>`<a data-q="${corto(e)[1]}">${corto(e)[0]}</a>`).join(" · ")}</div>`;
+    }
+    html+=lst.map(e=>tarjeta(e,terms)).join("")+"</section>";
+  });
+  if(!fechas.length && diaSel){
+    html=`<section class="jornada">${cabecera(diaSel,0)}</section>`;
+  }
+  if(!res.length) html+=`<div class="vacio"><b>Sin resultados</b>Prueba con otra palabra o elige un día en el calendario.</div>`;
+  document.getElementById("lista").innerHTML=html;
+  const todo=document.getElementById("todo");
+  todo.hidden = !(diaSel||terms.length);
+  let est;
+  if(diaSel && terms.length) est=`${res.length} resultados ese día`;
+  else if(diaSel) est=`${res.length} ${res.length===1?"actividad":"actividades"} este día`;
+  else if(terms.length) est=`${res.length} ${res.length===1?"resultado":"resultados"} para «${esc(raw)}»`;
+  else est=`${EV.length} actividades en ${nDias} días`;
+  document.getElementById("estado").innerHTML=est;
+}
+function corto(e){
+  if(/BELÉN MANCHEGO/.test(e.t)) return ["Belén manchego (Punto de lectura)","Belén manchego"];
+  if(/BELÉN MUNICIPAL/.test(e.t)) return ["Belén municipal (La Confianza)","Belén municipal"];
+  if(/PHOCO/.test(e.t)) return ["Certamen de fotografía PHOCO 26","PHOCO"];
+  if(/CHICOLANDIA/.test(e.t)) return ["Chicolandia (Pabellón Ferial)","Chicolandia"];
+  if(/CASCANUECES/.test(e.t)) return ["Exposición «El Cascanueces»","Cascanueces"];
+  if(/CAVILACIONES/.test(e.t)) return ["Exposición «Cavilaciones», de José Lillo","Cavilaciones"];
+  return [e.t,e.t];
+}
+function arriba(){ const b=document.querySelector(".barra"); if(b.getBoundingClientRect().top<0||window.scrollY>b.offsetTop) window.scrollTo({top:b.offsetTop,behavior:"smooth"}); }
+
+pintar();
+// centrar el calendario en hoy o en el próximo día con actividad
+(function(){
+  const proximo=Object.keys(porDia).sort().find(f=>f>=HOY);
+  const b=cal.querySelector(`[data-f="${proximo||HOY}"]`);
+  if(b) cal.scrollLeft = b.offsetLeft - cal.clientWidth/2 + 22;
+})();
+
+// nieve en la cabecera
+(function(){
+  const c=document.getElementById("nieve"), x=c.getContext("2d"); let W,H,cop=[];
+  function tam(){ W=c.width=c.offsetWidth*devicePixelRatio; H=c.height=c.offsetHeight*devicePixelRatio; }
+  tam(); addEventListener("resize",tam);
+  for(let i=0;i<70;i++) cop.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.6,v:Math.random()*.0012+.0005,o:Math.random()*Math.PI*2});
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function f(){
+    x.clearRect(0,0,W,H);
+    cop.forEach(p=>{
+      if(!reduce){ p.y+=p.v; p.o+=.01; if(p.y>1.05){p.y=-.05;p.x=Math.random();} }
+      x.beginPath(); x.arc((p.x+Math.sin(p.o)*.01)*W,p.y*H,p.r*devicePixelRatio,0,7);
+      x.fillStyle=`rgba(255,255,255,${.25+p.r/4})`; x.fill();
+    });
+    if(!reduce) requestAnimationFrame(f);
+  }
+  f();
+})();
+
+// altura automática para iframe
+(function(){
+  let ult=0;
+  const env=()=>{ const h=document.documentElement.scrollHeight; if(h!==ult){ ult=h; parent.postMessage({iframeHeight:h},"*"); } };
+  new ResizeObserver(env).observe(document.body); addEventListener("load",env);
+})();
+</script>
+</body>
+</html>
