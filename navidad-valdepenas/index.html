@@ -206,7 +206,9 @@ const cal = document.getElementById("cal");
   }
   cal.innerHTML = html+"</div>";
 })();
-let diaSel=null;
+// por defecto, el próximo día con actividades (hoy, 30 de noviembre, es el 1 de diciembre)
+const DIAS_EV=Object.keys(porDia).sort();
+let diaSel=DIAS_EV.find(f=>f>=HOY)||DIAS_EV[DIAS_EV.length-1];
 cal.addEventListener("click",ev=>{
   const b=ev.target.closest(".dia"); if(!b||b.disabled) return;
   diaSel = diaSel===b.dataset.f ? null : b.dataset.f;
