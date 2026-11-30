@@ -40,7 +40,7 @@
 </style></head><body><div class="w">
 <div class="top"><div class="modes" id="modes"><button data-m="w" class="on">Quién gana</button><button data-m="pp">PP</button><button data-m="psoe">PSOE</button><button data-m="vox">Vox</button><button data-m="fa">Frente Amplio</button><button data-m="pa">Participación</button></div></div>
 <div class="bar"><div class="views" id="views"></div><div class="search"><input id="q" placeholder="Busca tu calle o tu municipio" autocomplete="off"><div class="sug" id="sug"></div></div></div>
-<div class="mapw"><div class="map"><svg id="sv"></svg></div><div class="leg" id="leg"></div><div class="attr">© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> © <a href="https://carto.com/attributions" target="_blank">CARTO</a></div></div>
+<div class="mapw"><div class="map"><svg id="sv"></svg></div><div class="leg" id="leg"></div><div class="attr">Esri, HERE, Garmin, © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a></div></div>
 <div class="card"><div class="id" id="id"></div><div><div class="rows" id="rows"></div><div class="yr"><span><i></i>29N</span><span><u></u>2023</span></div></div></div>
 <p class="foot">La Tribuna de Ciudad Real. Fuente: Ministerio del Interior, resultados por mesa.</p></div>
 <script>
@@ -52,7 +52,7 @@ const mix=(h,u)=>{const n=parseInt(h.slice(1),16),a=[n>>16,n>>8&255,n&255],b=[24
 const cl=x=>Math.max(0,Math.min(1,x));
 let mode='w',sel=null,hl=[];const P={},sv=$('sv');
 const VW={Provincia:[0,0,D.W,D.H]};
-const gT=document.createElementNS(NS,'g'),gS=document.createElementNS(NS,'g'),gM=document.createElementNS(NS,'g');sv.append(gT,gS,gM);
+const gT=document.createElementNS(NS,'g'),gS=document.createElementNS(NS,'g'),gR=document.createElementNS(NS,'g'),gM=document.createElementNS(NS,'g');gR.style.pointerEvents='none';sv.append(gT,gS,gR,gM);
 Object.entries(D.S).forEach(([k,s])=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',s.d);p.setAttribute('class','s');p._k=k;gS.appendChild(p);P[k]=p});
 Object.values(D.mun).forEach(d=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('class','m');gM.appendChild(p)});
 
@@ -68,14 +68,14 @@ function inv(x,y){const E=x*10+322000-500000,Nn=4382000-y*10,M=Nn/k0,mu=M/(a0*(1
  const lat=p1-(N1*t/R1)*(Dd*Dd/2-(5+3*T1+10*C1-4*C1*C1-9*ep2)*Dd**4/24+(61+90*T1+298*C1+45*T1*T1-252*ep2-3*C1*C1)*Dd**6/720),lon=L0+(Dd-(1+2*T1+C1)*Dd**3/6+(5-2*C1+28*T1-3*C1*C1+8*ep2+24*T1*T1)*Dd**5/120)/c;
  return[lon*180/Math.PI,lat*180/Math.PI]}
 const t2l=(x,y,z)=>{const n=2**z;return[x/n*360-180,Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI]},l2t=(lon,lat,z)=>{const n=2**z,r=lat*Math.PI/180;return[(lon+180)/360*n,(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n]};
-function tiles(vb,on){document.body.classList.toggle('base',on);gT.innerHTML='';if(!on)return;
+function tiles(vb,on){document.body.classList.toggle('base',on);gT.innerHTML='';gR.innerHTML='';if(!on)return;
  const px=sv.getBoundingClientRect().width||900,mpp=vb[2]*10/px,c=inv(vb[0]+vb[2]/2,vb[1]+vb[3]/2);
- let z=Math.round(Math.log2(156543*Math.cos(c[1]*Math.PI/180)/mpp));z=Math.max(9,Math.min(18,z));
+ let z=Math.round(Math.log2(156543*Math.cos(c[1]*Math.PI/180)/mpp));z=Math.max(9,Math.min(18,z+1));
  const A=inv(vb[0],vb[1]),B=inv(vb[0]+vb[2],vb[1]+vb[3]),t0=l2t(Math.min(A[0],B[0]),Math.max(A[1],B[1]),z),t1=l2t(Math.max(A[0],B[0]),Math.min(A[1],B[1]),z);
  for(let X=Math.floor(t0[0]);X<=Math.floor(t1[0]);X++)for(let Y=Math.floor(t0[1]);Y<=Math.floor(t1[1]);Y++){
   const nw=fwd(...t2l(X,Y,z)),ne=fwd(...t2l(X+1,Y,z)),sw=fwd(...t2l(X,Y+1,z));const im=document.createElementNS(NS,'image');
-  im.setAttribute('href',`https://${'abcd'[(X+Y)%4]}.basemaps.cartocdn.com/rastertiles/voyager/${z}/${X}/${Y}@2x.png`);im.setAttribute('width',1.003);im.setAttribute('height',1.003);im.setAttribute('preserveAspectRatio','none');
-  im.setAttribute('transform',`matrix(${ne[0]-nw[0]},${ne[1]-nw[1]},${sw[0]-nw[0]},${sw[1]-nw[1]},${nw[0]},${nw[1]})`);gT.appendChild(im)}}
+  im.setAttribute('width',1.003);im.setAttribute('height',1.003);im.setAttribute('preserveAspectRatio','none');
+  im.setAttribute('transform',`matrix(${ne[0]-nw[0]},${ne[1]-nw[1]},${sw[0]-nw[0]},${sw[1]-nw[1]},${nw[0]},${nw[1]})`);const lb=im.cloneNode();im.setAttribute('href',`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/${z}/${Y}/${X}`);lb.setAttribute('href',`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/${z}/${Y}/${X}`);gT.appendChild(im);gR.appendChild(lb)}}
 let cur='Provincia';
 Object.entries(D.views).forEach(([n,v])=>{if(!v.c)return;const b=v.vb,cx=b[0]+b[2]/2,cy=b[1]+b[3]/2;let h=b[3]*1.3,w=Math.max(b[2]*1.3,h*1.25);VW[n]=[cx-w/2,cy-h/2,w,h]});
 function setView(vb,name){sv.setAttribute('viewBox',vb.join(' '));cur=name;tiles(vb,name!=='Provincia');document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===name));gM.style.display=name==='Provincia'?'':'none'}
