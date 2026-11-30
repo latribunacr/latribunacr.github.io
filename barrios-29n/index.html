@@ -15,6 +15,7 @@
 .search input:focus{border-color:var(--az)}
 .sug{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid var(--linea);border-radius:12px;box-shadow:0 10px 24px rgba(30,53,80,.16);z-index:9;display:none;max-height:280px;overflow:auto}
 .sug div{padding:8px 12px;cursor:pointer;font-weight:700;display:flex;justify-content:space-between;gap:10px}.sug div small{font-weight:500;color:var(--mute);white-space:nowrap}.sug div.on,.sug div:hover{background:var(--gris)}
+.zb{position:absolute;top:16px;right:16px;display:flex;flex-direction:column;gap:6px;z-index:3}.zb button{width:36px;height:36px;border-radius:10px;border:1.5px solid #c3cfdc;background:rgba(255,255,255,.94);color:var(--noche);font:800 20px/1 Archivo,system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(30,53,80,.12)}.zb button:hover{border-color:var(--az)}.map svg{cursor:grab;touch-action:pan-y}.map svg.drag{cursor:grabbing}
 .mapw{border:1px solid var(--linea);border-top:0;border-radius:0 0 16px 16px;padding:8px;position:relative;background:#fff}
 .map svg{display:block;width:100%;height:auto;max-height:640px}
 .map path.s{stroke:#fff;stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .45s}
@@ -40,7 +41,7 @@
 </style></head><body><div class="w">
 <div class="top"><div class="modes" id="modes"><button data-m="w" class="on">Quién gana</button><button data-m="pp">PP</button><button data-m="psoe">PSOE</button><button data-m="vox">Vox</button><button data-m="fa">Frente Amplio</button></div></div>
 <div class="bar"><div class="views" id="views"></div><div class="search"><input id="q" placeholder="Busca tu calle o tu municipio" autocomplete="off"><div class="sug" id="sug"></div></div></div>
-<div class="mapw"><div class="map"><svg id="sv"></svg></div><div class="leg" id="leg"></div><div class="attr">Esri, HERE, Garmin, © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a></div></div>
+<div class="mapw"><div class="zb"><button id="zi" aria-label="Acercar">+</button><button id="zo" aria-label="Alejar">−</button><button id="zr" aria-label="Volver a la vista inicial" style="font-size:15px">⟲</button></div><div class="map"><svg id="sv"></svg></div><div class="leg" id="leg"></div><div class="attr">Esri, HERE, Garmin, © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a></div></div>
 <div class="card"><div class="id" id="id"></div><div><div class="rows" id="rows"></div><div class="yr"><span><i></i>29N</span><span><u></u>2023</span></div></div></div>
 <p class="foot">La Tribuna de Ciudad Real. Fuente: Ministerio del Interior, resultados por mesa.</p></div>
 <script>
@@ -78,7 +79,20 @@ function tiles(vb,on){document.body.classList.toggle('base',on);gT.innerHTML='';
   im.setAttribute('transform',`matrix(${ne[0]-nw[0]},${ne[1]-nw[1]},${sw[0]-nw[0]},${sw[1]-nw[1]},${nw[0]},${nw[1]})`);const lb=im.cloneNode();im.setAttribute('href',`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/${z}/${Y}/${X}`);lb.setAttribute('href',`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/${z}/${Y}/${X}`);gT.appendChild(im);gR.appendChild(lb)}}
 let cur='Provincia';
 Object.entries(D.views).forEach(([n,v])=>{if(!v.c)return;const b=v.vb,cx=b[0]+b[2]/2,cy=b[1]+b[3]/2;let h=b[3]*1.3,w=Math.max(b[2]*1.3,h*1.25);VW[n]=[cx-w/2,cy-h/2,w,h]});
-function setView(vb,name){sv.setAttribute('viewBox',vb.join(' '));cur=name;tiles(vb,name!=='Provincia');document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===name));gM.style.display=name==='Provincia'?'':'none'}
+let VB=[0,0,D.W,D.H],HOME=VB,tT=null;
+function apply(now){sv.setAttribute('viewBox',VB.join(' '));const z=VB[2]<7000;gM.style.display=z?'none':'';sv.style.touchAction=VB[2]<HOME[2]*.98?'none':'pan-y';clearTimeout(tT);if(now)tiles(VB,z);else tT=setTimeout(()=>tiles(VB,z),180)}
+function setView(vb,name){VB=vb.slice();if(name)HOME=VB;cur=name;apply(true);document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===name))}
+const toSvg=(cx,cy)=>{const pt=sv.createSVGPoint();pt.x=cx;pt.y=cy;return pt.matrixTransform(sv.getScreenCTM().inverse())};
+function zoom(f,cx,cy){const r=sv.getBoundingClientRect();if(cx==null){cx=r.left+r.width/2;cy=r.top+r.height/2}const q=toSvg(cx,cy);let w=Math.min(D.W*1.1,Math.max(25,VB[2]*f));const k=w/VB[2],h=VB[3]*k;VB=[q.x-(q.x-VB[0])*k,q.y-(q.y-VB[1])*k,w,h];apply()}
+$('zi').onclick=()=>zoom(.6);$('zo').onclick=()=>zoom(1/.6);$('zr').onclick=()=>{VB=HOME.slice();apply(true)};
+sv.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey)&&VB[2]>=HOME[2]*.98)return;e.preventDefault();zoom(Math.exp(e.deltaY*.0022),e.clientX,e.clientY)},{passive:false});
+sv.addEventListener('dblclick',e=>{e.preventDefault();zoom(.5,e.clientX,e.clientY)});
+const PT=new Map();let moved=0,pinch=0;
+sv.addEventListener('pointerdown',e=>{PT.set(e.pointerId,[e.clientX,e.clientY]);moved=0;if(PT.size===2){const [a,b]=[...PT.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+sv.addEventListener('pointermove',e=>{if(!PT.has(e.pointerId))return;const o=PT.get(e.pointerId);
+ if(PT.size===1){if(e.pointerType==='touch'&&VB[2]>=HOME[2]*.98)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];moved+=Math.abs(dx)+Math.abs(dy);if(moved<4)return;sv.classList.add('drag');if(!sv.hasPointerCapture(e.pointerId))sv.setPointerCapture(e.pointerId);const a=toSvg(o[0],o[1]),b=toSvg(e.clientX,e.clientY);VB[0]-=b.x-a.x;VB[1]-=b.y-a.y;PT.set(e.pointerId,[e.clientX,e.clientY]);apply()}
+ else if(PT.size===2){PT.set(e.pointerId,[e.clientX,e.clientY]);const [a,b]=[...PT.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch){zoom(pinch/d,(a[0]+b[0])/2,(a[1]+b[1])/2);moved=99}pinch=d}});
+const up=e=>{PT.delete(e.pointerId);if(PT.size<2)pinch=0;sv.classList.remove('drag')};sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
 $('views').innerHTML=Object.keys(VW).map(n=>`<button data-v="${n}">${n==='Alcázar de San Juan'?'Alcázar':n}</button>`).join('');
 $('views').onclick=e=>{const b=e.target.closest('button');if(b)setView(VW[b.dataset.v],b.dataset.v)};
 const ramp={pp:['#0556a1',20,62],psoe:['#e11318',10,60],vox:['#2fa52b',5,37],fa:['#c2387a',0,8],pa:['#46698f',55,90]};
@@ -98,7 +112,7 @@ function pick(k,zoom){if(sel)P[sel].classList.remove('sel');sel=k;P[k].classList
 function light(ks){hl.forEach(k=>P[k].classList.remove('hl'));hl=ks;ks.forEach(k=>{P[k].classList.add('hl');gS.appendChild(P[k])});if(sel)gS.appendChild(P[sel])}
 function zoomTo(ks){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;ks.forEach(k=>{const b=P[k].getBBox();x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height)});
  const w=x1-x0,h=y1-y0;let H=Math.max(h,w/1.5)*1.35+30,W=H*1.5;setView([x0+w/2-W/2,y0+h/2-H/2,W,H],'')}
-sv.onmousemove=e=>{if(e.target._k)card(e.target._k)};sv.onmouseleave=()=>{if(sel)card(sel)};sv.onclick=e=>{if(e.target._k){light([]);pick(e.target._k)}};
+sv.onmousemove=e=>{if(e.target._k)card(e.target._k)};sv.onmouseleave=()=>{if(sel)card(sel)};sv.onclick=e=>{if(moved>=4)return;if(e.target._k){light([]);pick(e.target._k)}};
 document.getElementById('modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;document.querySelectorAll('#modes button').forEach(x=>x.classList.toggle('on',x===b));paint()};
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const MI=Object.entries(D.M).map(([m,n])=>({t:'m',m,n,k:Object.keys(D.S).filter(k=>k.startsWith(m+'|')),z:norm(n)})).sort((a,b)=>a.n.localeCompare(b.n,'es'));
