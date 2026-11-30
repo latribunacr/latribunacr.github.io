@@ -71,7 +71,7 @@ function inv(x,y){const E=x*10+322000-500000,Nn=4382000-y*10,M=Nn/k0,mu=M/(a0*(1
 const t2l=(x,y,z)=>{const n=2**z;return[x/n*360-180,Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI]},l2t=(lon,lat,z)=>{const n=2**z,r=lat*Math.PI/180;return[(lon+180)/360*n,(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n]};
 function tiles(vb,on){document.body.classList.toggle('base',on);gT.innerHTML='';gR.innerHTML='';if(!on)return;
  const px=sv.getBoundingClientRect().width||900,mpp=vb[2]*10/px,c=inv(vb[0]+vb[2]/2,vb[1]+vb[3]/2);
- let z=Math.round(Math.log2(156543*Math.cos(c[1]*Math.PI/180)/mpp));z=Math.max(9,Math.min(18,z+1));
+ let z=Math.round(Math.log2(156543*Math.cos(c[1]*Math.PI/180)/mpp));z=Math.max(9,Math.min(16,z+1));
  const A=inv(vb[0],vb[1]),B=inv(vb[0]+vb[2],vb[1]+vb[3]),t0=l2t(Math.min(A[0],B[0]),Math.max(A[1],B[1]),z),t1=l2t(Math.max(A[0],B[0]),Math.min(A[1],B[1]),z);
  for(let X=Math.floor(t0[0]);X<=Math.floor(t1[0]);X++)for(let Y=Math.floor(t0[1]);Y<=Math.floor(t1[1]);Y++){
   const nw=fwd(...t2l(X,Y,z)),ne=fwd(...t2l(X+1,Y,z)),sw=fwd(...t2l(X,Y+1,z));const im=document.createElementNS(NS,'image');
@@ -83,7 +83,7 @@ let VB=[0,0,D.W,D.H],HOME=VB,tT=null;
 function apply(now){sv.setAttribute('viewBox',VB.join(' '));const z=VB[2]<7000;gM.style.display=z?'none':'';sv.style.touchAction=VB[2]<HOME[2]*.98?'none':'pan-y';clearTimeout(tT);if(now)tiles(VB,z);else tT=setTimeout(()=>tiles(VB,z),180)}
 function setView(vb,name){VB=vb.slice();if(name)HOME=VB;cur=name;apply(true);document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===name))}
 const toSvg=(cx,cy)=>{const pt=sv.createSVGPoint();pt.x=cx;pt.y=cy;return pt.matrixTransform(sv.getScreenCTM().inverse())};
-function zoom(f,cx,cy){const r=sv.getBoundingClientRect();if(cx==null){cx=r.left+r.width/2;cy=r.top+r.height/2}const q=toSvg(cx,cy);let w=Math.min(D.W*1.1,Math.max(25,VB[2]*f));const k=w/VB[2],h=VB[3]*k;VB=[q.x-(q.x-VB[0])*k,q.y-(q.y-VB[1])*k,w,h];apply()}
+function zoom(f,cx,cy){const r=sv.getBoundingClientRect();if(cx==null){cx=r.left+r.width/2;cy=r.top+r.height/2}const q=toSvg(cx,cy);let w=Math.min(D.W*1.1,Math.max(45,VB[2]*f));const k=w/VB[2],h=VB[3]*k;VB=[q.x-(q.x-VB[0])*k,q.y-(q.y-VB[1])*k,w,h];apply()}
 $('zi').onclick=()=>zoom(.6);$('zo').onclick=()=>zoom(1/.6);$('zr').onclick=()=>{VB=HOME.slice();apply(true)};
 sv.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey)&&VB[2]>=HOME[2]*.98)return;e.preventDefault();zoom(Math.exp(e.deltaY*.0022),e.clientX,e.clientY)},{passive:false});
 sv.addEventListener('dblclick',e=>{e.preventDefault();zoom(.5,e.clientX,e.clientY)});
