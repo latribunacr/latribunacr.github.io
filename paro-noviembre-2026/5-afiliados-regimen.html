@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>De dónde salen los nuevos afiliados</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--azul:#004688;--azul2:#00719B;--nav:#3B6A92;--txt:#2F2F2F;--claro:#E8F4F9;--nar:#F28C28}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Source Sans 3',sans-serif;color:var(--txt);background:#fff}
+.w{max-width:680px;margin:0 auto;padding:12px 14px 8px;border-left:5px solid var(--azul2)}
+h2{font-family:'Barlow Condensed';font-weight:700;font-size:22px;color:var(--azul);line-height:1.05;margin-bottom:8px}
+.lbl{font-family:'Barlow Condensed';font-weight:700}svg{width:100%;display:block;overflow:visible}
+.ax{font-size:11px;fill:#7a8b99}.src{font-size:11px;color:#8a9aa8;margin-top:6px}
+.tip{position:fixed;pointer-events:none;background:var(--azul);color:#fff;padding:6px 9px;border-radius:6px;font-size:13px;opacity:0;transition:opacity .15s;white-space:nowrap;z-index:9}
+.tip b{font-family:'Barlow Condensed';font-size:17px;display:block}
+.big{font-family:Barlow Condensed;font-weight:800;font-size:44px;color:var(--azul);line-height:1}.big small{font-size:18px;color:var(--nav);font-weight:600;margin-left:6px}.lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:14px}.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}</style></head><body><div class="w"><h2>De dónde salen los nuevos afiliados</h2><div class="big">+3.957<small>afiliados en un año</small></div><svg id="c"></svg><div class="lg" id="lg"></div><div class="src">Fuente: Seguridad Social · La Tribuna de Ciudad Real</div></div><div class="tip" id="tip"></div>
+<script>
+const NS='http://www.w3.org/2000/svg',fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.'),sg=n=>(n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
+const tip=document.getElementById('tip');function tt(e,h){tip.innerHTML=h;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-6)+'px';tip.style.top=(e.clientY-54)+'px'}
+function hov(n,h){n.addEventListener('mousemove',e=>tt(e,h));n.addEventListener('mouseleave',()=>tip.style.opacity=0);n.addEventListener('touchstart',e=>tt(e.touches[0],h),{passive:true})}
+function anim(n,attrs,delay){setTimeout(()=>{n.style.transition='all .7s cubic-bezier(.2,.8,.2,1)';for(const k in attrs)n.setAttribute(k,attrs[k])},delay)}
+function W(id){return Math.max(300,document.getElementById(id).parentNode.clientWidth)}
+function post(){parent.postMessage({type:'tcr-height',h:document.documentElement.scrollHeight},'*')}
+const D=[["Régimen general", 1974], ["Agrario", 1414], ["Autónomos", 497], ["Empleo de hogar", 123], ["Autónomos agrarios", -50]];
+const C=['#004688','#F28C28','#00719B','#8FC1D6','#C9D6E2'];
+function draw(){const s=document.getElementById('c');s.innerHTML='';const w=W('c'),h=46;s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.style.marginTop='8px';
+const pos=D.filter(d=>d[1]>0),tot=pos.reduce((a,d)=>a+d[1],0);let x=0;pos.forEach(([n,v],i)=>{const wd=w*v/tot;const r=el('rect',{x,y:4,width:0,height:38,fill:C[i]},s);anim(r,{width:Math.max(0,wd-2)},i*150);hov(r,`<b>${sg(v)}</b>${n}`);
+if(wd>50){const t=el('text',{x:x+8,y:29,class:'lbl','font-size':17,fill:i==3?'#004688':'#fff'},s);t.textContent=sg(v)}x+=wd});
+document.getElementById('lg').innerHTML=D.map(([n,v],i)=>`<span><i style="background:${C[i]}"></i>${n} <b>${sg(v)}</b></span>`).join('')}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,200)});draw();new ResizeObserver(post).observe(document.body);
+</script></body></html>

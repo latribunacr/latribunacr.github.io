@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contratos firmados en noviembre</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--azul:#004688;--azul2:#00719B;--nav:#3B6A92;--txt:#2F2F2F;--claro:#E8F4F9;--nar:#F28C28}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Source Sans 3',sans-serif;color:var(--txt);background:#fff}
+.w{max-width:680px;margin:0 auto;padding:12px 14px 8px;border-left:5px solid var(--azul2)}
+h2{font-family:'Barlow Condensed';font-weight:700;font-size:22px;color:var(--azul);line-height:1.05;margin-bottom:8px}
+.lbl{font-family:'Barlow Condensed';font-weight:700}svg{width:100%;display:block;overflow:visible}
+.ax{font-size:11px;fill:#7a8b99}.src{font-size:11px;color:#8a9aa8;margin-top:6px}
+.tip{position:fixed;pointer-events:none;background:var(--azul);color:#fff;padding:6px 9px;border-radius:6px;font-size:13px;opacity:0;transition:opacity .15s;white-space:nowrap;z-index:9}
+.tip b{font-family:'Barlow Condensed';font-size:17px;display:block}
+.lg{font-size:13px;margin-top:4px}.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 4px 0 10px;vertical-align:-1px}</style></head><body><div class="w"><h2>Contratos firmados en noviembre</h2><svg id="c"></svg><div class="lg"><i style="background:#F28C28;margin-left:0"></i>Indefinidos<i style="background:#3B6A92"></i>Temporales</div><div class="src">Fuente: SEPE · La Tribuna de Ciudad Real</div></div><div class="tip" id="tip"></div>
+<script>
+const NS='http://www.w3.org/2000/svg',fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.'),sg=n=>(n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
+const tip=document.getElementById('tip');function tt(e,h){tip.innerHTML=h;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-6)+'px';tip.style.top=(e.clientY-54)+'px'}
+function hov(n,h){n.addEventListener('mousemove',e=>tt(e,h));n.addEventListener('mouseleave',()=>tip.style.opacity=0);n.addEventListener('touchstart',e=>tt(e.touches[0],h),{passive:true})}
+function anim(n,attrs,delay){setTimeout(()=>{n.style.transition='all .7s cubic-bezier(.2,.8,.2,1)';for(const k in attrs)n.setAttribute(k,attrs[k])},delay)}
+function W(id){return Math.max(300,document.getElementById(id).parentNode.clientWidth)}
+function post(){parent.postMessage({type:'tcr-height',h:document.documentElement.scrollHeight},'*')}
+const D=[[2017, 788, 14554], [2018, 1154, 16147], [2019, 1013, 14672], [2020, 920, 13310], [2021, 3102, 15520], [2022, 5859, 6213], [2023, 5631, 5530], [2024, 5248, 5941], [2025, 4950, 6167], [2026, 5140, 6536]];
+function draw(){const s=document.getElementById('c');s.innerHTML='';const w=W('c'),h=200,m={t:20,b:18};s.setAttribute('viewBox',`0 0 ${w} ${h}`);const n=D.length,bw=w/n,mx=20000,y=v=>(h-m.t-m.b)*v/mx;
+D.forEach(([yr,ind,tem],i)=>{const last=i==n-1,x=i*bw+bw*.18,ww=bw*.64,b0=h-m.b;const r1=el('rect',{x,y:b0,width:ww,height:0,fill:'#F28C28',opacity:last?1:.75},s);anim(r1,{y:b0-y(ind),height:y(ind)},i*60);
+const r2=el('rect',{x,y:b0-y(ind),width:ww,height:0,fill:'#3B6A92',opacity:last?1:.75},s);anim(r2,{y:b0-y(ind+tem),height:y(tem)},i*60+300);hov(r1,`<b>${fmt(ind)}</b>indefinidos, ${yr}`);hov(r2,`<b>${fmt(tem)}</b>temporales, ${yr}`);
+const t=el('text',{x:x+ww/2,y:b0-y(ind+tem)-5,'text-anchor':'middle',class:'lbl','font-size':last?14:11.5,fill:last?'#004688':'#7a8b99'},s);t.textContent=(w<500&&!last)?'':fmt(ind+tem);
+const a=el('text',{x:x+ww/2,y:h-4,'text-anchor':'middle',class:'ax',style:last?'font-weight:700;fill:#004688':''},s);a.textContent=w<500&&!last?"'"+String(yr).slice(2):yr})}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,200)});draw();new ResizeObserver(post).observe(document.body);
+</script></body></html>

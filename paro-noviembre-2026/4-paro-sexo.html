@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paradas y parados</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--azul:#004688;--azul2:#00719B;--nav:#3B6A92;--txt:#2F2F2F;--claro:#E8F4F9;--nar:#F28C28}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Source Sans 3',sans-serif;color:var(--txt);background:#fff}
+.w{max-width:680px;margin:0 auto;padding:12px 14px 8px;border-left:5px solid var(--azul2)}
+h2{font-family:'Barlow Condensed';font-weight:700;font-size:22px;color:var(--azul);line-height:1.05;margin-bottom:8px}
+.lbl{font-family:'Barlow Condensed';font-weight:700}svg{width:100%;display:block;overflow:visible}
+.ax{font-size:11px;fill:#7a8b99}.src{font-size:11px;color:#8a9aa8;margin-top:6px}
+.tip{position:fixed;pointer-events:none;background:var(--azul);color:#fff;padding:6px 9px;border-radius:6px;font-size:13px;opacity:0;transition:opacity .15s;white-space:nowrap;z-index:9}
+.tip b{font-family:'Barlow Condensed';font-size:17px;display:block}
+.r{display:flex;gap:12px;flex-wrap:wrap}.b{flex:1;min-width:140px;border-top:4px solid var(--azul2);padding-top:6px}.b.m{border-color:var(--nar)}.t{font-family:Barlow Condensed;font-weight:700;color:var(--nav);font-size:16px;text-transform:uppercase;letter-spacing:.05em}.v{font-family:Barlow Condensed;font-weight:800;font-size:40px;color:var(--azul);line-height:1}.ch{font-family:Barlow Condensed;font-weight:700;font-size:18px}.dn{color:#00719B}.up{color:#B33A3A}</style></head><body><div class="w"><h2>Paradas y parados</h2><div class="r" id="c"></div><div class="src">Fuente: SEPE · La Tribuna de Ciudad Real</div></div><div class="tip" id="tip"></div>
+<script>
+const NS='http://www.w3.org/2000/svg',fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.'),sg=n=>(n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
+const tip=document.getElementById('tip');function tt(e,h){tip.innerHTML=h;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-6)+'px';tip.style.top=(e.clientY-54)+'px'}
+function hov(n,h){n.addEventListener('mousemove',e=>tt(e,h));n.addEventListener('mouseleave',()=>tip.style.opacity=0);n.addEventListener('touchstart',e=>tt(e.touches[0],h),{passive:true})}
+function anim(n,attrs,delay){setTimeout(()=>{n.style.transition='all .7s cubic-bezier(.2,.8,.2,1)';for(const k in attrs)n.setAttribute(k,attrs[k])},delay)}
+function W(id){return Math.max(300,document.getElementById(id).parentNode.clientWidth)}
+function post(){parent.postMessage({type:'tcr-height',h:document.documentElement.scrollHeight},'*')}
+const D={"Mujeres": [[2017, 31782], [2018, 30792], [2019, 31223], [2020, 32252], [2021, 26563], [2022, 26145], [2023, 25216], [2024, 23456], [2025, 21267], [2026, 20769]], "Hombres": [[2017, 18613], [2018, 16930], [2019, 17198], [2020, 17387], [2021, 13992], [2022, 13242], [2023, 12079], [2024, 11125], [2025, 9986], [2026, 10220]]};
+function draw(){const g=document.getElementById('c');g.innerHTML='';for(const k of ['Mujeres','Hombres']){const ser=D[k],cur=ser[9][1],ch=cur-ser[8][1];
+const b=document.createElement('div');b.className='b'+(k=='Mujeres'?' m':'');b.innerHTML=`<div class="t">${k}</div><div class="v">${fmt(cur)}</div><div class="ch ${ch<0?'dn':'up'}">${ch<0?'▼':'▲'} ${fmt(Math.abs(ch))} en un año</div>`;g.appendChild(b);
+const s=el('svg',{viewBox:'0 0 200 82',style:'margin-top:6px'},b);const mx=50000;ser.forEach(([y,v],i)=>{const bh=62*v/mx,last=i==9;const r=el('rect',{x:i*20+3,y:66,width:14,height:0,rx:2,fill:last?(k=='Mujeres'?'#F28C28':'#00719B'):'#C9D6E2'},s);anim(r,{y:66-bh,height:bh},i*40);hov(r,`<b>${fmt(v)}</b>${k.toLowerCase()}, noviembre de ${y}`);
+if(i%3==0||last){const t=el('text',{x:i*20+10,y:70+9,'text-anchor':'middle',class:'ax','font-size':9},s);t.textContent="'"+String(y).slice(2)}})}}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,200)});draw();new ResizeObserver(post).observe(document.body);
+</script></body></html>
