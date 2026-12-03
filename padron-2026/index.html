@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Padrón 2026 Ciudad Real</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--b:#46698f;--n:#1e3550;--g:#f0f0f0;--t:#2f2f2f;--m:#7a8899;--gold:#e3a52b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Archivo,sans-serif;color:var(--t);background:#fff;padding:14px 12px 10px;max-width:860px;margin:0 auto}
+h1{font-family:'Archivo Narrow';font-weight:700;font-size:22px;color:var(--n);letter-spacing:.01em;line-height:1.15}
+h1 span{color:var(--b)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 6px}
+.tab{border:0;background:var(--g);border-radius:10px;padding:10px 12px;text-align:left;cursor:pointer;font-family:inherit;transition:all .25s;position:relative;overflow:hidden}
+.tab .l{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--m)}
+.tab .v{font-family:'Archivo Narrow';font-size:26px;font-weight:700;color:var(--n);line-height:1.1;margin-top:3px}
+.tab .d{font-size:12px;font-weight:600;color:var(--b)}
+.tab .tag{position:absolute;top:8px;right:8px;font-size:9.5px;font-weight:800;letter-spacing:.06em;background:var(--gold);color:#3a2800;border-radius:20px;padding:2px 7px}
+.tab.on{background:var(--n)}
+.tab.on .l{color:#b8c8db}.tab.on .v{color:#fff}.tab.on .d{color:#9fc0e6}
+.wrap{position:relative}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.ax text{font-size:11px;fill:var(--m);font-family:Archivo}
+.grid line{stroke:#e6e9ee}
+.tip{position:absolute;pointer-events:none;background:var(--n);color:#fff;border-radius:8px;padding:7px 10px;font-size:12px;line-height:1.35;opacity:0;transition:opacity .15s;white-space:nowrap;box-shadow:0 4px 14px rgba(30,53,80,.25)}
+.tip b{font-family:'Archivo Narrow';font-size:17px}
+.lab{font-size:11px;font-weight:700;fill:var(--n);text-transform:uppercase;letter-spacing:.07em}
+.src{font-size:11px;color:var(--m);margin-top:6px}
+@media(max-width:520px){h1{font-size:18px}.tab{padding:8px}.tab .v{font-size:19px}.tab .l{font-size:9.5px}.tab .tag{display:none}}
+</style></head><body>
+<h1>Vecinos empadronados <span>1996-2026</span></h1>
+<div class="tabs" id="tabs"></div>
+<div class="wrap" id="wrap"><svg id="ch" viewBox="0 0 840 430"></svg><div class="tip" id="tip"></div></div>
+<div class="src">Fuente: INE, revisión del padrón municipal a 1 de enero.</div>
+<script>
+const D=[{"y": 1996, "p": 478672, "c": 59392, "r": 419280}, {"y": 1998, "p": 479474, "c": 61138, "r": 418336}, {"y": 1999, "p": 479087, "c": 61138, "r": 417949}, {"y": 2000, "p": 476633, "c": 60243, "r": 416390}, {"y": 2001, "p": 478581, "c": 61280, "r": 417301}, {"y": 2002, "p": 484338, "c": 65084, "r": 419254}, {"y": 2003, "p": 487670, "c": 65703, "r": 421967}, {"y": 2004, "p": 492914, "c": 67401, "r": 425513}, {"y": 2005, "p": 500060, "c": 69063, "r": 430997}, {"y": 2006, "p": 506864, "c": 70124, "r": 436740}, {"y": 2007, "p": 510122, "c": 71005, "r": 439117}, {"y": 2008, "p": 522343, "c": 72208, "r": 450135}, {"y": 2009, "p": 527273, "c": 74014, "r": 453259}, {"y": 2010, "p": 529453, "c": 74345, "r": 455108}, {"y": 2011, "p": 530175, "c": 74798, "r": 455377}, {"y": 2012, "p": 530250, "c": 74921, "r": 455329}, {"y": 2013, "p": 524962, "c": 74872, "r": 450090}, {"y": 2014, "p": 519613, "c": 74960, "r": 444653}, {"y": 2015, "p": 513713, "c": 74427, "r": 439286}, {"y": 2016, "p": 506888, "c": 74054, "r": 432834}, {"y": 2017, "p": 502578, "c": 74641, "r": 427937}, {"y": 2018, "p": 499100, "c": 74743, "r": 424357}, {"y": 2019, "p": 495761, "c": 74746, "r": 421015}, {"y": 2020, "p": 495045, "c": 75504, "r": 419541}, {"y": 2021, "p": 492591, "c": 75104, "r": 417487}, {"y": 2022, "p": 490806, "c": 74850, "r": 415956}, {"y": 2023, "p": 491127, "c": 75303, "r": 415824}, {"y": 2024, "p": 492640, "c": 75909, "r": 416731}, {"y": 2025, "p": 494407, "c": 76217, "r": 418190}, {"y": 2026, "p": 497626, "c": 76777, "r": 420849}];
+const S={c:{n:'Capital',tag:'RÉCORD'},p:{n:'Provincia',tag:'4ª SUBIDA'},r:{n:'Resto de la provincia',tag:''}};
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const sg=n=>(n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
+let cur='c';
+const tabs=document.getElementById('tabs');
+Object.keys(S).forEach(k=>{const last=D[D.length-1][k],prev=D[D.length-2][k];
+ const b=document.createElement('button');b.className='tab'+(k==cur?' on':'');b.dataset.k=k;
+ b.innerHTML=`${S[k].tag?`<span class="tag">${S[k].tag}</span>`:''}<div class="l">${S[k].n}</div><div class="v">${fmt(last)}</div><div class="d">${sg(last-prev)} en un año</div>`;
+ b.onclick=()=>{cur=k;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.k==k));draw(true)};tabs.appendChild(b)});
+let W=840;const H=430,L=58,R=18,T=18,MH=270,BT=322,BH=78;
+const svg=document.getElementById('ch'),tip=document.getElementById('tip'),NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+const x=y=>L+(y-1996)/(2026-1996)*(W-L-R);
+function nice(lo,hi){const st=[500,1000,2000,2500,5000,10000,20000];const r=hi-lo;let s=st.find(v=>r/v<=6)||20000;return{lo:Math.floor(lo/s)*s,hi:Math.ceil(hi/s)*s,s}}
+function draw(anim){
+ W=Math.max(320,document.getElementById('wrap').clientWidth);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);const sm=W<560;svg.innerHTML='';const k=cur;const v=D.map(d=>d[k]);
+ const n=nice(Math.min(...v),Math.max(...v));const y=val=>T+MH-(val-n.lo)/(n.hi-n.lo)*MH;
+ const defs=el('defs',{});const gr=el('linearGradient',{id:'gr',x1:0,y1:0,x2:0,y2:1},defs);
+ el('stop',{offset:'0%','stop-color':'#46698f','stop-opacity':.38},gr);el('stop',{offset:'100%','stop-color':'#46698f','stop-opacity':0},gr);
+ const g=el('g',{class:'grid ax'});
+ for(let t=n.lo;t<=n.hi;t+=n.s){el('line',{x1:L,x2:W-R,y1:y(t),y2:y(t)},g);const tx=el('text',{x:L-8,y:y(t)+4,'text-anchor':'end'},g);tx.textContent=fmt(t)}
+ (sm?[1996,2006,2016,2026]:[1996,2000,2005,2010,2015,2020,2026]).forEach(yr=>{const tx=el('text',{x:x(yr),y:BT+BH+20,'text-anchor':'middle',class:'ax'});tx.textContent=yr;tx.setAttribute('style','font-size:11px;fill:#7a8899')});
+ const pts=D.map(d=>[x(d.y),y(d[k])]);
+ const line='M'+pts.map(p=>p.join(',')).join('L');
+ const area=el('path',{d:line+`L${pts.at(-1)[0]},${T+MH}L${pts[0][0]},${T+MH}Z`,fill:'url(#gr)',opacity:anim?0:1});
+ const pl=el('path',{d:line,fill:'none',stroke:'#1e3550','stroke-width':3,'stroke-linejoin':'round','stroke-linecap':'round'});
+ if(anim){const len=pl.getTotalLength();pl.style.strokeDasharray=len;pl.style.strokeDashoffset=len;pl.getBoundingClientRect();pl.style.transition='stroke-dashoffset 1.3s ease-out';pl.style.strokeDashoffset=0;area.style.transition='opacity 1s .5s';requestAnimationFrame(()=>area.setAttribute('opacity',1))}
+ // max marker
+ const mx=Math.max(...v),mi=v.indexOf(mx);const last=D.length-1;
+ const mark=(i,col,txt,anchor)=>{el('circle',{cx:pts[i][0],cy:pts[i][1],r:6.5,fill:col,stroke:'#fff','stroke-width':2.5});
+  const t=el('text',{x:pts[i][0]+(anchor=='end'?-10:10),y:pts[i][1]-12,'text-anchor':anchor,class:'lab'});t.textContent=txt;t.setAttribute('fill',col=='#e3a52b'?'#a26f08':'#1e3550')};
+ if(mi!==last) mark(mi,'#46698f',(sm?'Máx. ':'Máximo ')+D[mi].y+' · '+fmt(mx),pts[mi][0]>W*0.55?'end':'start');
+ mark(last,'#e3a52b',(mi===last?'Récord · ':'')+fmt(v[last]),'end');
+ // bars
+ const ch=D.map((d,i)=>i?d[k]-D[i-1][k]:null);const cm=Math.max(...ch.filter(c=>c!==null).map(Math.abs));
+ const mid=BT+BH/2;el('line',{x1:L,x2:W-R,y1:mid,y2:mid,stroke:'#c9d1db'});
+ const bl=el('text',{x:L,y:BT-8,class:'lab'});bl.textContent='Variación anual';
+ const bw=(W-L-R)/31*0.66;
+ D.forEach((d,i)=>{if(!i)return;const c=ch[i];const h=Math.abs(c)/cm*(BH/2);
+  const r=el('rect',{x:x(d.y)-bw/2,y:c>=0?mid-h:mid,width:bw,height:Math.max(h,1),rx:2,fill:c>=0?(i>=last-3&&c>0?'#1e3550':'#46698f'):'#c8d0da'});
+  if(anim){r.style.transformOrigin=`${x(d.y)}px ${mid}px`;r.style.transform='scaleY(0)';r.style.transition=`transform .5s ${0.3+i*0.025}s ease-out`;requestAnimationFrame(()=>requestAnimationFrame(()=>r.style.transform='scaleY(1)'))}});
+ // hover
+ const cross=el('line',{y1:T,y2:BT+BH,stroke:'#1e3550','stroke-dasharray':'3 3',opacity:0});
+ const dot=el('circle',{r:5,fill:'#fff',stroke:'#1e3550','stroke-width':2.5,opacity:0});
+ const hit=el('rect',{x:L,y:0,width:W-L-R,height:H,fill:'transparent'});
+ const move=e=>{const bb=svg.getBoundingClientRect();const sx=(e.touches?e.touches[0].clientX:e.clientX)-bb.left;const vx=sx*W/bb.width;
+  let i=0,best=1e9;D.forEach((d,j)=>{const dd=Math.abs(x(d.y)-vx);if(dd<best){best=dd;i=j}});
+  cross.setAttribute('x1',pts[i][0]);cross.setAttribute('x2',pts[i][0]);cross.setAttribute('opacity',.5);dot.setAttribute('cx',pts[i][0]);dot.setAttribute('cy',pts[i][1]);dot.setAttribute('opacity',1);
+  tip.innerHTML=`${D[i].y}<br><b>${fmt(D[i][k])}</b>${i?`<br>${sg(ch[i])} vecinos`:''}`;tip.style.opacity=1;
+  const px=pts[i][0]*bb.width/W,py=pts[i][1]*bb.height/H;tip.style.left=Math.min(Math.max(px-tip.offsetWidth/2,0),bb.width-tip.offsetWidth)+'px';tip.style.top=Math.max(py-tip.offsetHeight-14,0)+'px'};
+ hit.addEventListener('mousemove',move);hit.addEventListener('touchmove',move,{passive:true});hit.addEventListener('touchstart',move,{passive:true});
+ hit.addEventListener('mouseleave',()=>{tip.style.opacity=0;cross.setAttribute('opacity',0);dot.setAttribute('opacity',0)});
+}
+draw(true);let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>draw(false),150)});
+</script></body></html>
