@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puente de diciembre 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--b:#46698f;--n:#1e3550;--g:#f0f0f0;--t:#2f2f2f;--m:#7a8899;--hot:#e3a52b;--soft:#e8eef5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;color:var(--t);background:#fff;max-width:860px;margin:0 auto;padding:12px}
+.top{background:var(--n);color:#fff;border-radius:14px;padding:18px 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.top h1{font-family:'Space Grotesk';font-size:24px;line-height:1.1;max-width:430px}
+.top .tot{text-align:right}
+.top .tot .v{font-family:'Space Grotesk';font-size:40px;font-weight:700;line-height:1}
+.top .tot .l{font-size:12px;color:#b8c8db;margin-top:4px}
+.top .tot .pc{display:inline-block;background:var(--hot);color:#3a2800;font-weight:700;font-size:12px;border-radius:20px;padding:2px 9px;margin-left:6px}
+h2{font-family:'Space Grotesk';font-size:17px;color:var(--n);margin:22px 0 10px}
+.bars .r{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:10px;margin:7px 0}
+.bars .nm{font-weight:600;font-size:14px;text-align:right}
+.bars .tr{background:var(--g);border-radius:8px;height:34px;position:relative;overflow:hidden}
+.bars .f{height:100%;border-radius:8px;background:var(--b);width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:#fff;font-weight:700;font-size:14px;white-space:nowrap}
+.bars .r.cr .nm{color:var(--n)}
+.bars .r.cr .f{background:var(--n)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{font-family:inherit;font-size:13px;font-weight:600;border:1.5px solid var(--b);background:#fff;color:var(--b);border-radius:20px;padding:6px 13px;cursor:pointer;transition:.2s}
+.tabs button.on{background:var(--b);color:#fff}
+.roads{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.roads span{font-family:'Space Grotesk';font-weight:700;font-size:13px;background:var(--soft);color:var(--n);border-radius:6px;padding:4px 9px;border-left:4px solid var(--hot)}
+.grid{display:grid;grid-template-columns:78px repeat(24,1fr);gap:3px;align-items:center}
+.grid .d{font-size:12.5px;font-weight:700;color:var(--n);line-height:1.15}
+.grid .d small{display:block;font-weight:400;color:var(--m);font-size:11px}
+.grid .c{height:34px;border-radius:4px;background:var(--g);transition:background .35s,transform .35s}
+.grid .c.on{background:var(--b)}
+.grid .c.on.e{background:var(--n)}
+.grid .h{font-size:10.5px;color:var(--m);text-align:left}
+.grid .row{display:contents}
+.grid .lab{grid-column:span 24;font-size:12px;color:var(--n);font-weight:600}
+.leg{display:flex;gap:16px;align-items:center;font-size:12px;color:var(--m);margin-top:10px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.alert{margin-top:14px;display:flex;gap:10px;align-items:center;background:#fff6e3;border-radius:10px;padding:10px 12px;font-size:13px}
+.alert b{font-family:'Space Grotesk'}
+.alert .ic{flex:none;width:30px;height:30px;border-radius:50%;background:var(--hot);color:#3a2800;display:flex;align-items:center;justify-content:center;font-weight:800}
+.src{font-size:11px;color:var(--m);margin-top:14px}
+@media(max-width:520px){.top h1{font-size:19px}.top .tot{text-align:left}.top .tot .v{font-size:32px}.bars .r{grid-template-columns:86px 1fr}.bars .nm{font-size:12.5px}.grid{grid-template-columns:44px repeat(24,1fr);gap:1.5px}.grid .c{height:28px;border-radius:3px}.grid .d{font-size:11px}.grid .d small{font-size:9.5px}}
+</style></head><body>
+<div class="top"><h1>Puente de la Constitución en las carreteras de Castilla-La Mancha</h1>
+<div class="tot"><div class="v" id="tot">0</div><div class="l">desplazamientos del 4 al 8 de diciembre <span class="pc">+6% que en 2025</span></div></div></div>
+<h2>Desplazamientos previstos por provincia</h2>
+<div class="bars" id="bars"></div>
+<h2>Horas de más tráfico</h2>
+<div class="tabs" id="tabs"></div>
+<div class="roads" id="roads"></div>
+<div class="grid" id="grid"></div>
+<div class="leg"><span><i style="background:#46698f"></i>Máxima intensidad</span><span><i style="background:#f0f0f0"></i>Resto</span></div>
+<div class="alert" id="alert"></div>
+<div class="src">Fuente: DGT, Operación Especial Constitución-Inmaculada 2026.</div>
+<script>
+const P={
+ 'Ciudad Real':{v:261100,roads:['A-4','A-43','CM-42','N-310','N-420'],h:[[15,23],[8,23],[15,23],[15,23],[8,23]],al:'<b>A-4 en Despeñaperros</b>: el martes 8, camiones restringidos de 9.00 a 22.00 horas entre Almuradiel y Bailén y entre Andújar y Almuradiel.'},
+ 'Toledo':{v:336900,roads:['AP-36','A-4','A-5','A-42 / N-401','CM-42'],h:[[15,22],[9,22],[15,22],[15,22],[9,22]],al:'<b>Carril en sentido contrario</b> en la A-5 entre Valmojado y Talavera el viernes 4, y de vuelta el martes 8.'},
+ 'Albacete':{v:249000,roads:['AP-36','A-30','A-31','N-301','N-430'],h:[[15,22],[11,18],[11,18],[11,18],[14,21]],al:'<b>Puntos conflictivos</b> en la A-31: variante de Albacete y La Roda.'},
+ 'Guadalajara':{v:242200,roads:['A-2','CM-101','N-211','N-320'],h:[[15,22],[9,22],[15,22],[15,20],[15,20]],al:'<b>A-2</b>: retenciones habituales en el entorno de Guadalajara por la incorporación de la N-320.'},
+ 'Cuenca':{v:236800,roads:['A-3','A-31','AP-36','N-301'],h:[[15,22],[7,14],null,null,[12,22]],al:'<b>Carril adicional en la A-3</b> el viernes 4 y carril en sentido contrario desde Saelices o Tarancón hasta Arganda el martes 8.'}};
+const DAYS=[['Vie','4 dic'],['Sáb','5 dic'],['Dom','6 dic'],['Lun','7 dic'],['Mar','8 dic']];
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const tot=Object.values(P).reduce((a,p)=>a+p.v,0);
+// counter
+const te=document.getElementById('tot');const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-k,3);te.textContent=fmt(Math.round(tot*e));if(k<1)requestAnimationFrame(f)})(t0);
+// bars
+const bars=document.getElementById('bars');const mx=Math.max(...Object.values(P).map(p=>p.v));
+Object.entries(P).sort((a,b)=>b[1].v-a[1].v).forEach(([n,p])=>{const r=document.createElement('div');r.className='r'+(n=='Ciudad Real'?' cr':'');
+ r.innerHTML=`<div class="nm">${n}</div><div class="tr"><div class="f">${fmt(p.v)}</div></div>`;bars.appendChild(r);
+ setTimeout(()=>r.querySelector('.f').style.width=(p.v/mx*100)+'%',120)});
+// grid
+const grid=document.getElementById('grid');
+grid.innerHTML='<div></div>'+Array.from({length:24},(_,h)=>`<div class="h">${h%6==0?h+'h':''}</div>`).join('');
+const cells=[];
+DAYS.forEach((d,i)=>{const dl=document.createElement('div');dl.className='d';dl.innerHTML=`${d[0]}<small>${d[1]}</small>`;grid.appendChild(dl);cells[i]=[];
+ for(let h=0;h<24;h++){const c=document.createElement('div');c.className='c';grid.appendChild(c);cells[i].push(c)}});
+const tabs=document.getElementById('tabs');let cur='Ciudad Real';
+function show(n){cur=n;[...tabs.children].forEach(b=>b.classList.toggle('on',b.textContent==n));
+ document.getElementById('roads').innerHTML=P[n].roads.map(r=>`<span>${r}</span>`).join('');
+ document.getElementById('alert').innerHTML=`<div class="ic">!</div><div>${P[n].al}</div>`;
+ P[n].h.forEach((r,i)=>cells[i].forEach((c,h)=>{const on=r&&h>=r[0]&&h<r[1];setTimeout(()=>{c.classList.toggle('on',!!on);},on?(i*40+(h-(r?r[0]:0))*18):0);
+  c.title=on?`${DAYS[i][0]} ${DAYS[i][1]}: ${r[0]}.00 a ${r[1]}.00`:''}))}
+Object.keys(P).forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>show(n);tabs.appendChild(b)});
+show('Ciudad Real');
+</script></body></html>
