@@ -66,11 +66,24 @@ svg.sp{display:block;width:100%;height:auto;margin-top:12px}
 .map path:hover{stroke:#1e3550;stroke-width:1.8}
 .lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:#4a5563;margin-top:6px}
 .lg i{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+.rkl{margin-top:4px}
+.rr{display:grid;grid-template-columns:34px 1fr auto;gap:2px 10px;align-items:center;background:#fff;border-radius:10px;padding:8px 12px;margin-bottom:5px;cursor:pointer;transition:transform .15s}
+.rr:hover{transform:translateX(3px);box-shadow:0 2px 10px rgba(30,53,80,.1)}
+.rr .p{font-weight:800;color:var(--n);font-size:16px;text-align:right}
+.rr .n{font-weight:800;color:var(--n);font-size:14.5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rr .ch{font-size:11px;font-weight:800;border-radius:6px;padding:1px 5px}
+.rr .ch.u{background:#e3f3e9;color:#2e8b57}.rr .ch.d{background:#fbe7e3;color:#c0503f}
+.rr .v{font-weight:800;color:var(--n);font-size:15px;text-align:right}
+.rr .g{grid-column:2/4;font-size:12px;color:#6b7785;display:flex;justify-content:space-between;gap:8px}
+.rr .g b{color:var(--n)}
+.rr .g .t{font-weight:700}.rr.close{outline:2px solid var(--gold)}
+.rr .bar{grid-column:2/4;height:4px;border-radius:2px;background:#e6ebf1;overflow:hidden}.rr .bar i{display:block;height:100%;background:var(--b)}
+.rfl{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px}
 .src{font-size:11px;color:var(--m);margin-top:8px}
-@media(max-width:520px){.nm{font-size:21px}.big{font-size:34px;text-align:left}.grid3{gap:5px}.k{padding:7px}.k .v{font-size:15px}.k .l{font-size:9px}.st4{grid-template-columns:1fr 1fr}.cmp .cv{font-size:23px}.cmp .cn{font-size:16px}.bd{font-size:12px}}
+@media(max-width:520px){.tabs button{font-size:12.5px;padding:9px 2px}.nm{font-size:21px}.big{font-size:34px;text-align:left}.grid3{gap:5px}.k{padding:7px}.k .v{font-size:15px}.k .l{font-size:9px}.st4{grid-template-columns:1fr 1fr}.cmp .cv{font-size:23px}.cmp .cn{font-size:16px}.bd{font-size:12px}}
 </style></head><body>
 <h1>Tu pueblo en el padrón de 2026</h1>
-<div class="tabs"><button data-t="m" class="on">Tu pueblo</button><button data-t="c">Comparar</button><button data-t="p">Provincia</button></div>
+<div class="tabs"><button data-t="m" class="on">Tu pueblo</button><button data-t="c">Comparar</button><button data-t="r">Ranking</button><button data-t="p">Provincia</button></div>
 <div id="srch"></div>
 <div id="card"></div>
 <div class="src">Fuente: INE, padrón municipal a 1 de enero. Sin revisión en 1997.</div>
@@ -148,6 +161,7 @@ function render(){
  else if(tab==='c'){const g=document.createElement('div');g.className='two';
   g.appendChild(searchBox('a','Primer municipio','',o=>{cmpA=o;showCmp()},cmpA?cmpA.nn:''));
   g.appendChild(searchBox('b','Compara con…','b',o=>{cmpB=o;showCmp()},cmpB?cmpB.nn:''));srch.appendChild(g);showCmp()}
+ else if(tab==='r')renderRank();
  else renderProv();
 }
 function showOne(o){
@@ -226,6 +240,29 @@ function updown(list){
   tl.textContent=`${o.nn}: sube en ${up} y baja en ${dn} de ${n} revisiones`});
  [ys[0],2026].forEach((a,i)=>{const t=el('text',{x:i?W:0,y:H-2,'text-anchor':i?'end':'start','font-size':11,fill:'#7a8899'});t.textContent=a});
 }
+
+let rkMode='all';
+function renderRank(){
+ card.className='card';
+ const s=document.createElement('div');srch.appendChild(searchBox('qr','Busca un municipio en el ranking','',o=>{const e=document.getElementById('r'+o.c);if(e){e.scrollIntoView({behavior:'smooth',block:'center'});e.animate([{background:'#fdf0d2'},{background:'#fff'}],{duration:1600})}},''));
+ const close=new Set();rank.forEach((o,i)=>{if(i&&rank[i-1].s26-o.s26<=10)close.add(o.c)});
+ const mx=rank[0].s26;
+ card.innerHTML=`<div class="top"><div><div class="nm">Ranking de población</div><div class="rk">Los 102 municipios, de más a menos vecinos</div></div></div>
+ <div class="mt rfl">${[['all','Todos'],['close','Los más ajustados'],['mov','Cambian de puesto']].map(m=>`<button data-m="${m[0]}" class="${rkMode===m[0]?'on':''}">${m[1]}</button>`).join('')}</div>
+ <div class="rkl" id="rkl"></div>`;
+ card.querySelectorAll('.rfl button').forEach(b=>b.onclick=()=>{rkMode=b.dataset.m;card.querySelectorAll('.rfl button').forEach(x=>x.classList.toggle('on',x===b));list()});
+ function list(){
+  const rows=rank.filter(o=>rkMode==='all'||(rkMode==='close'?close.has(o.c):o.rk!==o.rk25));
+  document.getElementById('rkl').innerHTML=rows.map(o=>{const i=o.rk-1,prev=rank[i-1],gap=prev?prev.s26-o.s26:null,d=o.s26-o.s25,mv=o.rk25-o.rk;
+   const sc=Math.sqrt(o.s26/mx)*100;
+   return `<div class="rr${close.has(o.c)?' close':''}" id="r${o.c}" data-c="${o.c}"><div class="p">${o.rk}º</div>
+   <div class="n">${o.nn}${mv?`<span class="ch ${mv>0?'u':'d'}">${mv>0?'▲':'▼'} ${Math.abs(mv)}</span>`:''}</div><div class="v">${fmt(o.s26)}</div>
+   <div class="bar"><i style="width:${sc}%"></i></div>
+   <div class="g"><span>${!prev?'El más poblado':gap===0?`<b>Empatado</b>&nbsp;con ${prev.nn}`:`A <b>${fmt(gap)}</b> ${gap===1?'vecino':'vecinos'} de ${prev.nn}`}</span><span class="t" style="color:${d>0?'#2e8b57':d<0?'#c0503f':'#7a8899'}">${d?sg(d):'='}</span></div></div>`}).join('')||'<div class="ph">Ninguno</div>';
+  document.querySelectorAll('.rr').forEach(e=>e.onclick=()=>{cur=M.find(m=>m.c===e.dataset.c);cmpA=cur;setTab('m');scrollTo({top:0,behavior:'smooth'})});
+ }
+ list();
+}
 let mapMode='v';
 const BINS=[[-1e9,-3,'#b2412e','Pierde más del 3%'],[-3,-1,'#de8a73','Pierde entre el 1% y el 3%'],[-1,-1e-9,'#f3cdc2','Pierde menos del 1%'],[-1e-9,1e-9,'#d5dbe2','Igual'],[1e-9,1,'#cde8d6','Gana menos del 1%'],[1,2,'#7cc29a','Gana entre el 1% y el 2%'],[2,1e9,'#2e8b57','Gana más del 2%']];
 function colV(o){const p=(o.s26/o.s25-1)*100;return BINS.find(b=>p>b[0]&&p<=b[1])[2]}
@@ -262,5 +299,5 @@ function paint(){paths.forEach(([p,o],i)=>{p.style.fill='#eef1f5';setTimeout(()=
 function setTab(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));render()}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 render();
-let rt,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{if(tab==='m')showOne(cur);else if(tab==='c')showCmp();else renderProv()},200)});
+let rt,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{if(tab==='m')showOne(cur);else if(tab==='c')showCmp();else if(tab==='r'){}else renderProv()},200)});
 </script></body></html>
