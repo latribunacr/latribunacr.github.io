@@ -79,6 +79,9 @@ svg.sp{display:block;width:100%;height:auto;margin-top:12px}
 .rr .g .t{font-weight:700}.rr.close{outline:2px solid var(--gold)}
 .rr .bar{grid-column:2/4;height:4px;border-radius:2px;background:#e6ebf1;overflow:hidden}.rr .bar i{display:block;height:100%;background:var(--b)}
 .rfl{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px}
+.pg{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:10px}
+.pg button{font:700 12.5px Manrope;border:1.5px solid #cfd8e3;background:#fff;color:var(--n);border-radius:8px;padding:5px 8px;cursor:pointer;min-width:34px}
+.pg button.on{background:var(--n);color:#fff;border-color:var(--n)}.pg button:disabled{opacity:.35;cursor:default}
 .src{font-size:11px;color:var(--m);margin-top:8px}
 @media(max-width:520px){.tabs button{font-size:12.5px;padding:9px 2px}.nm{font-size:21px}.big{font-size:34px;text-align:left}.grid3{gap:5px}.k{padding:7px}.k .v{font-size:15px}.k .l{font-size:9px}.st4{grid-template-columns:1fr 1fr}.cmp .cv{font-size:23px}.cmp .cn{font-size:16px}.bd{font-size:12px}}
 </style></head><body>
@@ -241,18 +244,21 @@ function updown(list){
  [ys[0],2026].forEach((a,i)=>{const t=el('text',{x:i?W:0,y:H-2,'text-anchor':i?'end':'start','font-size':11,fill:'#7a8899'});t.textContent=a});
 }
 
-let rkMode='all';
+let rkMode='all',rkPage=0;const PER=10;
 function renderRank(){
  card.className='card';
- const s=document.createElement('div');srch.appendChild(searchBox('qr','Busca un municipio en el ranking','',o=>{const e=document.getElementById('r'+o.c);if(e){e.scrollIntoView({behavior:'smooth',block:'center'});e.animate([{background:'#fdf0d2'},{background:'#fff'}],{duration:1600})}},''));
+ const s=document.createElement('div');srch.appendChild(searchBox('qr','Busca un municipio en el ranking','',o=>{rkMode='all';card.querySelectorAll('.rfl button').forEach(x=>x.classList.toggle('on',x.dataset.m==='all'));rkPage=Math.floor((o.rk-1)/PER);list();const e=document.getElementById('r'+o.c);if(e){e.scrollIntoView({behavior:'smooth',block:'center'});e.animate([{background:'#fdf0d2'},{background:'#fff'}],{duration:1800})}},''));
  const close=new Set();rank.forEach((o,i)=>{if(i&&rank[i-1].s26-o.s26<=10)close.add(o.c)});
  const mx=rank[0].s26;
  card.innerHTML=`<div class="top"><div><div class="nm">Ranking de población</div><div class="rk">Los 102 municipios, de más a menos vecinos</div></div></div>
  <div class="mt rfl">${[['all','Todos'],['close','Los más ajustados'],['mov','Cambian de puesto']].map(m=>`<button data-m="${m[0]}" class="${rkMode===m[0]?'on':''}">${m[1]}</button>`).join('')}</div>
- <div class="rkl" id="rkl"></div>`;
- card.querySelectorAll('.rfl button').forEach(b=>b.onclick=()=>{rkMode=b.dataset.m;card.querySelectorAll('.rfl button').forEach(x=>x.classList.toggle('on',x===b));list()});
+ <div class="rkl" id="rkl"></div><div class="pg" id="pg"></div>`;
+ card.querySelectorAll('.rfl button').forEach(b=>b.onclick=()=>{rkMode=b.dataset.m;rkPage=0;card.querySelectorAll('.rfl button').forEach(x=>x.classList.toggle('on',x===b));list()});
  function list(){
-  const rows=rank.filter(o=>rkMode==='all'||(rkMode==='close'?close.has(o.c):o.rk!==o.rk25));
+  const all=rank.filter(o=>rkMode==='all'||(rkMode==='close'?close.has(o.c):o.rk!==o.rk25));const np=Math.ceil(all.length/PER);if(rkPage>=np)rkPage=Math.max(0,np-1);
+  const rows=all.slice(rkPage*PER,rkPage*PER+PER);
+  const pg=document.getElementById('pg');pg.innerHTML=np>1?`<button data-p="${rkPage-1}" ${rkPage?'':'disabled'}>‹</button>`+Array.from({length:np},(_,i)=>{const a=all[i*PER],b=all[Math.min(all.length,(i+1)*PER)-1];return `<button data-p="${i}" class="${i===rkPage?'on':''}">${rkMode==='all'?a.rk+'–'+b.rk:i+1}</button>`}).join('')+`<button data-p="${rkPage+1}" ${rkPage<np-1?'':'disabled'}>›</button>`:'';
+  pg.querySelectorAll('button').forEach(b=>b.onclick=()=>{rkPage=+b.dataset.p;list();document.getElementById('rkl').scrollIntoView({behavior:'smooth',block:'start'})});
   document.getElementById('rkl').innerHTML=rows.map(o=>{const i=o.rk-1,prev=rank[i-1],gap=prev?prev.s26-o.s26:null,d=o.s26-o.s25,mv=o.rk25-o.rk;
    const sc=Math.sqrt(o.s26/mx)*100;
    return `<div class="rr${close.has(o.c)?' close':''}" id="r${o.c}" data-c="${o.c}"><div class="p">${o.rk}º</div>
