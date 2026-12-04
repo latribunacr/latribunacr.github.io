@@ -36,6 +36,20 @@ svg.g{position:absolute;left:0;right:0;width:100%}
 .cover p{font-size:16px;line-height:1.5;color:#c9d6e6}
 .cover .tap{margin-top:30px;font-weight:800;font-size:14px;color:#fff;display:flex;align-items:center;gap:8px;animation:pul 1.4s infinite}
 @keyframes pul{50%{transform:translateX(6px)}}
+.waf{display:grid;grid-template-columns:repeat(17,1fr);gap:4px;padding:0 18px}
+.waf i{aspect-ratio:1;border-radius:3px;background:#d9e0e8;transform:scale(0);transition:transform .35s cubic-bezier(.2,.9,.3,1.4),background .3s}
+.duel{display:flex;flex-direction:column;gap:12px;padding:6px 18px}
+.duel .r{border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;transform:translateX(-30px);opacity:0;transition:all .5s}
+.duel .r .a{font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.duel .r .b{font-family:Fraunces,serif;font-weight:800;font-size:clamp(30px,9vw,44px)}
+.hb{padding:0 18px;display:flex;flex-direction:column;gap:9px}
+.hb .r{font-weight:800;font-size:13.5px;color:var(--n)}
+.hb .t{height:26px;background:#e3e8ee;border-radius:7px;overflow:hidden;margin-top:3px}
+.hb .f{height:100%;width:0;border-radius:7px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-size:13px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.strk{padding:0 18px;display:flex;flex-direction:column;gap:14px}
+.strk .n{font-weight:800;color:var(--n);font-size:14px;margin-bottom:5px;display:flex;justify-content:space-between}
+.strk .q{display:flex;gap:3px;flex-wrap:wrap}.strk .q i{width:13px;height:18px;border-radius:3px;opacity:0;transition:opacity .25s}
+.big2{display:flex;align-items:center;justify-content:center;gap:12px;font-family:Fraunces,serif;font-weight:800;color:var(--n);margin-top:14px}
 .fin{position:absolute;inset:0;background:#fff;z-index:4;display:none;flex-direction:column}
 .fin .t{padding:30px 14px 6px;text-align:center}
 .fin h2{font-family:Fraunces,serif;font-weight:800;color:var(--n);font-size:28px}
@@ -44,13 +58,13 @@ svg.g{position:absolute;left:0;right:0;width:100%}
 .nav div{height:100%}.nav .p{width:30%}.nav .n{width:70%}
 .arrows{position:absolute;bottom:50%;left:0;right:0;display:flex;justify-content:space-between;padding:0 6px;z-index:4;pointer-events:none}
 .arrows button{pointer-events:auto;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.85);box-shadow:0 2px 8px rgba(0,0,0,.12);font:800 16px Manrope;color:var(--n);cursor:pointer;opacity:.0;transition:opacity .2s}
-.st:hover .arrows button{opacity:1}
+@media (hover:hover){.st:hover .arrows button{opacity:1}}
 .back{position:absolute;top:22px;right:12px;z-index:6;font:800 11px Manrope;color:var(--b);background:none;border:0;cursor:pointer;display:none}
 </style></head><body>
 <div class="st" id="st">
 <div class="bars" id="bars"></div><div class="brand">PADRÓN 2026</div><button class="back" id="again">↺ Volver a ver</button>
 <div class="head" id="head"><div class="v" id="bv"></div><div class="l" id="bl"></div><div class="lg" id="lg"></div></div>
-<svg class="g" id="map"></svg><svg class="g" id="bch" style="opacity:0;transition:opacity .5s"></svg>
+<svg class="g" id="map"></svg><svg class="g" id="bch" style="opacity:0;transition:opacity .5s"></svg><div id="viz" style="position:absolute;left:0;right:0;z-index:1"></div>
 <div class="card" id="card"></div>
 <div class="cover" id="cover"><div class="k">PROVINCIA DE CIUDAD REAL</div><h1>La mitad de los pueblos vuelve a ganar vecinos</h1><p>Las cifras oficiales del padrón a 1 de enero de 2026, municipio a municipio. Al final, busca el tuyo.</p><div class="tap">Toca para empezar →</div></div>
 <div class="nav" id="nav"><div class="p" id="np"></div><div class="n" id="nn"></div></div>
@@ -67,16 +81,18 @@ const maxi=M.filter(o=>o.s26===Math.max(...o.s.map(p=>p[1]))).map(o=>o.c);
 const mini=M.filter(o=>o.s26<o.s25&&o.s26===Math.min(...o.s.map(p=>p[1]))).map(o=>o.c);
 const DM=[code('Daimiel'),code('Manzanares')],BRK=['Campo de Criptana','Fuente el Fresno','Villarta de San Juan','Alcubillas','Ruidera','Retuerta del Bullaque'].map(code);
 const L=a=>a.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('');
+const MIG=by['13056'],ALM=by[code('Almadén')],PROV=yrsSum();
+function yrsSum(){const ys=[...new Set(M.flatMap(o=>o.s.map(p=>p[0])))].sort((a,b)=>a-b);return ys.map(y=>[y,M.reduce((a,o)=>{const p=o.s.find(q=>q[0]===y);return a+(p?p[1]:0)},0)])}
 const STEPS=[
- {v:'497.626',l:'vecinos en la provincia',h:'Cuarta subida seguida',t:'La provincia suma <b>3.219 habitantes</b> en un año, su mayor crecimiento desde 2009.',bc:'var(--b)',f:()=>C.blue,lb:[]},
- {v:'<span style="color:#2e8b57">51</span> · <span style="color:#c0503f">49</span>',l:'municipios que ganan y que pierden',lg:[[C.up,'Ganan'],[C.dn,'Pierden'],[C.eq,'Igual']],h:'Más pueblos crecen que se vacían',t:'No pasaba desde <b>2008</b>, y en treinta años solo había ocurrido otras dos veces.',bc:'var(--up)',f:o=>o.s26>o.s25?C.up:o.s26<o.s25?C.dn:C.eq,lb:[]},
- {v:'9 → 51',l:'pueblos que crecen, de 2016 a 2026',lg:[[C.dn,'2016'],[C.gold,'2026']],h:'Del pozo de 2016',t:'Entre 2013 y 2018 nunca crecieron más de 19 pueblos en un año. En 2016, solo <b>nueve</b>.',bc:'var(--dn)',bars:1},
- {v:'+1',l:'Daimiel 17.823 · Manzanares 17.822',h:'Por un solo vecino',t:'<b>Daimiel</b> adelanta a <b>Manzanares</b> y pasa a ser el sexto municipio de la provincia. Solo lo había logrado en 2000 y 2018.',bc:'var(--gold)',f:o=>o.c===DM[0]?C.gold:o.c===DM[1]?C.navy:C.dim,lb:DM},
- {v:'+621',l:'Alcázar de San Juan',h:'Más que la capital',t:'<b>Alcázar</b> es el que más vecinos gana, por delante de Ciudad Real (560), Puertollano (478), Tomelloso (342) y Pedro Muñoz (238).',bc:'var(--gold)',f:o=>top5.includes(o.c)?(o.c===top5[0]?C.gold:C.up):C.dim,lb:top5},
- {v:'7',l:'municipios en su máximo histórico',h:'Récords alrededor de la capital',t:'Nunca habían tenido tantos vecinos Ciudad Real, <b>Miguelturra, Poblete, Pozuelo, Carrión, Almagro</b> y Alcázar.',bc:'var(--gold)',f:o=>maxi.includes(o.c)?C.gold:C.dim,lb:['13034','13005','13056']},
- {v:'30 años',l:'Miguelturra, sin perder un solo vecino',h:'La racha más larga',t:'Miguelturra ha crecido en todos los padrones desde 1996: de 8.866 a <b>16.026</b> vecinos. Poblete lleva 25 años y ya pasa de 3.000.',bc:'var(--up)',f:o=>o.c==='13056'?C.gold:o.c==='13064'?C.up:C.dim,lb:['13056','13064']},
- {v:'15 años',l:'de caídas que rompe Campo de Criptana',h:'Rachas rotas',t:'<b>Campo de Criptana</b> vuelve a crecer. Fuente el Fresno y Villarta de San Juan cortan 14 años a la baja.',bc:'var(--up)',f:o=>BRK.includes(o.c)?C.up:C.dim,lb:BRK.slice(0,3)},
- {v:'41',l:'pierden vecinos y marcan su mínimo',h:'La otra cara',t:'<b>Almadén</b> lleva 30 años cayendo y se queda en 4.802 vecinos. Fuencaliente baja de los 1.000.',bc:'var(--dn)',f:o=>mini.includes(o.c)?C.red:C.dim,lb:[code('Almadén'),code('Fuencaliente')]},
+ {v:'497.626',l:'vecinos en la provincia',h:'Cuarta subida seguida',t:'La provincia suma <b>3.219 habitantes</b> en un año, su mayor crecimiento desde 2009. Aún le faltan 32.600 para el máximo de 2012.',bc:'var(--b)',viz:'line'},
+ {v:'<span style="color:#2e8b57">51</span> · <span style="color:#c0503f">49</span>',l:'municipios que ganan y que pierden',lg:[[C.up,'Ganan'],[C.dn,'Pierden'],[C.eq,'Igual']],h:'Más pueblos crecen que se vacían',t:'No pasaba desde <b>2008</b>, y en treinta años solo había ocurrido otras dos veces.',bc:'var(--up)',viz:'waffle'},
+ {v:'9 → 51',l:'pueblos que crecen, de 2016 a 2026',lg:[[C.dn,'2016'],[C.gold,'2026']],h:'Del pozo de 2016',t:'Entre 2013 y 2018 nunca crecieron más de 19 pueblos en un año. En 2016, solo <b>nueve</b>.',bc:'var(--dn)',viz:'bars'},
+ {v:'+1',l:'el adelantamiento más ajustado',h:'Por un solo vecino',t:'<b>Daimiel</b> adelanta a <b>Manzanares</b> y pasa a ser el sexto municipio de la provincia. Solo lo había logrado en 2000 y 2018.',bc:'var(--gold)',viz:'duel'},
+ {v:'+621',l:'Alcázar de San Juan',h:'Más que la capital',t:'<b>Alcázar</b> es el que más vecinos gana de la provincia, por delante de la capital y de Puertollano.',bc:'var(--gold)',viz:'hbars'},
+ {v:'7',l:'municipios en su máximo histórico',h:'Récords alrededor de la capital',t:'Nunca habían tenido tantos vecinos Ciudad Real, <b>Miguelturra, Poblete, Pozuelo, Carrión, Almagro</b> y Alcázar.',bc:'var(--gold)',viz:'map',f:o=>maxi.includes(o.c)?C.gold:C.dim,lb:['13034','13005','13056']},
+ {v:'29 de 29',l:'padrones creciendo en Miguelturra',h:'La racha más larga',t:'Miguelturra no ha perdido vecinos en ninguna revisión desde 1996: de 8.866 a <b>16.026</b>.',bc:'var(--up)',viz:'mig'},
+ {v:'15 años',l:'de caídas que rompe Campo de Criptana',lg:[[C.dn,'Pierde'],[C.up,'Gana']],h:'Rachas rotas',t:'<b>Campo de Criptana</b> vuelve a crecer. Fuente el Fresno y Villarta de San Juan cortan 14 años a la baja.',bc:'var(--up)',viz:'brk'},
+ {v:'41',l:'pierden vecinos y marcan su mínimo',h:'La otra cara',t:'<b>Almadén</b> lleva 30 años cayendo: de 7.498 vecinos en 1996 a <b>4.802</b>. Fuencaliente baja de los 1.000.',bc:'var(--dn)',viz:'alm'},
 ];
 const NSL=STEPS.length+2;
 const barsEl=document.getElementById('bars');barsEl.innerHTML=Array.from({length:NSL},()=>'<span><i></i></span>').join('');
@@ -89,7 +105,7 @@ function layout(){const st=document.getElementById('st').getBoundingClientRect()
  const g=document.createElementNS(NS,'g'),gl=document.createElementNS(NS,'g');svg.appendChild(g);svg.appendChild(gl);P={};LB={};
  fc.features.forEach(f=>{const c=String(f.id);const p=document.createElementNS(NS,'path');p.setAttribute('d',path(f));p.style.fill=C.base;g.appendChild(p);P[c]=p;
   const[x,y]=path.centroid(f);const t=document.createElementNS(NS,'text');t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor','middle');t.setAttribute('class','lbl');t.textContent=by[c]?nice(by[c].n):'';gl.appendChild(t);LB[c]=t});
- bch.setAttribute('viewBox',`0 0 ${W} ${bot-top}`);}
+ bch.setAttribute('viewBox',`0 0 ${W} ${bot-top}`);viz.style.top=top+'px';viz.style.height=(bot-top)+'px';VW=W;VH=bot-top;}
 function drawBars(){const W=+bch.getAttribute('viewBox').split(' ')[2],H=+bch.getAttribute('viewBox').split(' ')[3];bch.innerHTML='';
  const ys=[];for(let y=2008;y<=2026;y++)ys.push(y);const v=ys.map(y=>M.filter(o=>{const a=o.s.find(p=>p[0]===y),c=o.s.find(p=>p[0]===y-1);return a&&c&&a[1]>c[1]}).length);
  const ox=16,Wd=W-32,bw=Wd/ys.length*.7,gap=Wd/ys.length*.3;
@@ -97,6 +113,32 @@ function drawBars(){const W=+bch.getAttribute('viewBox').split(' ')[2],H=+bch.ge
   r.style.fill=y===2026?C.gold:y===2016?C.dn:C.blue;r.style.transition=`all .5s ${i*30}ms`;bch.appendChild(r);requestAnimationFrame(()=>requestAnimationFrame(()=>{r.setAttribute('y',H-20-h);r.setAttribute('height',h)}));
   if([2008,2016,2026].includes(y)){const t=document.createElementNS(NS,'text');t.setAttribute('x',x+bw/2);t.setAttribute('y',H-25-h);t.setAttribute('text-anchor','middle');t.setAttribute('style','font:800 14px Manrope;fill:'+(y===2026?'#a26f08':y===2016?C.dn:C.navy));t.textContent=v[i];bch.appendChild(t);
    const t2=document.createElementNS(NS,'text');t2.setAttribute('x',x+bw/2);t2.setAttribute('y',H-4);t2.setAttribute('text-anchor','middle');t2.setAttribute('style','font:700 11px Manrope;fill:#7a8899');t2.textContent=y;bch.appendChild(t2)}})}
+
+const viz=document.getElementById('viz');let VW=0,VH=0;
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+function lineSvg(ser,col,marks){const W=VW,H=VH,L=16,R=16,T=24,B=22;const v=ser.map(p=>p[1]);let hi=Math.max(...v),lo=Math.min(...v);const pd=(hi-lo)*.15;hi+=pd;lo-=pd;
+ const x=y=>L+(y-ser[0][0])/(ser.at(-1)[0]-ser[0][0])*(W-L-R),y=q=>T+(hi-q)/(hi-lo)*(H-T-B);const pts=ser.map(p=>[x(p[0]),y(p[1])]);const d='M'+pts.map(p=>p.join(',')).join('L');
+ let h=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%"><defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+ <path d="${d}L${pts.at(-1)[0]},${H-B}L${pts[0][0]},${H-B}Z" fill="url(#lg1)"/><path id="ln" d="${d}" fill="none" stroke="${col}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
+ (marks||[]).forEach(([yr,txt,c,up])=>{const p=pts[ser.findIndex(q=>q[0]===yr)];h+=`<circle cx="${p[0]}" cy="${p[1]}" r="6.5" fill="${c}" stroke="#fff" stroke-width="2.5"/><text x="${Math.min(Math.max(p[0],50),W-50)}" y="${p[1]+(up?-14:24)}" text-anchor="middle" style="font:800 13px Manrope;fill:${c}">${txt}</text>`});
+ h+=`<text x="${L}" y="${H-4}" style="font:700 11px Manrope;fill:#7a8899">${ser[0][0]}</text><text x="${W-R}" y="${H-4}" text-anchor="end" style="font:700 11px Manrope;fill:#7a8899">${ser.at(-1)[0]}</text></svg>`;
+ viz.innerHTML=h;const ln=document.getElementById('ln'),len=ln.getTotalLength();ln.style.strokeDasharray=len;ln.style.strokeDashoffset=len;ln.getBoundingClientRect();ln.style.transition='stroke-dashoffset 1.6s ease-in-out';ln.style.strokeDashoffset=0}
+const VIZ={
+ line(){lineSvg(PROV,'#46698f',[[2012,'530.250 (2012)','#1e3550',1],[2022,'490.806 (2022)','#c0503f',0],[2026,'497.626','#a26f08',1]])},
+ waffle(){const o=[...M].sort((a,b)=>Math.sign(b.s26-b.s25)-Math.sign(a.s26-a.s25));viz.innerHTML='<div class="waf" style="padding-top:'+Math.max(0,(VH-VW*6/17)/2-10)+'px">'+o.map(()=>'<i></i>').join('')+'</div>';
+  [...viz.querySelectorAll('i')].forEach((e,i)=>{const q=o[i],c=q.s26>q.s25?C.up:q.s26<q.s25?C.dn:C.eq;setTimeout(()=>{e.style.background=c;e.style.transform='scale(1)'},i*14)})},
+ duel(){const a=by[DM[0]],b=by[DM[1]];viz.innerHTML=`<div class="duel" style="padding-top:${VH*.12}px"><div class="r" style="background:#fdf0d2"><span class="a" style="color:#a26f08">Daimiel</span><span class="b" id="d1">0</span></div><div class="r" style="background:#dfe7f0"><span class="a" style="color:#1e3550">Manzanares</span><span class="b" id="d2">0</span></div></div>`;
+  [...viz.querySelectorAll('.r')].forEach((r,i)=>setTimeout(()=>{r.style.transform='none';r.style.opacity=1},100+i*200));
+  [[a.s26,'d1'],[b.s26,'d2']].forEach(([v,id])=>{const e=document.getElementById(id),t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1200),q=1-Math.pow(1-k,3);e.textContent=fmt(v*q);if(k<1)requestAnimationFrame(f)})(t0)})},
+ hbars(){const t=[...M].sort((a,b)=>(b.s26-b.s25)-(a.s26-a.s25)).slice(0,5),mx=t[0].s26-t[0].s25;
+  viz.innerHTML='<div class="hb" style="padding-top:'+VH*.04+'px">'+t.map((o,i)=>`<div><div class="r">${nice(o.n)}</div><div class="t"><div class="f" style="background:${i?'#4fa776':'#e3a52b'};color:${i?'#fff':'#1e3550'}">+${fmt(o.s26-o.s25)}</div></div></div>`).join('')+'</div>';
+  [...viz.querySelectorAll('.f')].forEach((e,i)=>setTimeout(()=>e.style.width=((t[i].s26-t[i].s25)/mx*100)+'%',80+i*120))},
+ mig(){lineSvg(MIG.s,'#2e8b57',[[1996,'8.866','#46515e',1],[2026,'16.026','#2e8b57',1]])},
+ brk(){const L=[['Campo de Criptana',15],['Fuente el Fresno',14],['Villarta de San Juan',14]];
+  viz.innerHTML='<div class="strk" style="padding-top:'+VH*.08+'px">'+L.map(([n,k])=>`<div><div class="n"><span>${n}</span><span style="color:#2e8b57">+${fmt(by[code(n)].s26-by[code(n)].s25)}</span></div><div class="q">${'<i style="background:#d97a64"></i>'.repeat(k)}<i style="background:#2e8b57;width:22px"></i></div></div>`).join('')+'</div>';
+  [...viz.querySelectorAll('.q i')].forEach((e,i)=>setTimeout(()=>e.style.opacity=1,i*28))},
+ alm(){lineSvg(ALM.s,'#c0503f',[[1996,'7.498','#46515e',0],[2026,'4.802','#c0503f',1]])},
+};
 let idx=0,timer=null,t0=0,paused=false,elapsed=0;const DUR=7000;
 function show(i){idx=Math.max(0,Math.min(NSL-1,i));const cover=document.getElementById('cover'),fin=document.getElementById('fin');
  BI.forEach((b,k)=>{b.style.transition='none';b.style.width=k<idx?'100%':'0%'});
@@ -106,8 +148,10 @@ function show(i){idx=Math.max(0,Math.min(NSL-1,i));const cover=document.getEleme
  if(idx>0){const s=STEPS[idx-1];document.getElementById('bv').innerHTML=s.v;document.getElementById('bl').textContent=s.l;document.getElementById('lg').innerHTML=s.lg?L(s.lg):'';
   const cd=document.getElementById('card');cd.style.borderLeftColor=s.bc;cd.innerHTML=`<div class="h">${s.h}</div>${s.t}`;cd.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'});
   document.getElementById('head').animate([{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'});
-  svg.style.opacity=s.bars?0:1;bch.style.opacity=s.bars?1:0;if(s.bars)drawBars();
-  else{M.forEach(o=>{if(P[o.c])P[o.c].style.fill=s.f(o)});Object.entries(LB).forEach(([c,t])=>t.classList.toggle('on',s.lb.includes(c)))}}
+  svg.style.opacity=s.viz==='map'?1:0;bch.style.opacity=s.viz==='bars'?1:0;viz.innerHTML='';
+  if(s.viz==='bars')drawBars();
+  else if(s.viz==='map'){M.forEach(o=>{if(P[o.c])P[o.c].style.fill=s.f(o)});Object.entries(LB).forEach(([c,t])=>t.classList.toggle('on',s.lb.includes(c)))}
+  else VIZ[s.viz]()}
  start()}
 function start(){clearTimeout(timer);elapsed=0;run()}
 function run(){t0=performance.now();const b=BI[idx];b.style.transition='none';b.style.width=(elapsed/DUR*100)+'%';b.getBoundingClientRect();
