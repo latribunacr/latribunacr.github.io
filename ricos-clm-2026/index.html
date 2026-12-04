@@ -43,7 +43,7 @@ body{background:#fff;color:var(--texto);font-family:'Archivo',system-ui,sans-ser
 .leyenda i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 
 .lista{padding:8px 12px}
-.fila{display:grid;grid-template-columns:24px 40px 1fr auto;gap:9px;align-items:center;padding:8px 8px;border-radius:9px;cursor:pointer;border-left:4px solid transparent;transition:background .2s}
+.fila{display:grid;grid-template-columns:24px 1fr auto;gap:9px;align-items:center;padding:8px 8px;border-radius:9px;cursor:pointer;border-left:4px solid transparent;transition:background .2s}
 .fila+.fila{margin-top:2px}
 .fila.cr{border-left-color:var(--oro);background:#FFF8EA}
 .fila.sel{background:#E7F1F7}
@@ -136,7 +136,6 @@ const filas=d3.select('#lista').selectAll('div').data(D).join('div')
     let v='';
     if(d.v25!=null){const p=Math.round((d.v-d.v25)/d.v25*100); v=p===0?'igual que en 2025':`<span class="${p>0?'s':'bj'}">${p>0?'+':''}${p}%</span> vs 2025`;}
     return `<div class="pos">${d.rank}</div>
-      <div class="cara">${ini(d.n)}<img src="fotos/${d.id}.jpg" alt="" onerror="this.remove()"></div>
       <div><div class="nom">${d.n}</div><div class="emp"><b>${d.e}</b> · ${d.p}${d.nota?` <span class="nota">${d.nota}</span>`:''}</div><div class="bar"><i data-w="${d.v/500*100}"></i></div></div>
       <div class="val">${fmt(d.v)}<small>millones</small>${v?`<small>${v}</small>`:''}</div>`;
   });
