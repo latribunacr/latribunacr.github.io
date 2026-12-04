@@ -108,8 +108,7 @@ const CAPS={1:['¿Y si solo hubiesen votado…?',['La provincia se divide en 417
 let MID=0;
 function cMap(k){const id='m'+(MID++),G=GR[k],on=new Set(G.s);
  const html=`<div class="lab">${G.n} secciones en ${G.m} ${G.m===1?'municipio':'municipios'}, según quién ganó en cada una</div><svg class="mp" id="${id}" viewBox="-80 -80 ${D.W+160} ${D.H+160}"></svg>
- <div class="mleg"><span><i style="background:#0556a1"></i>Gana el PP</span><span><i style="background:#e11318"></i>Gana el PSOE</span><span><i style="background:#2fa52b"></i>Gana Vox</span><span><i style="background:#dfe5ec"></i>Fuera del grupo</span></div>
- <div class="mres">${[0,1,2].map(i=>`<span style="color:${PC[i]}">${PN[i]} <b>${f2(G.a[i])}%</b></span>`).join('')}</div>`;
+ <div class="mleg"><span><i style="background:#0556a1"></i>Gana el PP</span><span><i style="background:#e11318"></i>Gana el PSOE</span><span><i style="background:#2fa52b"></i>Gana Vox</span><span><i style="background:#dfe5ec"></i>Fuera del grupo</span></div>`;
  return [html,()=>{const sv=$(id);let g='',m='';Object.entries(D.geo).forEach(([s,d])=>{g+=`<path class="s" data-s="${s}" d="${d}"/>`});Object.values(D.mun).forEach(d=>{m+=`<path class="m" d="${d}"/>`});sv.innerHTML=g+m;
   const ps=[...sv.querySelectorAll('path.s')].filter(p=>on.has(p.dataset.s));
   const bx=ps.map(p=>[p,p.getBBox().x]).sort((a,b)=>a[1]-b[1]);bx.forEach(([p],i)=>setTimeout(()=>p.style.fill=['#0556a1','#e11318','#2fa52b','#c2387a','#8a94a3'][D.win[p.dataset.s]??4],300+i*Math.min(28,1400/bx.length)));
