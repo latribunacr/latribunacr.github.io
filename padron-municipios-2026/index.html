@@ -6,7 +6,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Manrope,sans-serif;color:#2f2f2f;background:#fff;max-width:760px;margin:0 auto;padding:10px}
 h1{font-family:Fraunces,serif;color:var(--n);font-size:23px;line-height:1.15}
-.sb{position:relative;margin:12px 0 8px}
+.sb{position:relative;margin:12px 0 14px}
 .sb input{width:100%;font:600 16px Manrope;padding:12px 14px 12px 40px;border:2px solid var(--b);border-radius:12px;outline:none;color:var(--n)}
 .sb svg{position:absolute;left:13px;top:14px}
 .sug{position:absolute;z-index:5;left:0;right:0;top:100%;background:#fff;border-radius:10px;box-shadow:0 8px 24px rgba(30,53,80,.18);max-height:240px;overflow:auto;display:none}
@@ -36,7 +36,6 @@ svg.sp{display:block;width:100%;height:auto;margin-top:12px}
 <h1>Tu pueblo en el padrón de 2026</h1>
 <div class="sb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#46698f" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
 <input id="q" placeholder="Escribe un municipio" autocomplete="off"><div class="sug" id="sug"></div></div>
-<div class="chips" id="chips"></div>
 <div class="card" id="card"></div>
 <div class="src">Fuente: INE, padrón municipal a 1 de enero. Sin revisión en 1997.</div>
 <script>
@@ -65,7 +64,7 @@ function show(o){
  <div style="position:relative"><svg class="sp" id="sp"></svg><div class="tip" id="tip"></div></div>`;
  const e=document.getElementById('bg'),t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900),q=1-Math.pow(1-k,3);e.firstChild.textContent=fmt(Math.round(o.s26*q));if(k<1)requestAnimationFrame(f)})(t0);
  spark(o);
- document.querySelectorAll('.chips button').forEach(b=>b.classList.toggle('on',b.dataset.c===o.c));
+ cur=o;
 }
 function spark(o){
  const svg=document.getElementById('sp'),W=Math.max(300,svg.parentNode.clientWidth),H=150,L=6,R=6,T=16,B=20,NS='http://www.w3.org/2000/svg';
@@ -92,8 +91,6 @@ function spark(o){
  hit.addEventListener('mousemove',mv);hit.addEventListener('touchstart',mv,{passive:true});hit.addEventListener('touchmove',mv,{passive:true});hit.addEventListener('mouseleave',()=>{tip.style.opacity=0;dot.setAttribute('opacity',0)});
 }
 // chips
-const quick=['13039','13053','13005','13056','13011','13064'];
-const chips=document.getElementById('chips');quick.forEach(c=>{const o=M.find(m=>m.c===c);const b=document.createElement('button');b.textContent=o.nn;b.dataset.c=c;b.onclick=()=>show(o);chips.appendChild(b)});
 // search
 const q=document.getElementById('q'),sug=document.getElementById('sug');let act=-1,list=[];
 q.addEventListener('input',()=>{const t=norm(q.value.trim());if(!t){sug.style.display='none';return}
@@ -104,6 +101,6 @@ q.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){act=Math.min(act+1,list
  [...sug.children].forEach((c,i)=>c.classList.toggle('a',i===act));e.preventDefault()});
 q.addEventListener('blur',()=>setTimeout(()=>sug.style.display='none',150));
 function pick(o){q.value=o.nn;sug.style.display='none';show(o)}
-show(M.find(m=>m.c==='13039'));
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const c=document.querySelector('.chips button.on');if(c)show(M.find(m=>m.c===c.dataset.c))},200)});
+let cur;show(M.find(m=>m.c==='13034'));
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(cur)show(cur)},200)});
 </script></body></html>
