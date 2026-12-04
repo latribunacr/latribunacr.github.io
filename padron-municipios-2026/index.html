@@ -30,11 +30,23 @@ h1{font-family:Fraunces,serif;color:var(--n);font-size:23px;line-height:1.15}
 .k .v small{font-size:12px;font-weight:600;color:var(--m)}
 svg.sp{display:block;width:100%;height:auto;margin-top:12px}
 .tip{position:absolute;pointer-events:none;background:var(--n);color:#fff;border-radius:7px;padding:5px 8px;font-size:12px;opacity:0;white-space:nowrap}
+.tabs{display:flex;gap:4px;background:var(--g);border-radius:12px;padding:4px;margin:12px 0 0}
+.tabs button{flex:1;font:800 14px Manrope;border:0;background:transparent;color:var(--n);border-radius:9px;padding:9px;cursor:pointer;transition:.2s}
+.tabs button.on{background:var(--n);color:#fff}
+.st4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.st4 .k .v{font-size:24px}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.lists h3{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--m);margin-bottom:6px}
+.lists .it{display:flex;justify-content:space-between;background:#fff;border-radius:8px;padding:7px 10px;margin-bottom:5px;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--n)}
+.lists .it:hover{outline:2px solid var(--b)}
+.lists .it b.u{color:#2f7d5b}.lists .it b.d{color:var(--red)}
+@media(max-width:520px){.st4{grid-template-columns:1fr 1fr}.lists{grid-template-columns:1fr}}
 .src{font-size:11px;color:var(--m);margin-top:8px}
 @media(max-width:520px){.nm{font-size:21px}.big{font-size:34px;text-align:left}.grid3{grid-template-columns:1fr 1fr 1fr;gap:5px}.k{padding:7px}.k .v{font-size:15px}.k .l{font-size:9px}}
 </style></head><body>
 <h1>Tu pueblo en el padrón de 2026</h1>
-<div class="sb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#46698f" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+<div class="tabs" id="tabs"><button data-t="m" class="on">Tu pueblo</button><button data-t="p">Provincia</button></div>
+<div class="sb" id="sbx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#46698f" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
 <input id="q" placeholder="Escribe un municipio" autocomplete="off"><div class="sug" id="sug"></div></div>
 <div class="card" id="card"></div>
 <div class="src">Fuente: INE, padrón municipal a 1 de enero. Sin revisión en 1997.</div>
@@ -48,20 +60,67 @@ const sg=n=>(n>0?'+':'')+fmt(n);
 const pct=x=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(1).replace('.',',')+'%';
 const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function streak(s){const v=s.map(p=>p[1]).reverse();const up=v[0]>v[1];let k=0;for(let i=0;i<v.length-1;i++){if((v[i]>v[i+1])===up&&v[i]!==v[i+1])k++;else break}return up?k:-k}
+
+const byAbs=[...M].sort((a,b)=>(b.s26-b.s25)-(a.s26-a.s25)),byPct=[...M].sort((a,b)=>(b.s26/b.s25)-(a.s26/a.s25));
+const r25=[...M].sort((a,b)=>b.s25-a.s25);r25.forEach((o,i)=>o.rk25=i+1);
+const TH=[100,250,500,1000,2000,3000,4000,5000,10000,15000,20000,30000,50000];
+function runs(s){const v=s.map(p=>p[1]);const n=v.length;const dir=i=>v[i]>v[i-1]?1:v[i]<v[i-1]?-1:0;
+ let cur=dir(n-1),k=0;for(let i=n-1;i>0&&dir(i)===cur&&cur!==0;i--)k++;
+ let prev=0,pk=0;const j=n-1-k;if(j>0){prev=dir(j);for(let i=j;i>0&&dir(i)===prev&&prev!==0;i--)pk++}
+ return{cur,k,prev,pk,full:k===n-1}}
+function bigTag(v){const d=v.at(-1)[1]-v.at(-2)[1];if(!d)return null;
+ for(let i=v.length-2;i>0;i--){const e=v[i][1]-v[i-1][1];if(d>0?e>=d:e<=d){const y=v[i][0];return 2026-y>=5?[d>0?'max':'dn',(d>0?'Su mayor subida desde ':'Su mayor caída desde ')+y]:null}}
+ return [d>0?'max':'dn',d>0?'Su mayor subida de la serie':'Su mayor caída de la serie']}
+function tags(o){const t=[],d=o.s26-o.s25,v=o.s.map(p=>p[1]),mx=Math.max(...v),mn=Math.min(...v),R=runs(o.s);
+ const ia=byAbs.indexOf(o),ip=byPct.indexOf(o),N=M.length;
+ if(ia===0)t.push(['max','El que más vecinos gana de la provincia']);
+ else if(ia<5&&d>0)t.push(['up',`El ${ia+1}º que más vecinos gana`]);
+ if(ip===0)t.push(['max','El que más crece en porcentaje']);
+ if(ia===N-1)t.push(['dn','El que más vecinos pierde de la provincia']);
+ else if(ia>=N-5&&d<0)t.push(['dn',`El ${N-ia}º que más vecinos pierde`]);
+ if(ip===N-1)t.push(['dn','El que más cae en porcentaje']);
+ if(o.rk===1)t.push(['','El más poblado de la provincia']);
+ if(o.rk===N)t.push(['','El más pequeño de la provincia']);
+ {const b=bigTag(o.s);if(b)t.push(b)}
+ if(o.s26===mx)t.push(['max','Máximo de la serie']);
+ if(o.s26===mn)t.push(['min','Mínimo de la serie']);
+ if(R.full&&R.cur>0)t.push(['up','Crece en todos los padrones desde 1996']);
+ else if(R.full&&R.cur<0)t.push(['dn','Pierde en todos los padrones desde 1996']);
+ else if(R.k===1&&R.cur>0&&R.prev<0&&R.pk>=2)t.push(['up',`Vuelve a crecer tras ${R.pk} años de caídas`]);
+ else if(R.k===1&&R.cur<0&&R.prev>0&&R.pk>=2)t.push(['dn',`Primera caída tras ${R.pk} años creciendo`]);
+ else if(R.k===1&&R.cur>0&&R.prev<0)t.push(['up','Vuelve a ganar vecinos']);
+ else if(R.k===1&&R.cur<0&&R.prev>0)t.push(['dn','Vuelve a perder vecinos']);
+ else if(R.k>=2)t.push(['',`${R.k} años seguidos ${R.cur>0?'ganando':'perdiendo'} vecinos`]);
+ TH.forEach(x=>{if(o.s25<x&&o.s26>=x)t.push(['max',`Supera los ${fmt(x)} vecinos`]);if(o.s25>=x&&o.s26<x)t.push(['dn',`Baja de los ${fmt(x)} vecinos`])});
+ if(o.rk<o.rk25)t.push(['up',`Sube del ${o.rk25}º al ${o.rk}º puesto`]);
+ if(o.rk>o.rk25)t.push(['dn',`Baja del ${o.rk25}º al ${o.rk}º puesto`]);
+ return t}
+const yrs=[...new Set(M.flatMap(o=>o.s.map(p=>p[0])))].sort((a,b)=>a-b);
+const PR={c:'P',nn:'Provincia de Ciudad Real',s:yrs.map(y=>[y,M.reduce((a,o)=>{const p=o.s.find(q=>q[0]===y);return a+(p?p[1]:0)},0)])};
+PR.s26=PR.s.at(-1)[1];PR.s25=PR.s.at(-2)[1];
+function provTags(){const t=[],v=PR.s,d=PR.s26-PR.s25,R=runs(v);
+ if(R.k>=2)t.push(['',R.k+' años seguidos ganando vecinos']);
+ {const b=bigTag(v);if(b)t.push([b[0],b[1].replace('Su m','M')])}
+ return t}
+function provExtra(){const up=M.filter(o=>o.s26>o.s25).length,dn=M.filter(o=>o.s26<o.s25).length,
+ mx=M.filter(o=>o.s26===Math.max(...o.s.map(p=>p[1]))).length,mn=M.filter(o=>o.s26===Math.min(...o.s.map(p=>p[1]))).length;
+ const it=(o,cl)=>{const d=o.s26-o.s25;return `<div class="it" data-c="${o.c}"><span>${o.nn}</span><b class="${cl}">${d>0?'+':''}${fmt(d)}</b></div>`};
+ return `<div class="st4"><div class="k"><div class="l">Ganan vecinos</div><div class="v">${up}</div></div><div class="k"><div class="l">Pierden vecinos</div><div class="v">${dn}</div></div>
+ <div class="k"><div class="l">En su máximo</div><div class="v">${mx}</div></div><div class="k"><div class="l">En su mínimo</div><div class="v">${mn}</div></div></div>
+ <div class="lists"><div><h3>Los que más ganan</h3>${byAbs.slice(0,5).map(o=>it(o,'u')).join('')}</div><div><h3>Los que más pierden</h3>${byAbs.slice(-5).reverse().map(o=>it(o,'d')).join('')}</div></div>`}
 const card=document.getElementById('card');
 function show(o){
  const s=o.s,vals=s.map(p=>p[1]),mx=Math.max(...vals),mn=Math.min(...vals),d=o.s26-o.s25,p=(o.s26/o.s25-1)*100,st=streak(s);
  const first=s[0];const dl=o.s26-first[1];const best=s.find(p=>p[1]===mx);
- let bd=`<span class="bd ${d>0?'up':d<0?'dn':''}">${d>0?'Gana':d<0?'Pierde':'Igual'} ${d?fmt(Math.abs(d)):''} ${d?(Math.abs(d)==1?'vecino':'vecinos'):''}</span>`;
- if(o.s26===mx)bd+='<span class="bd max">Máximo de la serie</span>';
- if(o.s26===mn)bd+='<span class="bd min">Mínimo de la serie</span>';
- if(Math.abs(st)>=2)bd+=`<span class="bd">${Math.abs(st)} años seguidos ${st>0?'creciendo':'perdiendo'}</span>`;
- card.innerHTML=`<div class="top"><div><div class="nm">${o.nn}</div><div class="rk">${o.rk}º de 102 municipios</div></div><div class="big" id="bg">0<small>vecinos en 2026</small></div></div>
+ let bd=`<span class="bd ${d>0?'up':d<0?'dn':''}">${d>0?'Gana '+fmt(d)+(d==1?' vecino':' vecinos'):d<0?'Pierde '+fmt(-d)+(d==-1?' vecino':' vecinos'):'Mismos vecinos que en 2025'}</span>`;
+ bd+=(o.c==='P'?provTags():tags(o)).map(t=>`<span class="bd ${t[0]}">${t[1]}</span>`).join('');
+ card.innerHTML=`<div class="top"><div><div class="nm">${o.nn}</div><div class="rk">${o.c==='P'?'102 municipios':o.rk+'º de 102 municipios'}</div></div><div class="big" id="bg">0<small>vecinos en 2026</small></div></div>
  <div class="badges">${bd}</div>
  <div class="grid3"><div class="k"><div class="l">En un año</div><div class="v">${pct(p)}</div></div>
  <div class="k"><div class="l">Desde ${first[0]}</div><div class="v">${pct(dl/first[1]*100)}</div></div>
  <div class="k"><div class="l">Su máximo</div><div class="v">${fmt(mx)} <small>${best[0]}</small></div></div></div>
- <div style="position:relative"><svg class="sp" id="sp"></svg><div class="tip" id="tip"></div></div>`;
+ <div style="position:relative"><svg class="sp" id="sp"></svg><div class="tip" id="tip"></div></div>${o.c==='P'?provExtra():''}`;
+ if(o.c==='P')card.querySelectorAll('.it').forEach(e=>e.onclick=()=>{setTab('m');show(M.find(m=>m.c===e.dataset.c))});
  const e=document.getElementById('bg'),t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900),q=1-Math.pow(1-k,3);e.firstChild.textContent=fmt(Math.round(o.s26*q));if(k<1)requestAnimationFrame(f)})(t0);
  spark(o);
  cur=o;
@@ -101,6 +160,9 @@ q.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){act=Math.min(act+1,list
  [...sug.children].forEach((c,i)=>c.classList.toggle('a',i===act));e.preventDefault()});
 q.addEventListener('blur',()=>setTimeout(()=>sug.style.display='none',150));
 function pick(o){q.value=o.nn;sug.style.display='none';show(o)}
-let cur;show(M.find(m=>m.c==='13034'));
+let cur;
+function setTab(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.getElementById('sbx').style.display=t==='p'?'none':'block'}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{setTab(b.dataset.t);show(b.dataset.t==='p'?PR:(cur&&cur.c!=='P'?cur:M.find(m=>m.c==='13034')))});
+show(M.find(m=>m.c==='13034'));
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(cur)show(cur)},200)});
 </script></body></html>
