@@ -104,10 +104,8 @@ function provTags(){const t=[],v=PR.s,d=PR.s26-PR.s25,R=runs(v);
  return t}
 function provExtra(){const up=M.filter(o=>o.s26>o.s25).length,dn=M.filter(o=>o.s26<o.s25).length,
  mx=M.filter(o=>o.s26===Math.max(...o.s.map(p=>p[1]))).length,mn=M.filter(o=>o.s26===Math.min(...o.s.map(p=>p[1]))).length;
- const it=(o,cl)=>{const d=o.s26-o.s25;return `<div class="it" data-c="${o.c}"><span>${o.nn}</span><b class="${cl}">${d>0?'+':''}${fmt(d)}</b></div>`};
  return `<div class="st4"><div class="k"><div class="l">Ganan vecinos</div><div class="v">${up}</div></div><div class="k"><div class="l">Pierden vecinos</div><div class="v">${dn}</div></div>
- <div class="k"><div class="l">En su máximo</div><div class="v">${mx}</div></div><div class="k"><div class="l">En su mínimo</div><div class="v">${mn}</div></div></div>
- <div class="lists"><div><h3>Los que más ganan</h3>${byAbs.slice(0,5).map(o=>it(o,'u')).join('')}</div><div><h3>Los que más pierden</h3>${byAbs.slice(-5).reverse().map(o=>it(o,'d')).join('')}</div></div>`}
+ <div class="k"><div class="l">En su máximo</div><div class="v">${mx}</div></div><div class="k"><div class="l">En su mínimo</div><div class="v">${mn}</div></div></div>`}
 const card=document.getElementById('card');
 function show(o){
  const s=o.s,vals=s.map(p=>p[1]),mx=Math.max(...vals),mn=Math.min(...vals),d=o.s26-o.s25,p=(o.s26/o.s25-1)*100,st=streak(s);
@@ -120,7 +118,6 @@ function show(o){
  <div class="k"><div class="l">Desde ${first[0]}</div><div class="v">${pct(dl/first[1]*100)}</div></div>
  <div class="k"><div class="l">Su máximo</div><div class="v">${fmt(mx)} <small>${best[0]}</small></div></div></div>
  <div style="position:relative"><svg class="sp" id="sp"></svg><div class="tip" id="tip"></div></div>${o.c==='P'?provExtra():''}`;
- if(o.c==='P')card.querySelectorAll('.it').forEach(e=>e.onclick=()=>{setTab('m');show(M.find(m=>m.c===e.dataset.c))});
  const e=document.getElementById('bg'),t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900),q=1-Math.pow(1-k,3);e.firstChild.textContent=fmt(Math.round(o.s26*q));if(k<1)requestAnimationFrame(f)})(t0);
  spark(o);
  cur=o;
