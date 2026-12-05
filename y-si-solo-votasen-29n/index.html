@@ -87,6 +87,7 @@ svg.mp path.m{fill:none;stroke:#1e3550;stroke-opacity:.25;stroke-width:.6;vector
 @keyframes hpop{from{transform:scale(0)}}
 .hero .go{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font:800 14px 'Inter Tight',sans-serif;color:#ffd166}
 .hero .go b{display:inline-block;animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(6px)}}
+.w>.blk:first-child{padding-top:20px}
 .foot{font-size:12px;color:var(--mute);margin-top:14px}
 @media(max-width:760px){.hero{padding:34px 22px 30px;border-radius:18px}.hero:after{font-size:170px;right:10px}.hero h1{font-size:32px}.hero p{font-size:16px}.hero .hs i{width:26px;height:26px}.blk,.blk.flip{grid-template-columns:1fr;gap:16px;padding:70px 0}.blk+.blk:before{height:38px}.blk.flip .tx{order:0}.tx h3{font-size:21px}.tx p{font-size:15px}
  .cap{grid-template-columns:1fr;gap:4px;padding:22px 20px}.cap .n{font-size:56px}.cap h2{font-size:25px}.cap p{font-size:15px}
@@ -161,7 +162,7 @@ h+=`<section class="ex"><h2>Elige un grupo</h2><p style="margin:0;color:var(--mu
 <div><div class="hm" style="grid-template-columns:1fr"><div><svg viewBox="0 0 300 160" id="xs"></svg><div class="big" id="xn"></div><span id="xc"></span></div></div><div id="bars"></div>
 <div class="bk"><div class="l"><span style="color:#0556a1" id="bd"></span><span style="color:#e11318" id="bi"></span></div><div class="bar"><i id="bdb" style="background:linear-gradient(90deg,#0556a1,#2fa52b)"></i><i style="flex:1"></i><i id="bib" style="background:linear-gradient(90deg,#c2387a,#e11318)"></i><u></u></div></div></div></div></section>
 <p class="foot">La Tribuna de Ciudad Real. Fuentes: Ministerio del Interior, INE (Atlas de Distribución de Renta de los Hogares, 2024) y CIS (estudio 3584).</p>`;
-$('w').innerHTML=h0+h;
+$('w').innerHTML=h;
 // explorador
 {let g='',m='';Object.entries(D.geo).forEach(([s,d])=>{g+=`<path class="s" data-s="${s}" d="${d}"/>`});Object.values(D.mun).forEach(d=>{m+=`<path class="m" d="${d}"/>`});$('xmap').innerHTML=g+m}
 const XP={};$('xmap').querySelectorAll('path.s').forEach(p=>XP[p.dataset.s]=p);
