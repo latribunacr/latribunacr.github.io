@@ -185,7 +185,7 @@ function prof(){const working=WORK.includes(PF.situacion);$('q_trabajo').style.d
  const seq=[];[0,1,2,3,4].sort((x,y)=>p[y]-p[x]).forEach(i=>{for(let k=0;k<fl[i];k++)seq.push(i)});
  const o=[0,1,2,3].sort((x,y)=>p[y]-p[x]),art=['al PP','al PSOE','a Vox','al Frente Amplio'];
   $('res').innerHTML=`<div class="k">La gente como tú</div><h3>Votaría sobre todo <b>${art[o[0]]}</b> (${f1(p[o[0]])}%), por delante ${['del PP','del PSOE','de Vox','del Frente Amplio'][o[1]]} (${f1(p[o[1]])}%)</h3>
- ${yo(p,o)}`+bars(p.slice(0,4),T,['Gente como tú','Provincia']);tuyo();
+ ${yo(p,o)}<div class="ppl">${seq.map(i=>ICON(PCo[i],i===VI[PF.voto])).join('')}</div><div style="font:600 12.5px Inter;color:#9fb3c8;margin:-8px 0 10px">De cada 10 votantes como tú</div>`+bars(p.slice(0,4),T,['Gente como tú','Provincia']);tuyo();
  const lv=`Gente como tú: ${o.slice(0,3).map(i=>`<span style="color:${PCo[i]}">${PNo[i]} ${Math.round(p[i])}%</span>`).join(' · ')}<div class="sb">${[0,1,2,3,4].map(i=>`<i style="width:${p[i]}%;background:${PCo[i]}"></i>`).join('')}</div>`;$('lv1').innerHTML=lv;$('lv2').innerHTML=lv;alto()}
 // zoom rápido
 $('zb').innerHTML=['Provincia',...Object.keys(D.views).filter(n=>n!=='Provincia')].map(n=>`<button data-n="${n}">${n==='Alcázar de San Juan'?'Alcázar':n}</button>`).join('');
