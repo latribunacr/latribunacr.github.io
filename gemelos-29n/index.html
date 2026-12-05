@@ -60,6 +60,7 @@ input[type=range]{width:100%;accent-color:var(--noche);height:28px}
 .res .pr>b{filter:brightness(1.5)}
 .tec{margin-top:12px;font-size:13.5px;color:var(--mute)}.tec summary{cursor:pointer;font-weight:700;color:var(--az)}.tec p{margin:8px 0 0;line-height:1.55}
 @media(max-width:760px){.hint{display:none}.live{display:block;position:relative;margin:4px 0 14px;background:var(--noche);color:#fff;border-radius:12px;padding:9px 11px;font:700 12.5px Inter,sans-serif}.live .sb{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:6px}.live .sb i{transition:width .5s}.hero h1{font-size:29px}.prof .pg{grid-template-columns:1fr}.ph h2{font-size:22px}}
+.res .prog{height:10px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden;margin:6px 0 8px}.res .prog i{display:block;height:100%;background:var(--oro);transition:width .4s}.res .pend{margin:0;color:#c9d6e4;font-size:14px}
 .yo{margin:0 0 12px;padding:10px 12px;border-left:4px solid var(--oro);background:rgba(255,209,102,.1);border-radius:8px;font-size:14px;line-height:1.45;color:#e6edf4}.yo b{color:#fff}.q.qv{border-bottom:1.5px dashed #cfd8e3;padding-bottom:12px;margin-bottom:12px}
 .rare{margin:16px 0 0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.08)}
 .rare .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.rare .lb span{font:700 11.5px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9fb3c8}.rare .lb b{font:700 22px 'Space Grotesk',sans-serif;color:var(--oro)}
@@ -159,7 +160,7 @@ $('gob').onclick=()=>{if(own<0)return;const tw=twins(own),a=agg(tw),me=S[own].a.
 const QL=[['sexo','Sexo'],['edad','Edad'],['habitat','¿Dónde vives?'],['estudios','Estudios terminados'],['situacion','Situación'],['trabajo','¿A qué te dedicas?'],['ingresos','¿Cuánto entra en tu casa al mes, sumando lo de todos?'],['civil','Estado civil'],['religion','Religión'],['medio','¿Cómo te informas de política?']];
 const HIDE={trabajo:['No trabajo ahora','Otro'],estudios:['Otros'],religion:['Prefiero no decirlo']};
 const LAB={'Pueblo de menos de 2.000 habitantes':'Menos de 2.000 habitantes','Más de 50.000':'Más de 50.000 (la capital)'};
-const PF={sexo:'Hombre',edad:'45 a 64',habitat:'De 10.000 a 50.000',estudios:'Bachillerato o FP',situacion:'Asalariado',trabajo:'Técnico o administrativo',ingresos:'1.800 a 2.700 €',civil:'Casado',religion:'Católico no practicante',medio:'Televisión',voto:'Prefiero no decirlo'};
+const PF={sexo:null,edad:null,habitat:null,estudios:null,situacion:null,trabajo:null,ingresos:null,civil:null,religion:null,medio:null,voto:null};
 const VOTO=['PP','PSOE','Vox','Frente Amplio','Otro partido','En blanco o nulo','No fui a votar','Prefiero no decirlo'],VI={PP:0,PSOE:1,Vox:2,'Frente Amplio':3,'Otro partido':4,'En blanco o nulo':4};
 const WORK=['Asalariado','Autónomo','Empresario con empleados'];
 $('qs').innerHTML='<div class="live" id="lv1"></div>'+`<div class="q qv" id="q_voto"><b>¿A quién votaste el 29N?</b><div class="seg">${VOTO.map(v=>`<button data-f="voto" data-v="${v}" class="${PF.voto===v?'on':''}">${v}</button>`).join('')}</div></div>`+QL.map(([f,l])=>`<div class="q" id="q_${f}"><b>${l}</b><div class="seg">${MD.F[f].filter(v=>!(HIDE[f]||[]).includes(v)).map(v=>`<button data-f="${f}" data-v="${v}" class="${PF[f]===v?'on':''}">${LAB[v]||v}</button>`).join('')}</div></div>`).join('')+'<div class="live" id="lv2"></div>';
@@ -173,7 +174,10 @@ function yo(p,o){const v=PF.voto,i=VI[v];if(i==null)return v==='No fui a votar'?
  const art=['al PP','al PSOE','a Vox','al Frente Amplio','a otro partido o en blanco'][i];
  if(i<4&&o[0]===i)return p[i]>=50?`<div class="yo">Votaste lo mismo que la mayoría de la gente como tú: <b>el ${f1(p[i])}% votaría ${art}</b>.</div>`:`<div class="yo">Votaste lo más votado entre la gente como tú, aunque sin mayoría: <b>el ${f1(p[i])}% votaría ${art}</b>.</div>`;
  return `<div class="yo">Vas a contracorriente: solo <b>el ${f1(p[i])}% de la gente como tú votaría ${art}</b>. Lo más habitual es votar ${['al PP','al PSOE','a Vox','al Frente Amplio'][o[0]]}.</div>`}
-function prof(){const working=WORK.includes(PF.situacion);$('q_trabajo').style.display=working?'':'none';const pf={...PF};if(!working)pf.trabajo='No trabajo ahora';
+function prof(){const working=WORK.includes(PF.situacion);$('q_trabajo').style.display=working?'':'none';
+ const need=['voto',...QL.map(q=>q[0])].filter(f=>f!=='trabajo'||working),miss=need.filter(f=>!PF[f]).length;
+ if(miss){const done=need.length-miss;$('res').innerHTML=`<div class="k">La gente como tú</div><h3>Contesta las preguntas y verás qué votaría la gente que se parece a ti</h3><div class="prog"><i style="width:${100*done/need.length}%"></i></div><p class="pend">${miss===1?'Te queda 1 pregunta':`Te quedan ${miss} preguntas`}</p>`;
+  const lv=`<span>${miss===1?'Te queda 1 pregunta':`Te quedan ${miss} preguntas`}</span><div class="sb"><i style="width:${100*done/need.length}%;background:var(--oro)"></i></div>`;$('lv1').innerHTML=lv;$('lv2').innerHTML=lv;tuyo();alto();return}const pf={...PF};if(!working)pf.trabajo='No trabajo ahora';
  const z=MD.b.slice();Object.entries(pf).forEach(([f,v])=>{const w=MD.W[f+'|'+v];if(w)w.forEach((x,j)=>z[j]+=x)});const mx=Math.max(...z),ex=z.map(v=>Math.exp(v-mx)),sm=ex.reduce((a,b)=>a+b),p=ex.map(v=>100*v/sm);
  const fl=p.map(v=>Math.floor(v/10)),rem=10-fl.reduce((a,b)=>a+b);p.map((v,i)=>[v/10-fl[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,rem).forEach(([_,i])=>fl[i]++);
  const seq=[];[0,1,2,3,4].sort((x,y)=>p[y]-p[x]).forEach(i=>{for(let k=0;k<fl[i];k++)seq.push(i)});
