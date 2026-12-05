@@ -60,6 +60,7 @@ input[type=range]{width:100%;accent-color:var(--noche);height:28px}
 .res .pr>b{filter:brightness(1.5)}
 .tec{margin-top:12px;font-size:13.5px;color:var(--mute)}.tec summary{cursor:pointer;font-weight:700;color:var(--az)}.tec p{margin:8px 0 0;line-height:1.55}
 @media(max-width:760px){.hint{display:none}.live{display:block;position:relative;margin:4px 0 14px;background:var(--noche);color:#fff;border-radius:12px;padding:9px 11px;font:700 12.5px Inter,sans-serif}.live .sb{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:6px}.live .sb i{transition:width .5s}.hero h1{font-size:29px}.prof .pg{grid-template-columns:1fr}.ph h2{font-size:22px}}
+.yo{margin:0 0 12px;padding:10px 12px;border-left:4px solid var(--oro);background:rgba(255,209,102,.1);border-radius:8px;font-size:14px;line-height:1.45;color:#e6edf4}.yo b{color:#fff}.q.qv{border-top:1.5px dashed #cfd8e3;padding-top:12px;margin-top:4px}
 .rare{margin:2px 0 16px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.08)}
 .rare .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.rare .lb span{font:700 11.5px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9fb3c8}.rare .lb b{font:700 22px 'Space Grotesk',sans-serif;color:var(--oro)}
 .rare .sc{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:10px 0 8px}.rare .sc i{height:8px;border-radius:4px;background:rgba(255,255,255,.15);transition:background .4s}.rare .sc i.on{background:var(--oro)}
@@ -137,10 +138,11 @@ function muniBox(m){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;S.forEach(s=>{if(s.m!==m)r
 function showMuni(m){lit=null;arcs=null;fly(fit(muniBox(m),1.2))}
 // ---------- tarjetas
 function bars(a,ref,refLab){return [0,1,2,3].sort((x,y)=>a[y]-a[x]).map(i=>`<div class="pr"><b style="color:${PCL[i]}">${PN[i]}</b><div class="t"><i style="width:${a[i]/60*100}%;background:${PCL[i]}"></i>${ref?`<u style="left:calc(${ref[i]/60*100}% - 1px)"></u>`:''}</div><span class="v">${f2(a[i])}%</span></div>`).join('')+(ref?`<div class="mini"><span><i style="background:#9aa9ba"></i>${refLab[0]}</span><span><u></u>${refLab[1]}</span></div>`:'')}
+function tuyo(){const el=$('c1v');if(!el||own<0)return;const i=VI[PF.voto];el.innerHTML=i!=null&&i<4?` Tu partido, ${['el PP','el PSOE','Vox','el Frente Amplio'][i]}, sacó aquí el <b>${f2(S[own].a[i])}%</b>.`:''}
 function choose(i){own=i;const s=S[i];arcs=null;lit=new Set([i]);$('c1').classList.add('on');
  $('c1h').textContent=D.M[s.m];$('c1s').textContent=S.filter(x=>x.m===s.m).length>1?'Sección de '+s.c:'Todo el municipio, una sola sección';
  $('c1b').innerHTML=(s.i?`<div class="chips"><span>Renta por persona <b>${fn(s.i[0])} €</b></span><span>Edad media <b>${f1(s.i[1])}</b></span><span>Extranjeros <b>${f1(s.i[2])}%</b></span><span>Personas por hogar <b>${f1(s.i[3])}</b></span></div>`:'<div class="chips"><span>El INE no publica datos de esta sección</span></div>')
-  +bars(s.a.slice(0,4),T,['Tu barrio','Provincia'])+`<div class="say">Ganó <b>${s.w==='PP'?'el PP':s.w==='PSOE'?'el PSOE':s.w==='VOX'?'Vox':'nadie, empate'}</b> con una participación del ${f2(s.a[4])}%.${s.b?` En 2023, ${s.b[0]>s.b[1]?(s.b[0]>s.b[2]?'el PP':'Vox'):(s.b[1]>s.b[2]?'el PSOE':'Vox')} ganó aquí con el ${f2(Math.max(s.b[0],s.b[1],s.b[2]))}%.`:''}</div>`;
+  +bars(s.a.slice(0,4),T,['Tu barrio','Provincia'])+`<div class="say">Ganó <b>${s.w==='PP'?'el PP':s.w==='PSOE'?'el PSOE':s.w==='VOX'?'Vox':'nadie, empate'}</b> con una participación del ${f2(s.a[4])}%.${s.b?` En 2023, ${s.b[0]>s.b[1]?(s.b[0]>s.b[2]?'el PP':'Vox'):(s.b[1]>s.b[2]?'el PSOE':'Vox')} ganó aquí con el ${f2(Math.max(s.b[0],s.b[1],s.b[2]))}%.`:''}<span id="c1v"></span></div>`;tuyo();
  $('gob').disabled=!s.i;$('gob').style.display='';$('c2').classList.remove('on');$('c2b').innerHTML='';$('hint').style.opacity=0;
  const b=s.bb;fly(fit(muniBox(s.m),1.2),1200,()=>{const sb=fit(b,3.2);const mb=fit(muniBox(s.m),1.2);if(sb[2]<mb[2])fly(sb,1000)});alto()}
 function twins(i){const z=Z[i];return OKS.filter(j=>j!==i).map(j=>[j,Z[j].reduce((a,v,t)=>a+(v-z[t])**2,0)]).sort((a,b)=>a[1]-b[1]).slice(0,25).map(x=>x[0])}
@@ -157,15 +159,20 @@ $('gob').onclick=()=>{if(own<0)return;const tw=twins(own),a=agg(tw),me=S[own].a.
 const QL=[['sexo','Sexo'],['edad','Edad'],['habitat','¿Dónde vives?'],['estudios','Estudios terminados'],['situacion','Situación'],['trabajo','¿A qué te dedicas?'],['ingresos','¿Cuánto entra en tu casa al mes, sumando lo de todos?'],['civil','Estado civil'],['religion','Religión'],['medio','¿Cómo te informas de política?']];
 const HIDE={trabajo:['No trabajo ahora','Otro'],estudios:['Otros'],religion:['Prefiero no decirlo']};
 const LAB={'Pueblo de menos de 2.000 habitantes':'Menos de 2.000 habitantes','Más de 50.000':'Más de 50.000 (la capital)'};
-const PF={sexo:'Hombre',edad:'45 a 64',habitat:'De 10.000 a 50.000',estudios:'Bachillerato o FP',situacion:'Asalariado',trabajo:'Técnico o administrativo',ingresos:'1.800 a 2.700 €',civil:'Casado',religion:'Católico no practicante',medio:'Televisión'};
+const PF={sexo:'Hombre',edad:'45 a 64',habitat:'De 10.000 a 50.000',estudios:'Bachillerato o FP',situacion:'Asalariado',trabajo:'Técnico o administrativo',ingresos:'1.800 a 2.700 €',civil:'Casado',religion:'Católico no practicante',medio:'Televisión',voto:'Prefiero no decirlo'};
+const VOTO=['PP','PSOE','Vox','Frente Amplio','Otro partido','En blanco o nulo','No fui a votar','Prefiero no decirlo'],VI={PP:0,PSOE:1,Vox:2,'Frente Amplio':3,'Otro partido':4,'En blanco o nulo':4};
 const WORK=['Asalariado','Autónomo','Empresario con empleados'];
-$('qs').innerHTML='<div class="live" id="lv1"></div>'+QL.map(([f,l])=>`<div class="q" id="q_${f}"><b>${l}</b><div class="seg">${MD.F[f].filter(v=>!(HIDE[f]||[]).includes(v)).map(v=>`<button data-f="${f}" data-v="${v}" class="${PF[f]===v?'on':''}">${LAB[v]||v}</button>`).join('')}</div></div>`).join('')+'<div class="live" id="lv2"></div>';
+$('qs').innerHTML='<div class="live" id="lv1"></div>'+QL.map(([f,l])=>`<div class="q" id="q_${f}"><b>${l}</b><div class="seg">${MD.F[f].filter(v=>!(HIDE[f]||[]).includes(v)).map(v=>`<button data-f="${f}" data-v="${v}" class="${PF[f]===v?'on':''}">${LAB[v]||v}</button>`).join('')}</div></div>`).join('')+`<div class="q qv" id="q_voto"><b>¿A quién votaste el 29N?</b><div class="seg">${VOTO.map(v=>`<button data-f="voto" data-v="${v}" class="${PF.voto===v?'on':''}">${v}</button>`).join('')}</div></div>`+'<div class="live" id="lv2"></div>';
 $('qs').onclick=e=>{const b=e.target.closest('button[data-f]');if(!b)return;PF[b.dataset.f]=b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));prof()};
 const PNo=['PP','PSOE','Vox','F. Amplio','Otros'],PCo=['#3d8fe6','#ff4d52','#46c64a','#e85fa6','#8a9bb0'];
-const ICON=c=>`<svg viewBox="0 0 20 34" fill="${c}"><circle cx="10" cy="6" r="5"/><path d="M3 14q0-3 3-3h8q3 0 3 3v9h-3v11h-8v-11h-3z"/></svg>`;
+const ICON=(c,me)=>`<svg viewBox="0 0 20 34" fill="${c}"${me?' stroke="#ffd166" stroke-width="2.2"':''}><circle cx="10" cy="6" r="5"/><path d="M3 14q0-3 3-3h8q3 0 3 3v9h-3v11h-8v-11h-3z"/></svg>`;
 const RR=Uint8Array.from(RA.R,ch=>ch.charCodeAt(0)-48),NK=RA.K.length,NR=RR.length/NK,RW=RA.w,RWS=RW.reduce((a,b)=>a+b);
 const RL=['Muy raro','Raro','Normal','Frecuente','Muy frecuente'];
 function rare(pf){const u=RA.K.map(f=>RA.L[f].indexOf(pf[f]));let s=0;for(let r=0;r<NR;r++){let m=0;for(let j=0;j<NK;j++)if(RR[r*NK+j]===u[j])m++;if(m>=RA.MIN)s+=RW[r]}const p=100*s/RWS;const c=RA.Q.filter(q=>p>=q).length;return[p,c]}
+function yo(p,o){const v=PF.voto,i=VI[v];if(i==null)return v==='No fui a votar'?`<div class="yo">Este cálculo solo cuenta a quienes votan: <b>la gente como tú que fue a las urnas</b> repartió así su voto.</div>`:'';
+ const art=['al PP','al PSOE','a Vox','al Frente Amplio','a otro partido o en blanco'][i];
+ if(i<4&&o[0]===i)return p[i]>=50?`<div class="yo">Votaste lo mismo que la mayoría de la gente como tú: <b>el ${f1(p[i])}% votaría ${art}</b>.</div>`:`<div class="yo">Votaste lo más habitual en tu perfil, aunque sin mayoría: <b>el ${f1(p[i])}% de la gente como tú votaría ${art}</b>.</div>`;
+ return `<div class="yo">Vas a contracorriente: solo <b>el ${f1(p[i])}% de la gente como tú votaría ${art}</b>. Lo más habitual en tu perfil es votar ${['al PP','al PSOE','a Vox','al Frente Amplio'][o[0]]}.</div>`}
 function prof(){const working=WORK.includes(PF.situacion);$('q_trabajo').style.display=working?'':'none';const pf={...PF};if(!working)pf.trabajo='No trabajo ahora';
  const z=MD.b.slice();Object.entries(pf).forEach(([f,v])=>{const w=MD.W[f+'|'+v];if(w)w.forEach((x,j)=>z[j]+=x)});const mx=Math.max(...z),ex=z.map(v=>Math.exp(v-mx)),sm=ex.reduce((a,b)=>a+b),p=ex.map(v=>100*v/sm);
  const fl=p.map(v=>Math.floor(v/10)),rem=10-fl.reduce((a,b)=>a+b);p.map((v,i)=>[v/10-fl[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,rem).forEach(([_,i])=>fl[i]++);
@@ -173,7 +180,7 @@ function prof(){const working=WORK.includes(PF.situacion);$('q_trabajo').style.d
  const o=[0,1,2,3].sort((x,y)=>p[y]-p[x]),art=['al PP','al PSOE','a Vox','al Frente Amplio'];
  const[rp,rc]=rare(pf),per=Math.round(rp*10);
  $('res').innerHTML=`<div class="rare"><div class="lb"><span>Tu perfil es</span><b>${RL[rc]}</b></div><div class="sc">${RL.map((_,i)=>`<i class="${i===rc?'on':''}"></i>`).join('')}</div><div class="sl5">${RL.map(x=>`<span>${x}</span>`).join('')}</div><p>Según la encuesta del CIS, ${per<1?'menos de 1 de cada 1.000':`unas ${fn(per)} de cada 1.000`} personas de Castilla-La Mancha comparten contigo al menos ${RA.MIN} de estos 10 rasgos.</p></div><div class="k">La gente como tú</div><h3>Votaría sobre todo <b>${art[o[0]]}</b>, con el ${f1(p[o[0]])}%, por delante ${['del PP','del PSOE','de Vox','del Frente Amplio'][o[1]]} (${f1(p[o[1]])}%)</h3>
- <div class="ppl">${seq.map(i=>ICON(PCo[i])).join('')}</div><div style="font:600 12.5px Inter;color:#9fb3c8;margin:-8px 0 10px">De cada 10 personas como tú</div>`+bars(p.slice(0,4),T,['Gente como tú','Provincia']);
+ ${yo(p,o)}<div class="ppl">${seq.map(i=>ICON(PCo[i],i===VI[PF.voto])).join('')}</div><div style="font:600 12.5px Inter;color:#9fb3c8;margin:-8px 0 10px">De cada 10 personas como tú</div>`+bars(p.slice(0,4),T,['Gente como tú','Provincia']);tuyo();
  const lv=`Perfil ${RL[rc].toLowerCase()} · ${o.slice(0,3).map(i=>`<span style="color:${PCo[i]}">${PNo[i]} ${Math.round(p[i])}%</span>`).join(' · ')}<div class="sb">${[0,1,2,3,4].map(i=>`<i style="width:${p[i]}%;background:${PCo[i]}"></i>`).join('')}</div>`;$('lv1').innerHTML=lv;$('lv2').innerHTML=lv;alto()}
 // zoom rápido
 $('zb').innerHTML=['Provincia',...Object.keys(D.views).filter(n=>n!=='Provincia')].map(n=>`<button data-n="${n}">${n==='Alcázar de San Juan'?'Alcázar':n}</button>`).join('');
