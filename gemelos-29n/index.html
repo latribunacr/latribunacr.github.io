@@ -175,7 +175,7 @@ function rare(pf){const u=RA.K.map(f=>RA.L[f].indexOf(pf[f]));let s=0;for(let r=
 function yo(p,o){const v=PF.voto,i=VI[v];if(i==null)return v==='No fui a votar'?`<div class="yo">Este cálculo solo cuenta a quienes votan: así repartió su voto <b>la gente como tú que sí fue a las urnas</b>.</div>`:'';
  const art=['al PP','al PSOE','a Vox','al Frente Amplio','a otro partido o en blanco'][i];
  if(i<4&&o[0]===i)return p[i]>=50?`<div class="yo">Votaste lo mismo que la mayoría de la gente como tú: <b>el ${f1(p[i])}% votó ${art}</b>.</div>`:`<div class="yo">Votaste lo más votado entre la gente como tú, aunque sin mayoría: <b>el ${f1(p[i])}% votó ${art}</b>.</div>`;
- return `<div class="yo">La mayoría de tu perfil votó <b>${['al PP','al PSOE','a Vox','al Frente Amplio'][o[0]]}, con el ${f1(p[o[0]])}%</b>. Tú votaste ${art}, como el ${f1(p[i])}% de la gente como tú.</div>`}
+ return `<div class="yo">La mayoría de este perfil votó <b>${['al PP','al PSOE','a Vox','al Frente Amplio'][o[0]]}, con el ${f1(p[o[0]])}%</b>. Solo el ${f1(p[i])}% votó ${art}.</div>`}
 function prof(){const working=WORK.includes(PF.situacion);$('q_trabajo').style.display=working?'':'none';
  const need=['voto',...QL.map(q=>q[0])].filter(f=>f!=='trabajo'||working),miss=need.filter(f=>!PF[f]).length;
  if(miss){const done=need.length-miss;$('res').innerHTML=`<div class="k">La gente como tú</div><h3>Contesta las preguntas y verás qué votó la gente que se parece a ti</h3><div class="prog"><i style="width:${100*done/need.length}%"></i></div><p class="pend">${miss===1?'Te queda 1 pregunta':`Te quedan ${miss} preguntas`}</p>`;
