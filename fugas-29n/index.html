@@ -1,0 +1,94 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>De dónde salen los votos de la derecha</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,900&family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#1e3550;--az:#46698f;--gris:#f0f3f7;--linea:#e1e7ee;--mute:#5b6f86}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--noche);font-family:'Inter Tight',Arial,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:18px 16px 26px}
+.blk{margin-bottom:40px}.blk h2{font:900 30px/1.08 Fraunces,Georgia,serif;margin:4px 0 14px;letter-spacing:-.01em}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}.tabs button{font:700 13.5px 'Inter Tight',sans-serif;border:1.5px solid var(--linea);background:#fff;color:var(--noche);border-radius:99px;padding:8px 14px;cursor:pointer;transition:all .25s}
+.tabs button.on{background:var(--noche);border-color:var(--noche);color:#fff}
+.kk{font:800 11.5px 'Inter Tight',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--az)}
+#sk svg{width:100%;display:block;overflow:visible}
+.lk{fill:none;transition:stroke-opacity .5s,stroke .5s}.nd{transition:opacity .5s}
+.nl{font:800 14px 'Inter Tight',sans-serif;fill:var(--noche)}.nv{font:600 12.5px 'Inter Tight',sans-serif;fill:var(--mute)}
+.yr{font:900 22px Fraunces,Georgia,serif;fill:var(--noche)}
+.fl{font:800 13px 'Inter Tight',sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;transition:opacity .5s}
+.big{display:flex;gap:28px;flex-wrap:wrap;margin:6px 0 16px;min-height:62px}.big div{min-width:140px}.big b{display:block;font:900 34px/1 Fraunces,Georgia,serif}.big span{font:600 13.5px/1.3 'Inter Tight',sans-serif;color:var(--mute)}
+.qr{display:grid;grid-template-columns:200px 1fr 150px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linea);opacity:0;transform:translateY(14px);transition:opacity .5s,transform .6s cubic-bezier(.16,1,.3,1)}.qr.on{opacity:1;transform:none}
+.qr .ql b{display:block;font:800 15px 'Inter Tight',sans-serif}.qr .ql small{font:600 12.5px 'Inter Tight',sans-serif;color:var(--mute)}
+.qr.top{background:linear-gradient(90deg,#fff7df,#fff 70%)}
+.db{position:relative;height:44px}.db .ax{position:absolute;left:0;right:0;top:21px;height:2px;background:var(--gris)}
+.db .bar{position:absolute;top:17px;height:10px;border-radius:5px;background:linear-gradient(90deg,#9fb3c8,#1e3550);transition:left .9s cubic-bezier(.16,1,.3,1),width .9s cubic-bezier(.16,1,.3,1)}
+.db .d{position:absolute;top:12px;width:20px;height:20px;margin-left:-10px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:left .9s cubic-bezier(.16,1,.3,1)}
+.db .d.a{background:#9fb3c8}.db .d.b{background:#1e3550}
+.db .t{position:absolute;top:-4px;font:700 11.5px 'Inter Tight',sans-serif;color:var(--mute);transform:translateX(-50%);transition:left .9s cubic-bezier(.16,1,.3,1);white-space:nowrap}.db .t.b{color:var(--noche);font-weight:800}
+.qv{text-align:right}.qv b{display:block;font:900 26px/1 Fraunces,Georgia,serif}.qv small{font:700 12px 'Inter Tight',sans-serif}
+.leg{display:flex;gap:18px;font:700 12.5px 'Inter Tight',sans-serif;color:var(--mute);margin:4px 0 6px}.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.foot{font:600 12px 'Inter Tight',sans-serif;color:var(--mute);margin-top:12px}
+@media(max-width:700px){.big{gap:14px}.big div{min-width:0;flex:1}.qv small span{display:block}.blk h2{font-size:24px}.qr{grid-template-columns:1fr 96px;gap:4px 10px}.qr .ql{grid-column:1/-1}.big b{font-size:28px}.nl{font-size:12.5px}.nv{font-size:11px}.fl{font-size:12px}.tabs button{font-size:12.5px;padding:7px 11px}}
+</style></head><body><div class="w">
+<section class="blk" id="b1"><div class="kk">Elecciones generales · Ciudad Real</div><h2>De dónde salen los votos que ganó la derecha</h2>
+<div class="tabs" id="t1"></div><div class="big" id="big"></div><div id="sk"></div>
+<p class="foot">Estimación a partir de los resultados de 415 secciones censales en 2023 y 2026. Cifras redondeadas. Fuente: Ministerio del Interior.</p></section>
+<section class="blk" id="b2"><div class="kk">Los barrios</div><h2>Dónde creció más el voto a PP y Vox</h2>
+<div class="tabs" id="t2"></div><div class="leg"><span><i style="background:#9fb3c8"></i>2023</span><span><i style="background:#1e3550"></i>2026</span></div><div id="qs"></div>
+<p class="foot">PP y Vox, % de voto válido. Cada fila agrupa el 20% de las secciones censales. Fuentes: Ministerio del Interior e INE (Atlas de Distribución de Renta de los Hogares).</p></section>
+</div>
+<script>
+const D={"R3":["PP","PSOE","Vox","Sumar","Otros/blanco","Abst.+nulo"],"R6":["PP","PSOE","Vox","FA+Podemos","Otros/blanco","Abst.+nulo"],"T3":[114372,99733,45900,17240,4665,102416],"T6":[130785,100828,60344,8232,6650,78620],"F":[[112545,0,937,287,940,0],[813,84440,3128,204,1841,9600],[7573,0,38462,0,0,0],[5235,5480,0,6371,205,0],[2366,0,487,415,1411,0],[2252,10907,17330,955,2254,69020]],"lo":[[110238,0,0,0,181,0],[0,82232,1118,0,1083,7222],[5577,0,36530,0,0,0],[3965,4357,0,5484,0,0],[722,0,0,0,805,0],[0,8233,14971,326,1696,66759]],"hi":[[114152,0,2885,670,1449,1641],[3363,86505,4758,1059,2711,11598],[9286,0,40437,0,0,1046],[6302,6864,0,7013,690,0],[3548,0,1853,1007,1874,0],[4311,13308,20011,1546,3155,71200]],"Q":{"renta":[{"n":83,"lo":6596.0,"hi":11629.0,"d3":54.46,"d6":60.63,"v3":31018,"v6":38331,"pp3":35.87,"pp6":37.78,"vx3":18.58,"vx6":22.85,"i3":43.96,"i6":37.34,"pa3":69.59,"pa6":76.77},{"n":83,"lo":11638.0,"hi":12495.0,"d3":57.62,"d6":63.08,"v3":32332,"v6":38206,"pp3":40.36,"pp6":41.56,"vx3":17.25,"vx6":21.53,"i3":40.83,"i6":34.87,"pa3":72.69,"pa6":78.52},{"n":83,"lo":12495.0,"hi":13591.0,"d3":57.08,"d6":62.37,"v3":30444,"v6":35780,"pp3":40.31,"pp6":42.32,"vx3":16.77,"vx6":20.05,"i3":41.33,"i6":35.51,"pa3":74.12,"pa6":80.01},{"n":83,"lo":13594.0,"hi":14958.0,"d3":55.86,"d6":61.29,"v3":29168,"v6":34438,"pp3":41.33,"pp6":43.65,"vx3":14.53,"vx6":17.64,"i3":42.39,"i6":36.41,"pa3":74.53,"pa6":80.36},{"n":83,"lo":14962.0,"hi":22229.0,"d3":58.95,"d6":63.85,"v3":37310,"v6":44374,"pp3":44.57,"pp6":47.38,"vx3":14.39,"vx6":16.47,"i3":39.26,"i6":33.82,"pa3":76.01,"pa6":82.39}],"izq":[{"n":83,"lo":0.16336633663366337,"hi":0.34705075445816186,"d3":68.6,"d6":71.83,"v3":38760,"v6":43744,"pp3":50.13,"pp6":51.16,"vx3":18.47,"vx6":20.68,"i3":29.87,"i6":26.19,"pa3":75.4,"pa6":81.03},{"n":83,"lo":0.34890965732087226,"hi":0.39903846153846156,"d3":60.79,"d6":65.6,"v3":35493,"v6":42246,"pp3":43.3,"pp6":44.91,"vx3":17.49,"vx6":20.69,"i3":37.47,"i6":32.32,"pa3":73.92,"pa6":80.61},{"n":83,"lo":0.4,"hi":0.436769394261424,"d3":56.07,"d6":62.28,"v3":33527,"v6":40185,"pp3":40.29,"pp6":42.83,"vx3":15.77,"vx6":19.44,"i3":42.21,"i6":35.56,"pa3":73.91,"pa6":79.94},{"n":83,"lo":0.4376657824933687,"hi":0.48044692737430167,"d3":52.37,"d6":58.43,"v3":29157,"v6":35411,"pp3":36.89,"pp6":39.27,"vx3":15.47,"vx6":19.16,"i3":45.95,"i6":39.25,"pa3":73.49,"pa6":79.58},{"n":83,"lo":0.48299319727891155,"hi":0.7695852534562212,"d3":45.27,"d6":52.38,"v3":23335,"v6":29543,"pp3":31.29,"pp6":34.16,"vx3":13.98,"vx6":18.21,"i3":53.13,"i6":45.33,"pa3":69.91,"pa6":76.71}],"part":[{"n":83,"lo":-0.05561015561015559,"hi":0.031929082487320626,"d3":56.91,"d6":61.79,"v3":24349,"v6":26457,"pp3":40.89,"pp6":42.73,"vx3":16.02,"vx6":19.06,"i3":41.73,"i6":36.47,"pa3":77.64,"pa6":79.17},{"n":83,"lo":0.03249609014339283,"hi":0.04999389092002737,"d3":58.63,"d6":63.26,"v3":33530,"v6":37959,"pp3":42.95,"pp6":44.53,"vx3":15.68,"vx6":18.74,"i3":39.83,"i6":34.75,"pa3":76.25,"pa6":80.37},{"n":83,"lo":0.050038968046202115,"hi":0.06614653740084031,"d3":57.34,"d6":63.13,"v3":36324,"v6":43323,"pp3":41.31,"pp6":43.71,"vx3":16.03,"vx6":19.43,"i3":40.95,"i6":34.73,"pa3":74.5,"pa6":80.4},{"n":83,"lo":0.06643675808432259,"hi":0.08466416202975569,"d3":57.17,"d6":63.03,"v3":33444,"v6":41114,"pp3":40.75,"pp6":43.89,"vx3":16.42,"vx6":19.15,"i3":41.06,"i6":34.66,"pa3":72.68,"pa6":80.28},{"n":83,"lo":0.08471308171536385,"hi":0.14197029473195633,"d3":54.3,"d6":60.24,"v3":32625,"v6":42276,"pp3":37.12,"pp6":38.7,"vx3":17.18,"vx6":21.55,"i3":43.91,"i6":37.27,"pa3":67.74,"pa6":77.87}]},"tot":{"d3":56.85,"d6":62.29,"v3":160272,"v6":191129,"n":415}};const $=i=>document.getElementById(i);
+const fN=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.'),f1=v=>v.toFixed(1).replace('.',','),r100=v=>fN(Math.round(v/100)*100);
+const C3=['#0556a1','#e11318','#2fa52b','#e5007d','#a9b4c0','#b9c4d0'],C6=['#0556a1','#e11318','#2fa52b','#c2387a','#a9b4c0','#b9c4d0'],CT=['#0556a1','#e11318','#2fa52b','#e5007d','#7d8a99','#6f7f92'];
+const L3=['PP','PSOE','Vox','Sumar','Otros y blanco','No votaron'],L6=['PP','PSOE','Vox','F. Amplio y Podemos','Otros y blanco','No votaron'];
+const ORD=[0,2,1,3,4,5];const F=D.F;
+const VIEWS=[
+ {t:'Todo',sel:(k,j)=>true,big:()=>[[r100(D.T6[0]+D.T6[2]),'votos de PP y Vox en 2026'],['+'+r100(D.T6[0]+D.T6[2]-D.T3[0]-D.T3[2]),'más que en 2023']]},
+ {t:'Lo que gana la derecha',sel:(k,j)=>(j===0||j===2)&&k!==0&&k!==2,big:()=>[[r100(F[5][0]+F[5][2]),'de gente que no votó en 2023'],[r100(F[1][0]+F[1][2]+F[3][0]+F[3][2]),'de votantes de PSOE y Sumar']]},
+ {t:'Los nuevos votos de Vox',sel:(k,j)=>j===2&&k!==2,big:()=>[[r100(F[5][2]),'no votaron en 2023'],[r100(F[1][2]),'votaron al PSOE']]},
+ {t:'Los nuevos votos del PP',sel:(k,j)=>j===0&&k!==0,big:()=>[[r100(F[2][0]),'votaron a Vox en 2023'],[r100(F[3][0]),'votaron a Sumar']]},
+ {t:'Adónde fue Sumar',sel:(k,j)=>k===3,big:()=>[[r100(F[3][1]),'al PSOE'],[r100(F[3][0]),'al PP'],[r100(F[3][3]),'al Frente Amplio y Podemos']]},
+ {t:'El PSOE',sel:(k,j)=>(k===1||j===1)&&!(k===1&&j===1),big:()=>[[r100(F[1][5]),'votantes de 2023 se quedaron en casa'],[r100(F[5][1]),'que no votaron en 2023 le votaron ahora']]},
+];
+let view=0,W=0;
+function sankey(){const w=$('sk').clientWidth;W=w;const mob=w<600,H=mob?520:560,top=40,gap=mob?10:12,nw=mob?12:16,lx=mob?0:120,rx=w-(mob?nw:150+nw);
+ const tot=D.T3.reduce((a,b)=>a+b),sc=(H-top-gap*5)/tot;
+ const pos=(T)=>{let y=top;const o={};ORD.forEach(k=>{o[k]={y,h:T[k]*sc};y+=T[k]*sc+gap});return o};
+ const P3=pos(D.T3),P6=pos(D.T6);const off3={},off6={};ORD.forEach(k=>{off3[k]=P3[k].y;off6[k]=P6[k].y});
+ let links='',labs='';
+ ORD.forEach(k=>ORD.forEach(j=>{const v=F[k][j];if(v<250)return;const h=v*sc,y0=off3[k]+h/2,y1=off6[j]+h/2;off3[k]+=h;off6[j]+=h;const x0=lx+nw,x1=rx,mx=(x0+x1)/2;
+  links+=`<path class="lk" data-k="${k}" data-j="${j}" d="M${x0},${y0}C${mx},${y0} ${mx},${y1} ${x1},${y1}" stroke="${k===j?C3[k]:C3[k]}" stroke-width="${Math.max(h,1)}"/>`;
+  if(v>=1500&&!(k===j))labs+=`<text class="fl" data-k="${k}" data-j="${j}" x="${mx}" y="${(y0+y1)/2+4}" text-anchor="middle" fill="${CT[k]}">${r100(v)}</text>`}));
+ const spread=(P)=>{const y={};let prev=-1e9;ORD.forEach(k=>{let c=P[k].y+P[k].h/2;if(c<prev+32)c=prev+32;y[k]=c;prev=c});return y};const Y3=spread(P3),Y6=spread(P6);
+ let nodes='';ORD.forEach(k=>{const a=Object.assign({},P3[k],{c:Y3[k]}),b=Object.assign({},P6[k],{c:Y6[k]});
+  nodes+=`<g class="nd" data-l="${k}"><rect x="${lx}" y="${a.y}" width="${nw}" height="${Math.max(a.h,2)}" fill="${C3[k]}" rx="2"/>${mob?'':`<text class="nl" x="${lx-8}" y="${a.c}" text-anchor="end">${L3[k]}</text><text class="nv" x="${lx-8}" y="${a.c+15}" text-anchor="end">${r100(D.T3[k])}</text>`}</g>`;
+  nodes+=`<g class="nd" data-r="${k}"><rect x="${rx}" y="${b.y}" width="${nw}" height="${Math.max(b.h,2)}" fill="${C6[k]}" rx="2"/>${mob?'':`<text class="nl" x="${rx+nw+8}" y="${b.c}">${L6[k]}</text><text class="nv" x="${rx+nw+8}" y="${b.c+15}">${r100(D.T6[k])}</text>`}</g>`;
+  if(mob){nodes+=`<text class="nl" x="${lx+nw+5}" y="${a.y+Math.min(a.h/2,a.h-2)+4}" style="font-size:11px">${a.h>14?L3[k]:''}</text><text class="nl" x="${rx-5}" y="${b.y+b.h/2+4}" text-anchor="end" style="font-size:11px">${b.h>14?L6[k].replace(' y Podemos','+P.'):''}</text>`}
+ });
+ $('sk').innerHTML=`<svg viewBox="0 0 ${w} ${H}" height="${H}"><text class="yr" x="${lx}" y="22">2023</text><text class="yr" x="${rx+nw}" y="22" text-anchor="end">2026</text>${links}${nodes}${labs}</svg>`;
+ paint(true)}
+function paint(first){const V=VIEWS[view];
+ document.querySelectorAll('.lk').forEach(p=>{const k=+p.dataset.k,j=+p.dataset.j,on=V.sel(k,j);const same=k===j;
+  p.style.strokeOpacity=view===0?(same?.18:.55):(on?.85:.06)});
+ document.querySelectorAll('.fl').forEach(t=>{const on=view===0?true:V.sel(+t.dataset.k,+t.dataset.j);t.style.opacity=on?1:0});
+ $('big').innerHTML=V.big().map(([n,s])=>`<div><b>${n}</b><span>${s}</span></div>`).join('');
+ [...$('t1').children].forEach((b,i)=>b.classList.toggle('on',i===view));
+ if(first){document.querySelectorAll('.lk').forEach((p,i)=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition='stroke-dashoffset 1.4s cubic-bezier(.16,1,.3,1) '+(i*25)+'ms,stroke-opacity .5s';p.style.strokeDashoffset=0})}}
+$('t1').innerHTML=VIEWS.map((v,i)=>`<button>${v.t}</button>`).join('');
+$('t1').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=[...$('t1').children].indexOf(b);paint()};
+// barrios
+const QV=[{k:'izq',t:'Voto a la izquierda en 2023',lab:['20% menos de izquierdas','Siguiente 20%','20% intermedio','Siguiente 20%','20% más de izquierdas'],sub:q=>`PSOE y Sumar, del ${f1(100*q.lo)}% al ${f1(100*q.hi)}%`},
+ {k:'renta',t:'Renta',lab:['20% con menos renta','Siguiente 20%','20% intermedio','Siguiente 20%','20% con más renta'],sub:q=>`De ${fN(q.lo)} a ${fN(q.hi)} € por persona`},
+ {k:'part',t:'Subida de la participación',lab:['20% donde menos subió','Siguiente 20%','20% intermedio','Siguiente 20%','20% donde más subió'],sub:q=>`Participación del ${f1(q.pa3)}% al ${f1(q.pa6)}%`}];
+let qv=0;const X0=40,X1=76,px=v=>100*(v-X0)/(X1-X0);
+function bars(){const V=QV[qv],Q=D.Q[V.k];const mx=Math.max(...Q.map(q=>q.d6-q.d3));
+ const html=Q.map((q,i)=>`<div class="qr${q.d6-q.d3===mx?' top':''}"><div class="ql"><b>${V.lab[i]}</b><small>${V.sub(q)}</small></div>
+ <div class="db"><div class="ax"></div><div class="bar" style="left:${px(q.d3)}%;width:${px(q.d6)-px(q.d3)}%"></div><div class="t" style="left:${px(q.d3)}%">${f1(q.d3)}%</div><div class="t b" style="left:${px(q.d6)}%">${f1(q.d6)}%</div><div class="d a" style="left:${px(q.d3)}%"></div><div class="d b" style="left:${px(q.d6)}%"></div></div>
+ <div class="qv"><b>+${f1(q.d6-q.d3)}</b><small><span style="color:#0556a1">PP ${q.pp6>=q.pp3?'+':'−'}${f1(Math.abs(q.pp6-q.pp3))}</span> · <span style="color:#2fa52b">Vox +${f1(q.vx6-q.vx3)}</span></small></div></div>`).join('');
+ const old=$('qs').children.length;$('qs').innerHTML=html;[...$('qs').children].forEach((r,i)=>setTimeout(()=>r.classList.add('on'),old?0:80*i));
+ [...$('t2').children].forEach((b,i)=>b.classList.toggle('on',i===qv))}
+$('t2').innerHTML=QV.map(v=>`<button>${v.t}</button>`).join('');$('t2').onclick=e=>{const b=e.target.closest('button');if(!b)return;qv=[...$('t2').children].indexOf(b);bars()};
+const g=new URLSearchParams(location.search).get('g');if(g==='flujos')$('b2').remove();if(g==='barrios')$('b1').remove();
+let started=false;function go(){if(started)return;started=true;if($('sk'))sankey();if($('qs'))bars()}
+const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){go();io.disconnect()}},{threshold:.15});io.observe(document.body);setTimeout(go,1500);
+addEventListener('resize',()=>{if($('sk')&&Math.abs($('sk').clientWidth-W)>20)sankey()});
+(function(){let last=0;function send(){const h=Math.ceil(document.documentElement.getBoundingClientRect().height);if(Math.abs(h-last)>2){last=h;parent.postMessage({tribunaAlto:h,id:'fugas29n'+(g||'')},'*')}}new ResizeObserver(send).observe(document.body);addEventListener('load',send)})();
+</script></body></html>
