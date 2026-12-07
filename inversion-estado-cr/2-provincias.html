@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>El reparto provincial</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--azul:#004688;--azul2:#00719B;--nav:#3B6A92;--txt:#2F2F2F;--claro:#E8F4F9;--nar:#F28C28}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Source Sans 3',sans-serif;color:var(--txt);background:#fff}
+.w{max-width:700px;margin:0 auto;padding:14px 14px 10px}
+.top{display:flex;align-items:flex-end;gap:10px;border-bottom:3px solid var(--azul);padding-bottom:8px;margin-bottom:10px}
+h2{font-family:'Barlow Condensed';font-weight:800;font-size:25px;color:var(--azul);line-height:1;letter-spacing:-.2px}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:6px 0 4px}.leg span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block}.ln{width:20px;height:0;border-top:3px solid var(--azul);display:inline-block}
+.lbl{font-family:'Barlow Condensed';font-weight:700}svg{width:100%;display:block;overflow:visible}
+.ax{font-size:11px;fill:#7a8b99}.halo{paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}.src{font-size:11px;color:#8a9aa8;margin-top:8px}
+.tip{position:fixed;pointer-events:none;background:var(--azul);color:#fff;padding:7px 10px;border-radius:7px;font-size:13px;line-height:1.35;opacity:0;transition:opacity .15s;z-index:9;box-shadow:0 4px 14px rgba(0,40,80,.25)}
+.tip b{font-family:'Barlow Condensed';font-size:18px;display:block}.tip i{font-style:normal;color:#FCC98C}
+.btns{display:inline-flex;background:var(--claro);border-radius:999px;padding:3px;margin:4px 0 8px}
+.btns button{font-family:'Barlow Condensed';font-weight:700;font-size:16px;border:0;background:transparent;color:var(--nav);padding:6px 16px;border-radius:999px;cursor:pointer;transition:all .2s}
+.btns button.on{background:var(--azul);color:#fff}
+</style></head><body><div class="w"><div class="top"><h2>Obra estatal licitada por habitante y año, provincia a provincia</h2></div>
+<div class="btns"><button data-k="2">Rajoy</button><button data-k="3" class="on">Sánchez</button></div>
+<div class="leg"><span><i class="sw" style="background:#F28C28"></i>Ciudad Real</span><span><i class="sw" style="background:#00719B"></i>Resto de Castilla-La Mancha</span><span><i class="sw" style="background:#C9D6E2"></i>Otras provincias</span></div>
+<svg id="c"></svg><div class="src">Fuente: SEOPAN e INE · La Tribuna de Ciudad Real</div></div><div class="tip" id="tip"></div><script>
+const NS='http://www.w3.org/2000/svg',fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.'),f1=n=>n.toFixed(1).replace('.',',');
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
+const tip=document.getElementById('tip');function tt(e,h){tip.innerHTML=h;tip.style.opacity=1;tip.style.left=Math.max(4,Math.min(e.clientX+12,innerWidth-tip.offsetWidth-6))+'px';tip.style.top=Math.max(4,e.clientY-tip.offsetHeight-10)+'px'}
+function hov(n,h){n.addEventListener('mousemove',e=>tt(e,h()));n.addEventListener('mouseleave',()=>tip.style.opacity=0);n.addEventListener('touchstart',e=>tt(e.touches[0],h()),{passive:true})}
+function W(id){return Math.max(300,document.getElementById(id).parentNode.clientWidth)}
+function post(){parent.postMessage({type:'tcr-height',h:document.documentElement.scrollHeight},'*')}
+
+const P=[["Álava", "01", 23, 111, 33.5, 282.1], ["Albacete", "02", 109, 180, 188.6, 528.6], ["Alicante", "03", 36, 62, 296.1, 909.6], ["Almería", "04", 58, 211, 180.1, 1182.9], ["Ávila", "05", 103, 78, 74.6, 94.6], ["Badajoz", "06", 194, 144, 585.8, 731.6], ["Baleares", "07", 114, 160, 560.5, 1444.9], ["Barcelona", "08", 53, 99, 1288.9, 4311.3], ["Burgos", "09", 182, 382, 291.4, 1035.7], ["Cáceres", "10", 133, 402, 237.6, 1189.5], ["Cádiz", "11", 99, 155, 540.8, 1464.6], ["Castellón", "12", 49, 136, 125.3, 615.1], ["Ciudad Real", "13", 29, 88, 66.1, 329.5], ["Córdoba", "14", 27, 121, 95.3, 712.7], ["A Coruña", "15", 180, 205, 896.4, 1750.4], ["Cuenca", "16", 381, 79, 340.0, 117.9], ["Girona", "17", 56, 70, 185.5, 420.9], ["Granada", "18", 160, 156, 645.9, 1098.4], ["Guadalajara", "19", 126, 102, 141.5, 207.9], ["Gipuzkoa", "20", 343, 77, 1085.6, 422.4], ["Huelva", "21", 83, 151, 191.0, 606.3], ["Huesca", "22", 282, 621, 276.3, 1059.4], ["Jaén", "23", 24, 61, 68.8, 287.3], ["León", "24", 152, 152, 319.8, 520.2], ["Lleida", "25", 27, 45, 52.6, 152.2], ["La Rioja", "26", 106, 200, 147.7, 485.7], ["Lugo", "27", 132, 196, 196.2, 485.6], ["Madrid", "28", 50, 127, 1443.1, 6590.4], ["Málaga", "29", 37, 52, 264.0, 680.2], ["Murcia", "30", 116, 280, 750.7, 3257.9], ["Navarra", "31", 60, 118, 169.2, 595.3], ["Ourense", "32", 76, 309, 106.4, 715.6], ["Asturias", "33", 85, 172, 391.1, 1325.2], ["Palencia", "34", 84, 614, 61.6, 742.0], ["Las Palmas", "35", 59, 79, 286.4, 684.2], ["Pontevedra", "36", 121, 98, 506.6, 704.9], ["Salamanca", "37", 119, 66, 177.1, 163.7], ["S. C. Tenerife", "38", 60, 101, 266.1, 811.4], ["Cantabria", "39", 191, 241, 492.7, 1071.3], ["Segovia", "40", 219, 78, 151.4, 91.8], ["Sevilla", "41", 65, 75, 554.2, 1112.9], ["Soria", "42", 117, 727, 46.5, 491.7], ["Tarragona", "43", 91, 72, 317.8, 456.7], ["Teruel", "44", 182, 135, 110.7, 137.5], ["Toledo", "45", 42, 55, 128.4, 300.0], ["Valencia", "46", 35, 195, 390.7, 3904.1], ["Valladolid", "47", 63, 232, 147.1, 916.8], ["Bizkaia", "48", 102, 84, 517.3, 733.4], ["Zamora", "49", 155, 187, 123.7, 239.0], ["Zaragoza", "50", 114, 133, 480.0, 980.9], ["Ceuta", "51", 158, 264, 59.0, 167.9], ["Melilla", "52", 149, 314, 56.5, 205.3]],ESP={2:83,3:137},CLM=['02','16','19','45'],PER={2:'ene. 2014-may. 2018',3:'jun. 2018-dic. 2025'};let K=3,nodes=null;
+function build(){const s=document.getElementById('c');s.innerHTML='';nodes={};const w=W('c'),sm=w<520,rh=sm?15:16,m={l:sm?92:110,r:44,t:18},h=m.t+P.length*rh+4;s.setAttribute('viewBox',`0 0 ${w} ${h}`);
+const max=Math.max(...P.map(p=>Math.max(p[2],p[3]))),x=v=>m.l+v/max*(w-m.l-m.r);
+const eg=el('g',{},s);const el1=el('line',{y1:m.t-6,y2:h,stroke:'#004688','stroke-width':1.5,'stroke-dasharray':'4 3'},eg);const et=el('text',{y:m.t-8,'text-anchor':'start',class:'lbl halo','font-size':13,fill:'#004688'},eg);
+P.forEach(p=>{const cr=p[1]=='13',cl=CLM.includes(p[1]);const g=el('g',{},s);const c=cr?'#F28C28':cl?'#00719B':'#C9D6E2';
+const t=el('text',{x:m.l-6,y:rh/2+4,'text-anchor':'end',class:'lbl','font-size':cr?14:12,fill:cr?'#F28C28':cl?'#00719B':'#5d6f7f'},g);t.textContent=p[0];
+const r=el('rect',{x:m.l,y:2,height:rh-4,width:0,rx:2,fill:c},g);const v=el('text',{y:rh/2+4,class:'lbl halo','font-size':cr?13:11,fill:cr?'#c76a12':'#7a8b99'},g);
+hov(g,()=>`<b>${p[0]}</b><i>${fmt(p[K])} €/hab. y año</i><br>${f1(p[K+2])} M€ licitados<br>${PER[K]}`);nodes[p[1]]={g,r,v}});
+nodes._={eg,el1,et,x,rh,m,w};update(true)}
+function update(first){const {eg,el1,et,x,rh,m}=nodes._;const o=[...P].sort((a,b)=>b[K]-a[K]);
+o.forEach((p,i)=>{const n=nodes[p[1]];n.g.style.transition=first?'none':'transform .8s cubic-bezier(.2,.8,.2,1)';n.g.setAttribute('transform',`translate(0,${m.t+i*rh})`);n.g.style.transform=`translate(0px,${m.t+i*rh}px)`;
+n.r.style.transition='width .8s cubic-bezier(.2,.8,.2,1)';setTimeout(()=>n.r.setAttribute('width',Math.max(1,x(p[K])-m.l)),first?20*i:0);n.v.setAttribute('x',x(p[K])+4);n.v.textContent=fmt(p[K])+(p[1]=='13'?' · '+(i+1)+'º':'')});
+const ex=x(ESP[K]);el1.style.transition='all .8s';el1.setAttribute('x1',ex);el1.setAttribute('x2',ex);et.setAttribute('x',ex+4);et.textContent='Media de España: '+ESP[K];post()}
+document.querySelectorAll('.btns button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.btns button').forEach(x=>x.classList.remove('on'));b.classList.add('on');K=+b.dataset.k;update(false)});
+let rt,lw=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(W('c')-lw)>20){lw=W('c');build()}},200)});lw=W('c');build();new ResizeObserver(post).observe(document.body);
+</script></body></html>
