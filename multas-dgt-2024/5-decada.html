@@ -1,4 +1,5 @@
 <!DOCTYPE html><html lang="es"><head><title>Lo que sube y lo que baja</title>
+<script>window.TCR='multas5'</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>:root{--az:#00719B;--azo:#004688;--nav:#3B6A92;--txt:#2F2F2F;--cl:#E8F4F9;--nar:#F28C28;--mut:#6f7f8c}
@@ -19,7 +20,7 @@ function tx(p,x,y,s,a){const t=el('text',Object.assign({x,y},a||{}),p);t.textCon
 let tip;function tt(e,h){tip=tip||document.getElementById('tip');tip.innerHTML=h;tip.style.opacity=1;const w=tip.offsetWidth;let x=e.clientX+14;if(x+w>innerWidth-6)x=e.clientX-w-14;tip.style.left=Math.max(4,x)+'px';tip.style.top=Math.max(4,e.clientY-tip.offsetHeight-12)+'px'}
 function hov(n,h,on,off){n.addEventListener('mousemove',e=>{tt(e,typeof h=='function'?h(e):h);on&&on(e)});n.addEventListener('mouseleave',()=>{tip.style.opacity=0;off&&off()});n.addEventListener('touchstart',e=>{tt(e.touches[0],typeof h=='function'?h(e.touches[0]):h);on&&on(e.touches[0])},{passive:true})}
 function anim(n,attrs,delay,dur){setTimeout(()=>{n.style.transition=`all ${dur||.8}s cubic-bezier(.2,.8,.2,1)`;for(const k in attrs)n.setAttribute(k,attrs[k])},delay||0)}
-function post(){parent.postMessage({type:'tcr-height',h:document.documentElement.scrollHeight},'*')}
+function post(){parent.postMessage({type:'tcr-'+(window.TCR||'multas')+'-height',h:document.documentElement.scrollHeight},'*')}
 addEventListener('load',()=>{new ResizeObserver(post).observe(document.body);post()});
 </script>
 
