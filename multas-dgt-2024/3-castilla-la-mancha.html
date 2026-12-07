@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="es"><head><title>La mayor subida de la región</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>:root{--az:#00719B;--azo:#004688;--nav:#3B6A92;--txt:#2F2F2F;--cl:#E8F4F9;--nar:#F28C28;--mut:#6f7f8c}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Archivo,sans-serif;color:var(--txt);background:#fff}
+.w{max-width:720px;margin:0 auto;padding:14px 12px 10px}
+.kk{font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--az)}
+h2{font-weight:900;font-size:clamp(22px,5vw,30px);line-height:1.05;color:var(--azo);margin:4px 0 12px;letter-spacing:-.01em}
+svg{width:100%;display:block;overflow:visible}svg text{font-family:Archivo,sans-serif}
+.ax{font-size:11.5px;fill:#7a8b99}.src{font-size:11px;color:#8a9aa8;margin-top:8px}
+.hl{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.tip{position:fixed;pointer-events:none;background:var(--azo);color:#fff;padding:8px 11px;border-radius:8px;font-size:13px;line-height:1.4;opacity:0;transition:opacity .15s;z-index:9;box-shadow:0 8px 20px rgba(0,40,90,.25)}
+.tip b{font-weight:900;font-size:17px;display:block}
+</style>
+<script>
+const NS='http://www.w3.org/2000/svg',fmt=n=>{const v=Math.round(n);return (v<0?'−':'')+String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')},fp=v=>(v>0?'+':v<0?'−':'')+String(Math.abs(v)).replace('.',',')+'%';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
+function tx(p,x,y,s,a){const t=el('text',Object.assign({x,y},a||{}),p);t.textContent=s;return t}
+let tip;function tt(e,h){tip=tip||document.getElementById('tip');tip.innerHTML=h;tip.style.opacity=1;const w=tip.offsetWidth;let x=e.clientX+14;if(x+w>innerWidth-6)x=e.clientX-w-14;tip.style.left=Math.max(4,x)+'px';tip.style.top=Math.max(4,e.clientY-tip.offsetHeight-12)+'px'}
+function hov(n,h,on,off){n.addEventListener('mousemove',e=>{tt(e,typeof h=='function'?h(e):h);on&&on(e)});n.addEventListener('mouseleave',()=>{tip.style.opacity=0;off&&off()});n.addEventListener('touchstart',e=>{tt(e.touches[0],typeof h=='function'?h(e.touches[0]):h);on&&on(e.touches[0])},{passive:true})}
+function anim(n,attrs,delay,dur){setTimeout(()=>{n.style.transition=`all ${dur||.8}s cubic-bezier(.2,.8,.2,1)`;for(const k in attrs)n.setAttribute(k,attrs[k])},delay||0)}
+function post(){parent.postMessage({type:'tcr-height',h:document.documentElement.scrollHeight},'*')}
+addEventListener('load',()=>{new ResizeObserver(post).observe(document.body);post()});
+</script>
+
+<style>
+.map{overflow:hidden!important}.prov{transition:transform .3s,filter .3s;cursor:pointer}
+.prov:hover{filter:brightness(1.08)}
+.lgd{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);margin-top:6px}
+.lgd i{display:block;width:160px;height:10px;border-radius:5px;background:linear-gradient(90deg,#dfe6ec,#bfe3f2,#4fb0d6,#00719B,#004688)}
+.esp{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;font-weight:700;color:var(--azo)}
+.esp .tr{flex:1;height:12px;background:var(--cl);border-radius:6px;position:relative}
+.esp .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.esp .row{display:flex;align-items:center;gap:10px;margin:6px 0}
+.esp .n{width:96px;text-align:right}
+.esp .v{width:60px;font-weight:900}
+</style></head><body><div class="w">
+<div class="kk">Variación de las denuncias de 2023 a 2024</div>
+<h2>Ciudad Real, la mayor subida de Castilla-La Mancha</h2>
+<svg id="c" class="map"></svg>
+<div class="lgd"><span>−1%</span><i></i><span>+26%</span></div>
+<div class="esp" id="esp"></div>
+<div class="src">Fuente: Dirección General de Tráfico · La Tribuna de Ciudad Real</div>
+</div><div class="tip" id="tip"></div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script>
+const D={'13':['Ciudad Real',74362,94026],'16':['Cuenca',73583,84979],'45':['Toledo',136379,146430],'02':['Albacete',68736,68847],'19':['Guadalajara',66456,65635]};
+const P=k=>Math.round((D[k][2]/D[k][1]-1)*1000)/10;
+const col=v=>v<=0?'#dfe6ec':d3.interpolateRgbBasis(['#bfe3f2','#4fb0d6','#00719B','#004688'])(Math.min(1,v/26.4));
+let TOPO;const svg=d3.select('#c');
+function draw(){if(!TOPO)return;const W=document.querySelector('.w').clientWidth-24,H=Math.min(470,W*.78);svg.attr('viewBox',`0 0 ${W} ${H}`).attr('height',H).selectAll('*').remove();
+ const all=topojson.feature(TOPO,TOPO.objects.provinces).features,f=all.filter(d=>D[d.id]);
+ const pr=d3.geoMercator().fitExtent([[10,10],[W-10,H-10]],{type:'FeatureCollection',features:f}),pa=d3.geoPath(pr);
+ const defs=svg.append('defs');const fl=defs.append('filter').attr('id','sh').attr('x','-20%').attr('y','-20%').attr('width','140%').attr('height','140%');fl.append('feDropShadow').attr('dx',0).attr('dy',6).attr('stdDeviation',7).attr('flood-color','#003a70').attr('flood-opacity',.35);
+ svg.append('g').selectAll('path').data(all.filter(d=>!D[d.id])).join('path').attr('d',pa).attr('fill','#f3f5f7').attr('stroke','#fff');
+ const ord=f.sort((a,b)=>(a.id==='13')-(b.id==='13'));
+ const g=svg.append('g');
+ g.selectAll('path').data(ord).join('path').attr('class','prov').attr('d',pa).attr('fill','#eef2f5').attr('stroke','#fff').attr('stroke-width',d=>d.id==='13'?3:1.5).attr('filter',d=>d.id==='13'?'url(#sh)':null)
+  .each(function(d,i){const n=this;setTimeout(()=>{d3.select(n).transition().duration(900).attr('fill',col(P(d.id)))},150*i)})
+  .on('mousemove',(e,d)=>tt(e,`<b>${D[d.id][0]}</b>2023: ${fmt(D[d.id][1])}<br>2024: ${fmt(D[d.id][2])}<br>Variación: ${fp(P(d.id))}`)).on('mouseleave',()=>tip.style.opacity=0);
+ const lb=svg.append('g');
+ f.forEach((d,i)=>{const k=W<480?.78:1,[x,y]=pa.centroid(d),cr=d.id==='13',v=P(d.id),dark=v>10,tg=lb.append('g').attr('transform',`translate(${x},${y})`).style('opacity',0).style('pointer-events','none');
+  tg.append('text').attr('text-anchor','middle').attr('y',-6*k).attr('font-size',(cr?15:12.5)*k).attr('font-weight',700).attr('fill',dark?'#fff':'#004688').text(D[d.id][0]);
+  tg.append('text').attr('text-anchor','middle').attr('y',(cr?24:16)*k).attr('font-size',(cr?34:22)*k).attr('font-weight',900).attr('fill',dark?'#fff':'#004688').text(fp(v));
+  tg.transition().delay(600+150*i).duration(600).style('opacity',1)});
+}
+function esp(){const e=document.getElementById('esp');const rows=[['Ciudad Real',26.4,'#00719B'],['España',5.1,'#F28C28']];e.innerHTML=rows.map(r=>`<div class="row"><span class="n">${r[0]}</span><div class="tr"><i style="background:${r[2]}" data-w="${r[1]/26.4*100}"></i></div><span class="v">${fp(r[1])}</span></div>`).join('');e.style.display='block';setTimeout(()=>e.querySelectorAll('i').forEach(i=>i.style.width=i.dataset.w+'%'),900)}
+(async()=>{TOPO=await fetch('https://cdn.jsdelivr.net/npm/es-atlas@0.6.0/es/provinces.json').then(r=>r.json());draw();esp();post()})();
+let rt,lw=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-lw)<20)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(draw,200)});
+</script></body></html>

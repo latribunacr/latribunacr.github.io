@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="es"><head><title>Los radares disparan las multas</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>:root{--az:#00719B;--azo:#004688;--nav:#3B6A92;--txt:#2F2F2F;--cl:#E8F4F9;--nar:#F28C28;--mut:#6f7f8c}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Archivo,sans-serif;color:var(--txt);background:#fff}
+.w{max-width:720px;margin:0 auto;padding:14px 12px 10px}
+.kk{font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--az)}
+h2{font-weight:900;font-size:clamp(22px,5vw,30px);line-height:1.05;color:var(--azo);margin:4px 0 12px;letter-spacing:-.01em}
+svg{width:100%;display:block;overflow:visible}svg text{font-family:Archivo,sans-serif}
+.ax{font-size:11.5px;fill:#7a8b99}.src{font-size:11px;color:#8a9aa8;margin-top:8px}
+.hl{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.tip{position:fixed;pointer-events:none;background:var(--azo);color:#fff;padding:8px 11px;border-radius:8px;font-size:13px;line-height:1.4;opacity:0;transition:opacity .15s;z-index:9;box-shadow:0 8px 20px rgba(0,40,90,.25)}
+.tip b{font-weight:900;font-size:17px;display:block}
+</style>
+<script>
+const NS='http://www.w3.org/2000/svg',fmt=n=>{const v=Math.round(n);return (v<0?'−':'')+String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')},fp=v=>(v>0?'+':v<0?'−':'')+String(Math.abs(v)).replace('.',',')+'%';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
+function tx(p,x,y,s,a){const t=el('text',Object.assign({x,y},a||{}),p);t.textContent=s;return t}
+let tip;function tt(e,h){tip=tip||document.getElementById('tip');tip.innerHTML=h;tip.style.opacity=1;const w=tip.offsetWidth;let x=e.clientX+14;if(x+w>innerWidth-6)x=e.clientX-w-14;tip.style.left=Math.max(4,x)+'px';tip.style.top=Math.max(4,e.clientY-tip.offsetHeight-12)+'px'}
+function hov(n,h,on,off){n.addEventListener('mousemove',e=>{tt(e,typeof h=='function'?h(e):h);on&&on(e)});n.addEventListener('mouseleave',()=>{tip.style.opacity=0;off&&off()});n.addEventListener('touchstart',e=>{tt(e.touches[0],typeof h=='function'?h(e.touches[0]):h);on&&on(e.touches[0])},{passive:true})}
+function anim(n,attrs,delay,dur){setTimeout(()=>{n.style.transition=`all ${dur||.8}s cubic-bezier(.2,.8,.2,1)`;for(const k in attrs)n.setAttribute(k,attrs[k])},delay||0)}
+function post(){parent.postMessage({type:'tcr-height',h:document.documentElement.scrollHeight},'*')}
+addEventListener('load',()=>{new ResizeObserver(post).observe(document.body);post()});
+</script>
+
+<style>
+.bt{display:inline-flex;background:var(--cl);border-radius:999px;padding:4px;margin-bottom:12px;gap:2px;flex-wrap:wrap}
+.bt button{border:0;background:transparent;font:700 13.5px Archivo,sans-serif;color:var(--azo);padding:8px 14px;border-radius:999px;cursor:pointer;transition:all .2s}
+.bt button.on{background:var(--azo);color:#fff;box-shadow:0 4px 12px rgba(0,70,136,.3)}
+.leg{display:flex;gap:16px;font-size:13px;margin-bottom:6px;flex-wrap:wrap}.leg i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+</style></head><body><div class="w">
+<div class="kk">Denuncias de Tráfico · Provincia de Ciudad Real</div>
+<h2>Los radares disparan las multas en 2024</h2>
+<div class="bt" id="bt"><button data-k="all" class="on">Todas</button><button data-k="v">Velocidad</button><button data-k="r">Resto de infracciones</button></div>
+<div class="leg"><span><i style="background:linear-gradient(180deg,#0a8cc0,#004688)"></i>Velocidad</span><span><i style="background:repeating-linear-gradient(45deg,#9fb9cc 0 3px,#cfdde7 3px 6px)"></i>Resto de infracciones</span></div>
+<svg id="c"></svg>
+<div class="src">Fuente: Dirección General de Tráfico · La Tribuna de Ciudad Real</div>
+</div><div class="tip" id="tip"></div>
+<script>
+const Y=[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],V=[88865,63143,59186,52557,75745,58263,47971,55708,48650,68212],R=[21147,20048,20615,22593,24049,21102,23057,24670,25712,25814];
+let K='all';const svg=document.getElementById('c');let bars=[];
+function build(){svg.innerHTML='';const W=svg.parentNode.clientWidth-24,H=Math.max(300,Math.min(400,W*.6)),m={t:46,r:8,b:30,l:44};svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
+ const defs=el('defs',{},svg);const lg=el('linearGradient',{id:'gv',x1:0,y1:0,x2:0,y2:1},defs);el('stop',{offset:0,'stop-color':'#0a8cc0'},lg);el('stop',{offset:1,'stop-color':'#004688'},lg);
+ const pt=el('pattern',{id:'ht',width:6,height:6,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs);el('rect',{width:6,height:6,fill:'#cfdde7'},pt);el('rect',{width:3,height:6,fill:'#9fb9cc'},pt);
+ const fl=el('filter',{id:'gl',x:'-50%',y:'-50%',width:'200%',height:'200%'},defs);el('feGaussianBlur',{stdDeviation:6},fl);
+ const iw=W-m.l-m.r,ih=H-m.t-m.b,gax=el('g',{},svg),gb=el('g',{},svg),gn=el('g',{},svg);bars=[];
+ const bw=iw/10,w=Math.min(48,bw*.68);
+ Y.forEach((y,i)=>{const x=m.l+i*bw+(bw-w)/2,g=el('g',{},gb);
+  if(i===9)el('rect',{x:x-4,y:m.t,width:w+8,height:ih,rx:8,fill:'#00719B',opacity:.18,filter:'url(#gl)',class:'glow'},g);
+  const rv=el('rect',{x,width:w,y:m.t+ih,height:0,fill:'url(#gv)',rx:0},g),rr=el('rect',{x,width:w,y:m.t+ih,height:0,fill:'url(#ht)'},g),cap=el('rect',{x,width:w,y:m.t+ih,height:0,fill:'none'},g);
+  const yl=tx(svg,x+w/2,H-9,y,{class:'ax','text-anchor':'middle','font-weight':i===9?800:400,fill:i===9?'#004688':'#7a8b99'});if(W<460&&i%3&&i!==9)yl.remove();
+  const lab=tx(gn,x+w/2,0,'',{'text-anchor':'middle','font-size':12.5,'font-weight':800,fill:'#2F2F2F',class:'hl',opacity:0});
+  bars.push({x,w,rv,rr,lab,i});
+  const hit=el('rect',{x:m.l+i*bw,y:m.t,width:bw,height:ih,fill:'transparent'},svg);
+  hov(hit,()=>`<b>${y}</b>Velocidad: ${fmt(V[i])}<br>Resto: ${fmt(R[i])}<br>Total: ${fmt(V[i]+R[i])}`,()=>bars.forEach(b=>{b.rv.style.opacity=b.rr.style.opacity=b.i===i?1:.35}),()=>bars.forEach(b=>{b.rv.style.opacity=b.rr.style.opacity=1}));
+ });
+ svg._m={m,ih,iw,W,H,gax};draw(true)}
+function draw(init){const {m,ih,iw,W,gax}=svg._m;const val=i=>K==='all'?V[i]+R[i]:K==='v'?V[i]:R[i];const max=K==='r'?30000:120000,step=K==='r'?10000:30000;
+ gax.innerHTML='';for(let v=0;v<=max;v+=step){const yy=m.t+ih-v/max*ih;el('line',{x1:m.l,x2:W-m.r,y1:yy,y2:yy,stroke:v?'#e6ebef':'#9aa5b0'},gax);tx(gax,m.l-8,yy+4,v?fmt(v/1000)+' mil':'0',{class:'ax','text-anchor':'end'})}
+ bars.forEach(b=>{const i=b.i,hv=K==='r'?0:V[i]/max*ih,hr=K==='v'?0:R[i]/max*ih,d=init?80*i:0;
+  anim(b.rv,{y:m.t+ih-hv,height:hv},d,.9);anim(b.rr,{y:m.t+ih-hv-hr-(hv&&hr?2:0),height:hr},d+(init?250:0),.9);
+  const show=i===0||i===9||(K!=='r'&&i===4);b.lab.textContent=fmt(val(i));b.lab.setAttribute('x',b.x+b.w/2);anim(b.lab,{y:m.t+ih-hv-hr-8,opacity:show?1:0},init?1100:150,.6)});
+ const old=svg.querySelector('.ann');old&&old.remove();
+ const b8=bars[8],b9=bars[9],t8=m.t+ih-val(8)/max*ih,t9=m.t+ih-val(9)/max*ih,ann=el('g',{class:'ann',opacity:0},svg);
+ const diff=val(9)-val(8),yA=Math.min(t8,t9)-30;
+ el('path',{d:`M${b8.x+b8.w/2},${t8-22}V${yA}H${b9.x+b9.w/2}V${t9-22}`,fill:'none',stroke:'#F28C28','stroke-width':2,'stroke-dasharray':'4 3'},ann);
+ const bx=(b8.x+b9.x+b9.w)/2,pill=el('g',{},ann),txt=(diff>=0?'+':'−')+fmt(Math.abs(diff));
+ el('rect',{x:bx-36,y:yA-13,width:72,height:24,rx:12,fill:'#F28C28'},pill);tx(pill,bx,yA+4,txt,{'text-anchor':'middle','font-weight':900,'font-size':13,fill:'#fff'});
+ setTimeout(()=>{ann.style.transition='opacity .5s';ann.setAttribute('opacity',1)},init?1500:600)}
+document.querySelectorAll('#bt button').forEach(b=>b.onclick=()=>{K=b.dataset.k;document.querySelectorAll('#bt button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+build();let rt,lw=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-lw)<20)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(build,200)});
+</script></body></html>

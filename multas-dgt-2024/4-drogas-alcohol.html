@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="es"><head><title>Drogas contra alcohol</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>:root{--az:#00719B;--azo:#004688;--nav:#3B6A92;--txt:#2F2F2F;--cl:#E8F4F9;--nar:#F28C28;--mut:#6f7f8c}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Archivo,sans-serif;color:var(--txt);background:#fff}
+.w{max-width:720px;margin:0 auto;padding:14px 12px 10px}
+.kk{font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--az)}
+h2{font-weight:900;font-size:clamp(22px,5vw,30px);line-height:1.05;color:var(--azo);margin:4px 0 12px;letter-spacing:-.01em}
+svg{width:100%;display:block;overflow:visible}svg text{font-family:Archivo,sans-serif}
+.ax{font-size:11.5px;fill:#7a8b99}.src{font-size:11px;color:#8a9aa8;margin-top:8px}
+.hl{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.tip{position:fixed;pointer-events:none;background:var(--azo);color:#fff;padding:8px 11px;border-radius:8px;font-size:13px;line-height:1.4;opacity:0;transition:opacity .15s;z-index:9;box-shadow:0 8px 20px rgba(0,40,90,.25)}
+.tip b{font-weight:900;font-size:17px;display:block}
+</style>
+<script>
+const NS='http://www.w3.org/2000/svg',fmt=n=>{const v=Math.round(n);return (v<0?'−':'')+String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')},fp=v=>(v>0?'+':v<0?'−':'')+String(Math.abs(v)).replace('.',',')+'%';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
+function tx(p,x,y,s,a){const t=el('text',Object.assign({x,y},a||{}),p);t.textContent=s;return t}
+let tip;function tt(e,h){tip=tip||document.getElementById('tip');tip.innerHTML=h;tip.style.opacity=1;const w=tip.offsetWidth;let x=e.clientX+14;if(x+w>innerWidth-6)x=e.clientX-w-14;tip.style.left=Math.max(4,x)+'px';tip.style.top=Math.max(4,e.clientY-tip.offsetHeight-12)+'px'}
+function hov(n,h,on,off){n.addEventListener('mousemove',e=>{tt(e,typeof h=='function'?h(e):h);on&&on(e)});n.addEventListener('mouseleave',()=>{tip.style.opacity=0;off&&off()});n.addEventListener('touchstart',e=>{tt(e.touches[0],typeof h=='function'?h(e.touches[0]):h);on&&on(e.touches[0])},{passive:true})}
+function anim(n,attrs,delay,dur){setTimeout(()=>{n.style.transition=`all ${dur||.8}s cubic-bezier(.2,.8,.2,1)`;for(const k in attrs)n.setAttribute(k,attrs[k])},delay||0)}
+function post(){parent.postMessage({type:'tcr-height',h:document.documentElement.scrollHeight},'*')}
+addEventListener('load',()=>{new ResizeObserver(post).observe(document.body);post()});
+</script>
+
+<style>
+.score{display:flex;gap:10px;margin-bottom:14px}
+.score div{flex:1;border-radius:12px;padding:10px 12px;color:#fff}
+.score .d{background:linear-gradient(135deg,#00719B,#004688)}.score .a{background:linear-gradient(135deg,#F7A452,#E07A12)}
+.score b{display:block;font-weight:900;font-size:clamp(30px,8vw,42px);line-height:1}
+.score span{font-size:13px;font-weight:600;opacity:.92}
+.chips{display:flex;gap:4px;margin:4px 0 2px}
+.chips span{flex:1;text-align:center;font-size:11px;font-weight:800;color:#fff;border-radius:5px;padding:4px 0;opacity:0;transform:translateY(6px);transition:all .4s}
+</style></head><body><div class="w">
+<div class="kk">Denuncias en la provincia de Ciudad Real</div>
+<h2>El duelo entre drogas y alcohol al volante</h2>
+<div class="score"><div class="d"><b id="nd">0</b><span>por drogas en 2024</span></div><div class="a"><b id="na">0</b><span>por alcohol en 2024</span></div></div>
+<div class="chips" id="chips"></div>
+<svg id="c"></svg>
+<div class="src">Fuente: Dirección General de Tráfico · La Tribuna de Ciudad Real</div>
+</div><div class="tip" id="tip"></div>
+<script>
+const Y=[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],DR=[466,476,767,1341,879,542,1171,452,1279,1156],AL=[1337,1281,1196,1160,1351,740,896,1205,1028,891];
+const AZ='#00719B',NA='#E07A12';
+function count(id,n){const e=document.getElementById(id),t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1400);e.textContent=fmt(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}
+const svg=document.getElementById('c');
+function draw(){svg.innerHTML='';const W=svg.parentNode.clientWidth-24,H=Math.max(260,Math.min(340,W*.52)),m={t:12,r:12,b:28,l:42},iw=W-m.l-m.r,ih=H-m.t-m.b,max=1500;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
+ const ch=document.getElementById('chips');ch.style.paddingLeft=m.l-(iw/9)/2+'px';ch.style.paddingRight=m.r-(iw/9)/2+'px';
+ ch.innerHTML=Y.map((y,i)=>`<span style="background:${DR[i]>AL[i]?AZ:NA}">${W<460?"'"+String(y).slice(2):y}</span>`).join('');
+ ch.querySelectorAll('span').forEach((s,i)=>setTimeout(()=>{s.style.opacity=1;s.style.transform='none'},900+i*90));
+ const x=i=>m.l+i/9*iw,y=v=>m.t+ih-v/max*ih;
+ for(let v=0;v<=max;v+=500){el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:v?'#e6ebef':'#9aa5b0'},svg);tx(svg,m.l-8,y(v)+4,fmt(v),{class:'ax','text-anchor':'end'})}
+ Y.forEach((yr,i)=>{if(W>460||i%3===0)tx(svg,x(i),H-8,yr,{class:'ax','text-anchor':'middle'})});
+ const ga=el('g',{opacity:0},svg);
+ for(let i=0;i<9;i++){const d0=DR[i]-AL[i],d1=DR[i+1]-AL[i+1];
+  const seg=(t0,t1)=>{const P=t=>[x(i+t),y(DR[i]+(DR[i+1]-DR[i])*t),y(AL[i]+(AL[i+1]-AL[i])*t)],a=P(t0),b=P(t1),dd=DR[i]+(DR[i+1]-DR[i])*((t0+t1)/2)-(AL[i]+(AL[i+1]-AL[i])*((t0+t1)/2));
+   el('path',{d:`M${a[0]},${a[1]}L${b[0]},${b[1]}L${b[0]},${b[2]}L${a[0]},${a[2]}Z`,fill:dd>0?AZ:NA,opacity:.2},ga)};
+  if(d0*d1<0){const t=d0/(d0-d1);seg(0,t);seg(t,1)}else seg(0,1)}
+ const lines=[[DR,AZ],[AL,NA]].map(([d,c],k)=>{const p=el('path',{d:d.map((v,i)=>(i?'L':'M')+x(i)+','+y(v)).join(''),fill:'none',stroke:c,'stroke-width':3.2,'stroke-linejoin':'round','stroke-linecap':'round'},svg);const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;setTimeout(()=>{p.style.transition='stroke-dashoffset 1.8s ease';p.style.strokeDashoffset=0},100+k*200);
+  d.forEach((v,i)=>{const c2=el('circle',{cx:x(i),cy:y(v),r:0,fill:'#fff',stroke:c,'stroke-width':2.5},svg);anim(c2,{r:i===9?6:3.5},300+i*170,.4)});return p});
+ setTimeout(()=>{ga.style.transition='opacity .8s';ga.setAttribute('opacity',1)},1500);
+ const cr=el('line',{y1:m.t,y2:m.t+ih,stroke:'#9aa5b0','stroke-dasharray':'3 3',opacity:0},svg);
+ const hit=el('rect',{x:m.l-10,y:m.t,width:iw+20,height:ih,fill:'transparent'},svg);
+ hov(hit,e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width,i=Math.max(0,Math.min(9,Math.round((px-m.l)/iw*9)));cr.setAttribute('x1',x(i));cr.setAttribute('x2',x(i));cr.setAttribute('opacity',1);
+  return `<b>${Y[i]}</b>Drogas: ${fmt(DR[i])}<br>Alcohol: ${fmt(AL[i])}`},null,()=>cr.setAttribute('opacity',0));
+}
+draw();count('nd',1156);count('na',891);
+let rt,lw=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-lw)<20)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(draw,200)});
+</script></body></html>

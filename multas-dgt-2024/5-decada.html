@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="es"><head><title>Lo que sube y lo que baja</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>:root{--az:#00719B;--azo:#004688;--nav:#3B6A92;--txt:#2F2F2F;--cl:#E8F4F9;--nar:#F28C28;--mut:#6f7f8c}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Archivo,sans-serif;color:var(--txt);background:#fff}
+.w{max-width:720px;margin:0 auto;padding:14px 12px 10px}
+.kk{font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--az)}
+h2{font-weight:900;font-size:clamp(22px,5vw,30px);line-height:1.05;color:var(--azo);margin:4px 0 12px;letter-spacing:-.01em}
+svg{width:100%;display:block;overflow:visible}svg text{font-family:Archivo,sans-serif}
+.ax{font-size:11.5px;fill:#7a8b99}.src{font-size:11px;color:#8a9aa8;margin-top:8px}
+.hl{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.tip{position:fixed;pointer-events:none;background:var(--azo);color:#fff;padding:8px 11px;border-radius:8px;font-size:13px;line-height:1.4;opacity:0;transition:opacity .15s;z-index:9;box-shadow:0 8px 20px rgba(0,40,90,.25)}
+.tip b{font-weight:900;font-size:17px;display:block}
+</style>
+<script>
+const NS='http://www.w3.org/2000/svg',fmt=n=>{const v=Math.round(n);return (v<0?'−':'')+String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')},fp=v=>(v>0?'+':v<0?'−':'')+String(Math.abs(v)).replace('.',',')+'%';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
+function tx(p,x,y,s,a){const t=el('text',Object.assign({x,y},a||{}),p);t.textContent=s;return t}
+let tip;function tt(e,h){tip=tip||document.getElementById('tip');tip.innerHTML=h;tip.style.opacity=1;const w=tip.offsetWidth;let x=e.clientX+14;if(x+w>innerWidth-6)x=e.clientX-w-14;tip.style.left=Math.max(4,x)+'px';tip.style.top=Math.max(4,e.clientY-tip.offsetHeight-12)+'px'}
+function hov(n,h,on,off){n.addEventListener('mousemove',e=>{tt(e,typeof h=='function'?h(e):h);on&&on(e)});n.addEventListener('mouseleave',()=>{tip.style.opacity=0;off&&off()});n.addEventListener('touchstart',e=>{tt(e.touches[0],typeof h=='function'?h(e.touches[0]):h);on&&on(e.touches[0])},{passive:true})}
+function anim(n,attrs,delay,dur){setTimeout(()=>{n.style.transition=`all ${dur||.8}s cubic-bezier(.2,.8,.2,1)`;for(const k in attrs)n.setAttribute(k,attrs[k])},delay||0)}
+function post(){parent.postMessage({type:'tcr-height',h:document.documentElement.scrollHeight},'*')}
+addEventListener('load',()=>{new ResizeObserver(post).observe(document.body);post()});
+</script>
+
+<style>
+.row{display:grid;grid-template-columns:minmax(120px,32%) 1fr;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #eef2f5;cursor:default}
+.row:hover{background:#f6fafc}
+.nm{font-weight:700;font-size:14px;line-height:1.15}.nm small{display:block;font-weight:500;color:var(--mut);font-size:12px;margin-top:2px}
+.tr{position:relative;height:30px}
+.tr .z{position:absolute;top:-8px;bottom:-8px;width:2px;background:#9aa5b0}
+.ar{position:absolute;top:7px;height:16px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.ar.up{background:linear-gradient(90deg,rgba(0,113,155,.35),#00719B);border-radius:3px 0 0 3px}
+.ar.dn{background:linear-gradient(270deg,rgba(242,140,40,.35),#F28C28);border-radius:0 3px 3px 0}
+.ar::after{content:'';position:absolute;top:-6px;border:14px solid transparent}
+.ar.up::after{left:100%;border-left-color:#00719B;border-right:0}
+.ar.dn::after{right:100%;border-right-color:#F28C28;border-left:0}
+.pc{position:absolute;top:5px;font-weight:900;font-size:16px;opacity:0;transition:opacity .4s;white-space:nowrap}
+.hd{display:flex;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.hd .a{color:#E07A12}.hd .b{color:#00719B}
+@media(max-width:480px){.row{grid-template-columns:1fr}.tr{margin-top:2px}}
+</style></head><body><div class="w">
+<div class="kk">Denuncias en la provincia de Ciudad Real, de 2015 a 2024</div>
+<h2>Lo que sube y lo que baja en una década</h2>
+<div class="hd"><span class="a">▼ Bajan</span><span class="b">Suben ▲</span></div>
+<div id="rows"></div>
+<div class="src">Fuente: Dirección General de Tráfico · La Tribuna de Ciudad Real</div>
+</div><div class="tip" id="tip"></div>
+<script>
+const D=[['Presencia de drogas',466,1156],['Conducción negligente',103,250],['Estacionamientos',292,554],['Comportamiento indebido',395,733],['ITV',5025,8884],['Sin permiso o con el permiso perdido',1006,1713],['Seguro obligatorio',1537,2549],['Teléfono móvil',1250,881],['Cinturón de seguridad',2439,1664],['Tasa positiva de alcohol',1337,891]].map(r=>[...r,Math.round((r[2]/r[1]-1)*1000)/10]).sort((a,b)=>b[3]-a[3]);
+const LO=-40,HI=160,z=(0-LO)/(HI-LO)*100,box=document.getElementById('rows');
+D.forEach((r,i)=>{const up=r[3]>0,w=Math.abs(r[3])/(HI-LO)*100,d=document.createElement('div');d.className='row';
+ d.innerHTML=`<div class="nm">${r[0]}<small>de ${fmt(r[1])} a ${fmt(r[2])}</small></div><div class="tr"><div class="z" style="left:${z}%"></div><div class="ar ${up?'up':'dn'}" style="${up?'left':'right'}:${up?z:100-z}%"></div><span class="pc" style="${up?`left:calc(${z+w}% + 20px)`:`left:calc(${z}% + 10px)`};color:${up?'#004688':'#E07A12'}">${fp(r[3])}</span></div>`;
+ box.appendChild(d);hov(d,`<b>${r[0]}</b>2015: ${fmt(r[1])}<br>2024: ${fmt(r[2])}<br>Variación: ${fp(r[3])}`);
+ setTimeout(()=>{d.querySelector('.ar').style.width=`calc(${w}% - 14px)`;setTimeout(()=>d.querySelector('.pc').style.opacity=1,700)},200+i*110)});
+</script></body></html>

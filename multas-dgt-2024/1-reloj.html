@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="es"><head><title>Una multa cada cinco minutos y medio</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>:root{--az:#00719B;--azo:#004688;--nav:#3B6A92;--txt:#2F2F2F;--cl:#E8F4F9;--nar:#F28C28;--mut:#6f7f8c}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Archivo,sans-serif;color:var(--txt);background:#fff}
+.w{max-width:720px;margin:0 auto;padding:14px 12px 10px}
+.kk{font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--az)}
+h2{font-weight:900;font-size:clamp(22px,5vw,30px);line-height:1.05;color:var(--azo);margin:4px 0 12px;letter-spacing:-.01em}
+svg{width:100%;display:block;overflow:visible}svg text{font-family:Archivo,sans-serif}
+.ax{font-size:11.5px;fill:#7a8b99}.src{font-size:11px;color:#8a9aa8;margin-top:8px}
+.hl{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.tip{position:fixed;pointer-events:none;background:var(--azo);color:#fff;padding:8px 11px;border-radius:8px;font-size:13px;line-height:1.4;opacity:0;transition:opacity .15s;z-index:9;box-shadow:0 8px 20px rgba(0,40,90,.25)}
+.tip b{font-weight:900;font-size:17px;display:block}
+</style>
+<script>
+const NS='http://www.w3.org/2000/svg',fmt=n=>{const v=Math.round(n);return (v<0?'−':'')+String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')},fp=v=>(v>0?'+':v<0?'−':'')+String(Math.abs(v)).replace('.',',')+'%';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
+function tx(p,x,y,s,a){const t=el('text',Object.assign({x,y},a||{}),p);t.textContent=s;return t}
+let tip;function tt(e,h){tip=tip||document.getElementById('tip');tip.innerHTML=h;tip.style.opacity=1;const w=tip.offsetWidth;let x=e.clientX+14;if(x+w>innerWidth-6)x=e.clientX-w-14;tip.style.left=Math.max(4,x)+'px';tip.style.top=Math.max(4,e.clientY-tip.offsetHeight-12)+'px'}
+function hov(n,h,on,off){n.addEventListener('mousemove',e=>{tt(e,typeof h=='function'?h(e):h);on&&on(e)});n.addEventListener('mouseleave',()=>{tip.style.opacity=0;off&&off()});n.addEventListener('touchstart',e=>{tt(e.touches[0],typeof h=='function'?h(e.touches[0]):h);on&&on(e.touches[0])},{passive:true})}
+function anim(n,attrs,delay,dur){setTimeout(()=>{n.style.transition=`all ${dur||.8}s cubic-bezier(.2,.8,.2,1)`;for(const k in attrs)n.setAttribute(k,attrs[k])},delay||0)}
+function post(){parent.postMessage({type:'tcr-height',h:document.documentElement.scrollHeight},'*')}
+addEventListener('load',()=>{new ResizeObserver(post).observe(document.body);post()});
+</script>
+
+<style>
+body{background:transparent}
+.card{background:radial-gradient(120% 90% at 20% 0%,#0a86b5 0%,#00609a 35%,#003a75 100%);color:#fff;border-radius:16px;padding:20px 18px 16px;overflow:hidden;position:relative}
+.card .kk{color:#9fdcf3}.card h2{color:#fff}
+.top{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.rad{flex:0 0 auto;width:min(250px,62vw);aspect-ratio:1;position:relative;margin:0 auto}
+.rad svg{position:absolute;inset:0}
+.sweep{transform-origin:50% 50%;animation:sw 4s linear infinite}
+@keyframes sw{to{transform:rotate(360deg)}}
+.info{flex:1;min-width:220px}
+.now{font-weight:900;font-size:clamp(54px,14vw,84px);line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.lab{font-size:15px;color:#cfeaf6;margin-top:6px}
+.next{margin-top:16px;display:flex;align-items:center;gap:10px}
+.next .t{font-weight:900;font-size:30px;font-variant-numeric:tabular-nums;color:#ffd29b}
+.bar{flex:1;height:8px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#F28C28,#ffd29b);border-radius:4px}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .5s}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:20px}
+.tile{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:11px 12px;transition:transform .2s,background .2s}
+.tile:hover{transform:translateY(-3px);background:rgba(255,255,255,.18)}
+.tile b{display:block;font-weight:900;font-size:28px;line-height:1}
+.tile span{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#9fdcf3;margin-top:3px;font-weight:700}
+.tile em{display:block;font-style:normal;font-size:13.5px;margin-top:6px;color:#e6f4fa}
+.src{color:#9fc3d6}
+</style></head><body><div class="card"><div class="flash" id="fl"></div>
+<div class="kk">Denuncias de Tráfico · Provincia de Ciudad Real</div>
+<h2>Una multa cada cinco minutos y medio</h2>
+<div class="top">
+ <div class="rad"><svg viewBox="0 0 200 200" id="rd"></svg></div>
+ <div class="info">
+  <div class="now" id="now">0</div>
+  <div class="lab">denuncias hoy en la provincia, al ritmo de 2024</div>
+  <div class="next"><span class="t" id="cd">0:00</span><div class="bar"><i id="pb"></i></div></div>
+  <div class="lab">para la siguiente</div>
+ </div>
+</div>
+<div class="tiles" id="tiles"></div>
+<div class="src">Fuente: Dirección General de Tráfico · La Tribuna de Ciudad Real</div>
+</div><div class="tip" id="tip"></div>
+<script>
+const TOT=94026,SEG=366*86400/TOT;
+const T=[['257','al día','Todas las denuncias','casi 1.800 a la semana',94026],['186','al día','Velocidad','casi ocho cada hora',68212],['60','al día','Radares móviles','más de dos cada hora',22135],['24','al día','ITV','una cada hora',8884],['7','al día','Seguro obligatorio','una cada tres horas y media',2549],['22','a la semana','Drogas','más de tres al día',1156],['17','a la semana','Alcohol','una cada diez horas',891],['17','a la semana','Móvil al volante','una cada diez horas',881]];
+const tl=document.getElementById('tiles');T.forEach(t=>{const d=document.createElement('div');d.className='tile';d.innerHTML=`<b>${t[0]}</b><span>${t[1]} · ${t[2]}</span><em>${t[3]}</em>`;tl.appendChild(d);hov(d,`<b>${t[2]}</b>${fmt(t[4])} denuncias en 2024`)});
+// radar
+const s=document.getElementById('rd');
+const defs=el('defs',{},s);const g=el('radialGradient',{id:'rg'},defs);el('stop',{offset:'0','stop-color':'#7fd6f5','stop-opacity':.18},g);el('stop',{offset:'1','stop-color':'#7fd6f5','stop-opacity':0},g);
+const cg=el('linearGradient',{id:'sg',x1:'0',y1:'0',x2:'1',y2:'0'},defs);el('stop',{offset:'0','stop-color':'#9fe6ff','stop-opacity':0},cg);el('stop',{offset:'1','stop-color':'#9fe6ff','stop-opacity':.55},cg);
+el('circle',{cx:100,cy:100,r:96,fill:'url(#rg)'},s);
+[96,72,48,24].forEach(r=>el('circle',{cx:100,cy:100,r,fill:'none',stroke:'rgba(255,255,255,.22)','stroke-width':1},s));
+el('line',{x1:4,y1:100,x2:196,y2:100,stroke:'rgba(255,255,255,.15)'},s);el('line',{x1:100,y1:4,x2:100,y2:196,stroke:'rgba(255,255,255,.15)'},s);
+for(let i=0;i<60;i++){const a=i/60*Math.PI*2,r1=i%5?91:86;el('line',{x1:100+Math.sin(a)*r1,y1:100-Math.cos(a)*r1,x2:100+Math.sin(a)*96,y2:100-Math.cos(a)*96,stroke:'rgba(255,255,255,.45)','stroke-width':i%5?.6:1.4},s)}
+const sw=el('g',{class:'sweep'},s);el('path',{d:'M100,100 L100,4 A96,96 0 0,1 183.1,52 Z',fill:'url(#sg)'},sw);el('line',{x1:100,y1:100,x2:100,y2:4,stroke:'#bff0ff','stroke-width':2},sw);
+const prog=el('circle',{cx:100,cy:100,r:96,fill:'none',stroke:'#F28C28','stroke-width':4,'stroke-linecap':'round','stroke-dasharray':603.2,'stroke-dashoffset':603.2,transform:'rotate(-90 100 100)'},s);
+el('circle',{cx:100,cy:100,r:4,fill:'#fff'},s);
+const blips=el('g',{},s);
+function blip(){const a=Math.random()*Math.PI*2,r=20+Math.random()*68,c=el('circle',{cx:100+Math.sin(a)*r,cy:100-Math.cos(a)*r,r:3,fill:'#ffd29b'},blips);c.animate([{r:3,opacity:1},{r:12,opacity:0}],{duration:2200,easing:'ease-out'}).onfinish=()=>c.remove()}
+setInterval(()=>{if(Math.random()<.6)blip()},700);
+// reloj
+const nowEl=document.getElementById('now'),cd=document.getElementById('cd'),pb=document.getElementById('pb'),fl=document.getElementById('fl');
+let last=-1,first=true,shown=0;
+function tick(){const d=new Date(),sec=d.getHours()*3600+d.getMinutes()*60+d.getSeconds()+d.getMilliseconds()/1000,n=Math.floor(sec/SEG),rest=SEG-(sec%SEG),f=(sec%SEG)/SEG;
+ if(first){first=false;last=n;const t0=performance.now();(function up(t){const k=Math.min(1,(t-t0)/1600);nowEl.textContent=fmt(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(up)})(t0)}
+ else if(n!==last){last=n;nowEl.textContent=fmt(n);fl.style.transition='none';fl.style.opacity=.35;requestAnimationFrame(()=>{fl.style.transition='opacity .8s';fl.style.opacity=0});for(let i=0;i<5;i++)setTimeout(blip,i*120)}
+ const m=Math.floor(rest/60),ss=Math.floor(rest%60);cd.textContent=m+':'+String(ss).padStart(2,'0');pb.style.width=(f*100)+'%';prog.setAttribute('stroke-dashoffset',603.2*(1-f))}
+tick();setInterval(tick,250);
+</script></body></html>
