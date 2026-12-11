@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quién licita obra en Ciudad Real</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--azul:#004688;--txt:#2F2F2F;--claro:#E8F4F9;--nar:#F28C28}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Source Sans 3',sans-serif;color:var(--txt);background:#fff}
+.w{max-width:700px;margin:0 auto;padding:14px 14px 10px}
+h2{font-family:'Barlow Condensed';font-weight:800;font-size:25px;color:var(--azul);line-height:1.05;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.t{border-radius:10px;padding:10px 10px 8px;color:#fff;opacity:0;transform:translateY(8px);transition:all .6s cubic-bezier(.2,.8,.2,1)}
+.t.on{opacity:1;transform:none}.t b{font-family:'Barlow Condensed';font-weight:800;font-size:34px;line-height:1;display:block}
+.t span{font-size:13px;font-weight:600;opacity:.95}.t small{display:block;font-size:12px;opacity:.85;margin-top:2px}
+.row{display:grid;grid-template-columns:46px 1fr 54px;align-items:center;gap:8px;margin:5px 0}
+.yr{font-family:'Barlow Condensed';font-weight:700;font-size:16px;color:#3B6A92;text-align:right}
+.bar{display:flex;height:22px;border-radius:4px;overflow:hidden;background:#F1F5F9}
+.seg{height:100%;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.tot{font-family:'Barlow Condensed';font-weight:700;font-size:15px;color:#5d6f7f}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:12px 0 2px}.leg span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+.src{font-size:11px;color:#8a9aa8;margin-top:8px}
+.tip{position:fixed;pointer-events:none;background:var(--azul);color:#fff;padding:7px 10px;border-radius:7px;font-size:13px;line-height:1.35;opacity:0;transition:opacity .15s;z-index:9}
+.tip b{font-family:'Barlow Condensed';font-size:18px;display:block}
+@media(max-width:480px){.t b{font-size:26px}.t span{font-size:12px}h2{font-size:22px}}
+</style></head><body><div class="w">
+<h2>Quién licita la obra pública en Ciudad Real desde junio de 2018</h2>
+<div class="tiles"><div class="t" style="background:#F28C28"><b>364</b><span>Estado</span><small>millones</small></div><div class="t" style="background:#004688"><b>471</b><span>Junta</span><small>millones</small></div><div class="t" style="background:#00719B"><b>543</b><span>Ayuntamientos y Diputación</span><small>millones</small></div></div>
+<div id="rows"></div>
+<div class="leg"><span><i class="sw" style="background:#F28C28"></i>Estado</span><span><i class="sw" style="background:#004688"></i>Junta</span><span><i class="sw" style="background:#00719B"></i>Ayuntamientos y Diputación</span></div>
+<div class="src">Millones de euros. *2018: junio-diciembre. 2026: enero-octubre · Fuente: SEOPAN · La Tribuna de Ciudad Real</div></div><div class="tip" id="tip"></div>
+<script>
+const D=[[2018,11.5,15.2,31.8],[2019,4.1,4.8,38.0],[2020,3.0,8.3,41.2],[2021,27.3,164.9,86.2],[2022,15.1,50.9,95.7],[2023,88.5,29.4,45.0],[2024,48.0,17.3,58.1],[2025,132.0,59.9,74.1],[2026,34.3,120.0,72.8]],C=['#F28C28','#004688','#00719B'],N=['Estado','Junta','Ayuntamientos y Diputación'];
+const f1=n=>n.toFixed(1).replace('.',',');const max=Math.max(...D.map(r=>r[1]+r[2]+r[3]));const tip=document.getElementById('tip');
+function tt(e,h){tip.innerHTML=h;tip.style.opacity=1;tip.style.left=Math.max(4,Math.min(e.clientX+12,innerWidth-tip.offsetWidth-6))+'px';tip.style.top=Math.max(4,e.clientY-tip.offsetHeight-10)+'px'}
+const R=document.getElementById('rows');
+D.forEach((r,i)=>{const tot=r[1]+r[2]+r[3];const row=document.createElement('div');row.className='row';
+row.innerHTML=`<div class="yr">${r[0]}${r[0]==2018||r[0]==2026?'*':''}</div><div class="bar"></div><div class="tot">${Math.round(tot)}</div>`;
+const bar=row.querySelector('.bar');[1,2,3].forEach(k=>{const s=document.createElement('div');s.className='seg';s.style.background=C[k-1];bar.appendChild(s);
+setTimeout(()=>s.style.width=(r[k]/max*100)+'%',120+90*i);
+const h=e=>tt(e,`<b>${r[0]}${r[0]==2018?' (jun.-dic.)':r[0]==2026?' (ene.-oct.)':''}</b>${N[k-1]}: ${f1(r[k])} M€<br>${Math.round(r[k]/tot*100)}% del total del año`);
+s.addEventListener('mousemove',h);s.addEventListener('mouseleave',()=>tip.style.opacity=0);s.addEventListener('touchstart',e=>h(e.touches[0]),{passive:true});});
+R.appendChild(row)});
+document.querySelectorAll('.t').forEach((t,i)=>setTimeout(()=>t.classList.add('on'),100+150*i));
+function post(){parent.postMessage({type:'tcr-height',h:document.documentElement.scrollHeight},'*')}new ResizeObserver(post).observe(document.body);post();
+</script></body></html>
