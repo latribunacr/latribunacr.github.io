@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casas decoradas de Navidad en Tomelloso 2026</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#0f1f30; --navy:#1e3550; --azul:#1d4568; --azul2:#2a5f8f; --azul-cl:#46698f;
+  --oro:#f2c14e; --oro2:#d4a72c; --rojo:#e11318; --hielo:#eef4fa; --texto:#1b2733; --gris:#5b6f86;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--noche);color:#fff;font-family:"Open Sans",system-ui,sans-serif;font-size:15px;line-height:1.4}
+.app{max-width:960px;margin:0 auto;background:var(--noche);overflow:hidden}
+
+/* Cabecera */
+.top{position:relative;padding:20px 18px 16px;background:linear-gradient(160deg,#1e3550 0%,#132a42 55%,#0f1f30 100%);overflow:hidden}
+.top canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.top-in{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px}
+.kicker{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--oro)}
+h1{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(30px,6.4vw,50px);line-height:.95;margin-top:6px}
+h1 span{color:var(--oro);text-shadow:0 0 18px rgba(242,193,78,.55)}
+.chips{display:flex;gap:8px}
+.chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:7px 12px;text-align:center;min-width:86px}
+.chip b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:26px;line-height:1;color:#fff}
+.chip small{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#b9cde2;margin-top:2px}
+
+/* Cuerpo */
+.body{display:grid;grid-template-columns:1fr 300px}
+#map{height:560px;background:#0b1622}
+.lista{height:560px;overflow-y:auto;background:#12263b;border-left:1px solid rgba(255,255,255,.07)}
+.lista::-webkit-scrollbar{width:6px}.lista::-webkit-scrollbar-thumb{background:#2a5f8f;border-radius:3px}
+.item{display:flex;align-items:center;gap:11px;width:100%;padding:10px 14px;border:0;border-bottom:1px solid rgba(255,255,255,.06);background:transparent;color:#fff;font:inherit;text-align:left;cursor:pointer;transition:background .2s}
+.item:hover,.item.on{background:rgba(242,193,78,.12)}
+.item.on .num{transform:scale(1.12);box-shadow:0 0 0 3px rgba(242,193,78,.35),0 0 16px rgba(242,193,78,.8)}
+.num{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:16px;color:var(--noche);background:radial-gradient(circle at 35% 30%,#fff2c4,var(--oro) 55%,var(--oro2));transition:transform .2s,box-shadow .2s}
+.dir b{display:block;font-weight:600;font-size:14px}
+.dir small{color:#9fb6cc;font-size:12px}
+
+/* Marcadores */
+.luz{position:relative;width:34px;height:34px}
+.luz .halo{position:absolute;inset:-10px;border-radius:50%;background:radial-gradient(circle,rgba(242,193,78,.55),rgba(242,193,78,0) 65%);animation:lat 2.6s ease-in-out infinite}
+.luz .bola{position:absolute;inset:3px;border-radius:50%;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:15px;color:var(--noche);background:radial-gradient(circle at 35% 30%,#fff6d6,var(--oro) 55%,var(--oro2));border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.luz.on .bola{background:radial-gradient(circle at 35% 30%,#ff8a8c,var(--rojo) 60%,#9e0d11);color:#fff}
+.luz.on .halo{background:radial-gradient(circle,rgba(225,19,24,.6),rgba(225,19,24,0) 65%)}
+@keyframes lat{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
+
+.leaflet-popup-content-wrapper{border-radius:12px;background:#fff;color:var(--texto)}
+.leaflet-popup-content{margin:12px 14px;font-family:"Open Sans",sans-serif}
+.pop .k{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--azul2)}
+.pop .t{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:21px;line-height:1.05;color:var(--navy);margin:2px 0 8px}
+.pop a{display:inline-flex;align-items:center;gap:6px;background:var(--azul);color:#fff!important;text-decoration:none;font-weight:600;font-size:12.5px;padding:6px 11px;border-radius:999px}
+.pop a:hover{background:var(--azul2)}
+.leaflet-control-attribution{font-size:9.5px;background:rgba(15,31,48,.75)!important;color:#9fb6cc}
+.leaflet-control-attribution a{color:#cfe0f1}
+.leaflet-bar a{background:#1e3550;color:#fff;border-bottom-color:#2a4868}
+.leaflet-bar a:hover{background:#2a5f8f;color:#fff}
+.todo{position:absolute;z-index:500;right:10px;top:10px;border:0;background:var(--oro);color:var(--noche);font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;border-radius:999px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.mapwrap{position:relative}
+
+@media (max-width:720px){
+  .body{grid-template-columns:1fr}
+  #map{height:430px}
+  .lista{height:auto;max-height:none;border-left:0;display:grid;grid-template-columns:1fr 1fr}
+  .item{padding:9px 10px;gap:8px}
+  .dir b{font-size:13px}
+  .chips{width:100%}
+  .chip{flex:1}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <canvas id="nieve"></canvas>
+    <div class="top-in">
+      <div>
+        <div class="kicker">VI Concurso de Decoración Navideña</div>
+        <h1>Las casas que <span>brillan</span><br>en Tomelloso</h1>
+      </div>
+      <div class="chips">
+        <div class="chip"><b>16</b><small>domicilios</small></div>
+        <div class="chip"><b>11 dic</b><small>al 7 de enero</small></div>
+      </div>
+    </div>
+  </header>
+  <div class="body">
+    <div class="mapwrap">
+      <div id="map"></div>
+      <button class="todo" id="todo">Ver todas</button>
+    </div>
+    <div class="lista" id="lista"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const casas=[
+ {c:"Calle Bodegueros",n:"4",lat:39.153841,lon:-3.010615},
+ {c:"Calle Pino",n:"34",lat:39.155337,lon:-3.010837},
+ {c:"Calle Antonio López García",n:"20",lat:39.154422,lon:-3.006973},
+ {c:"Calle Santa Juliana",n:"66",lat:39.155221,lon:-3.008498},
+ {c:"Calle París",n:"27",lat:39.153460,lon:-3.006380},
+ {c:"Calle Plinio",n:"64",lat:39.154045,lon:-3.006952},
+ {c:"Avenida Castilla-La Mancha",n:"89",lat:39.149825,lon:-3.009679},
+ {c:"Urbanización La Paz",n:"Calle 2, casa 30",lat:39.149059,lon:-3.009548},
+ {c:"Calle Málaga",n:"25",lat:39.149877,lon:-3.014458},
+ {c:"Calle Oriente",n:"159, casa 34",lat:39.162402,lon:-3.007951},
+ {c:"Calle Tinajeros",n:"31",lat:39.166350,lon:-3.010520},
+ {c:"Calle Los Pastores",n:"52",lat:39.166596,lon:-3.010119},
+ {c:"Calle Pedrero",n:"8",lat:39.151683,lon:-3.028092},
+ {c:"Calle Matadero",n:"97",lat:39.152620,lon:-3.032765},
+ {c:"Calle Extremadura",n:"44",lat:39.150702,lon:-3.033802},
+ {c:"Calle Teruel",n:"13",lat:39.151821,lon:-3.031489}
+];
+
+const map=L.map('map',{zoomControl:true,scrollWheelZoom:false,tap:true});
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{
+  maxZoom:19,subdomains:'abcd',
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a> · Ubicación: Catastro, CartoCiudad (IGN) y OSM'
+}).addTo(map);
+map.on('click',()=>map.scrollWheelZoom.enable());
+
+const lista=document.getElementById('lista');
+const marks=[],items=[];
+let activo=-1;
+
+function icono(i,on){
+  return L.divIcon({className:'',iconSize:[34,34],iconAnchor:[17,17],popupAnchor:[0,-16],
+    html:`<div class="luz${on?' on':''}"><div class="halo" style="animation-delay:${(i*0.37)%2.6}s"></div><div class="bola">${i+1}</div></div>`});
+}
+function gmaps(d){return `https://www.google.com/maps/dir/?api=1&destination=${d.lat},${d.lon}&travelmode=walking`}
+
+casas.forEach((d,i)=>{
+  const m=L.marker([d.lat,d.lon],{icon:icono(i,false),riseOnHover:true}).addTo(map);
+  m.bindPopup(`<div class="pop"><div class="k">Casa ${i+1} de 16</div><div class="t">${d.c}, ${d.n}</div><a href="${gmaps(d)}" target="_blank" rel="noopener">&#10148; Cómo llegar</a></div>`);
+  m.on('click',()=>sel(i,false));
+  m.on('popupclose',()=>{if(activo===i)desel()});
+  marks.push(m);
+  const b=document.createElement('button');
+  b.className='item';
+  b.innerHTML=`<span class="num">${i+1}</span><span class="dir"><b>${d.c.replace(/^(Calle|Avenida) /,'')}</b><small>${/^\d/.test(d.n)?'nº '+d.n:d.n}</small></span>`;
+  b.onclick=()=>sel(i,true);
+  lista.appendChild(b);items.push(b);
+});
+
+function desel(){
+  if(activo<0)return;
+  marks[activo].setIcon(icono(activo,false));marks[activo].setZIndexOffset(0);
+  items[activo].classList.remove('on');activo=-1;
+}
+function sel(i,vuela){
+  if(activo!==i)desel();
+  activo=i;
+  marks[i].setIcon(icono(i,true));marks[i].setZIndexOffset(1000);
+  items[i].classList.add('on');
+  if(window.innerWidth>720)items[i].scrollIntoView({block:'nearest',behavior:'smooth'});
+  if(vuela){
+    map.flyTo([casas[i].lat,casas[i].lon],17,{duration:.9});
+    map.once('moveend',()=>marks[i].openPopup());
+  }
+}
+const bounds=L.latLngBounds(casas.map(d=>[d.lat,d.lon]));
+function todas(){map.closePopup();desel();map.flyToBounds(bounds,{padding:[30,30],duration:.9})}
+map.fitBounds(bounds,{padding:[30,30]});
+document.getElementById('todo').onclick=todas;
+
+/* Nieve en la cabecera */
+(function(){
+  const cv=document.getElementById('nieve'),cx=cv.getContext('2d');let W,H,fl=[];
+  function rs(){W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio;
+    fl=Array.from({length:Math.round(W/14)},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.8+.5)*devicePixelRatio,v:Math.random()*.5+.2,o:Math.random()*.6+.2,d:Math.random()*6}))}
+  rs();addEventListener('resize',rs);
+  (function loop(){cx.clearRect(0,0,W,H);
+    for(const f of fl){f.y+=f.v*devicePixelRatio;f.d+=.01;f.x+=Math.sin(f.d)*.3;
+      if(f.y>H){f.y=-4;f.x=Math.random()*W}
+      cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fillStyle=`rgba(255,255,255,${f.o})`;cx.fill()}
+    requestAnimationFrame(loop)})();
+})();
+</script>
+</body>
+</html>
