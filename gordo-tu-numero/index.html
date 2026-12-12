@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tu número en la historia del Gordo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--n:#1e3550;--n2:#14263b;--r:#e11318;--g:#e3a52b;--g2:#f6d58a;--boj:#e9d2a3;--boj2:#c9a464;--t:#26303b;--m:#7a8899;--l:#e4e9ef;--bg:#f5f2ea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Archivo,sans-serif;color:var(--t);background:#fff}
+.w{max-width:860px;margin:0 auto;padding:10px}
+.card{background:var(--n);border-radius:18px;overflow:hidden;position:relative}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% -10%,rgba(227,165,43,.28),transparent 45%),radial-gradient(circle at 0% 110%,rgba(225,19,24,.22),transparent 40%);pointer-events:none}
+.hd{position:relative;padding:20px 20px 6px;color:#fff;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.hd h1{font-family:'Archivo Black';font-size:clamp(20px,4.2vw,28px);line-height:1.05;letter-spacing:-.3px;max-width:330px}
+.hd h1 em{font-style:normal;color:var(--g)}
+.dec{background:var(--bg);border-radius:12px;padding:10px 12px 12px;position:relative;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.dec:before,.dec:after{content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--n);transform:translateY(-50%)}
+.dec:before{left:-8px}.dec:after{right:-8px}
+.dec .lb{font-size:10.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--r);text-align:center;margin-bottom:7px}
+.balls{display:flex;gap:7px;justify-content:center;cursor:text}
+.ball{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff7e3 0,var(--boj) 38%,var(--boj2) 100%);display:flex;align-items:center;justify-content:center;font-family:'Archivo Black';font-size:24px;color:var(--n2);box-shadow:inset -3px -4px 8px rgba(120,80,20,.35),0 3px 6px rgba(0,0,0,.18);transition:transform .25s}
+.ball.empty{color:transparent}
+.ball.cur{outline:3px solid var(--r);outline-offset:2px}
+.ball.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.6) rotate(-90deg)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+#inp{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.acts{display:flex;gap:8px;justify-content:center;margin-top:9px}
+.acts button{font-family:inherit;font-weight:700;font-size:12px;border:0;border-radius:20px;padding:6px 12px;cursor:pointer}
+.b1{background:var(--n);color:#fff}.b2{background:transparent;color:var(--n);border:1.5px solid var(--n)!important}
+.ch{position:relative;padding:4px 8px 10px}
+svg{display:block;width:100%;height:auto}
+.ax text{fill:#9fb2c8;font-size:11px;font-family:Archivo}
+.ax line{stroke:rgba(255,255,255,.09)}
+.dot{fill:#6f8fb3;opacity:.75;transition:opacity .3s,r .3s,fill .3s}
+.dot.dim{opacity:.18}
+.dot.hit{fill:var(--g);opacity:1}
+.dot.cr{fill:var(--r);opacity:1;stroke:#fff;stroke-width:1.6}
+.crl{fill:#fff;font-size:10.5px;font-weight:700;font-family:Archivo;paint-order:stroke;stroke:var(--n);stroke-width:3px}
+.yl{stroke:var(--g);stroke-width:2;stroke-dasharray:5 4;opacity:0;transition:opacity .3s}
+.ylt{fill:var(--g);font-family:'Archivo Black';font-size:14px;opacity:0;transition:opacity .3s;paint-order:stroke;stroke:var(--n);stroke-width:4px}
+.lg{display:flex;flex-wrap:wrap;gap:14px;padding:0 18px 14px;position:relative;color:#c7d4e3;font-size:12px}
+.lg span{display:flex;align-items:center;gap:6px}
+.lg i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.tip{position:absolute;pointer-events:none;background:#fff;color:var(--n);border-radius:8px;padding:6px 9px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.3);opacity:0;transition:opacity .15s;white-space:nowrap;z-index:3}
+.tip b{font-family:'Archivo Black';font-size:15px;display:block}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}
+.it{border-radius:14px;padding:14px 15px;background:#f3f5f8;border-left:5px solid var(--n);opacity:0;transform:translateY(10px);animation:up .5s forwards}
+.it.big{grid-column:1/-1;background:var(--n);color:#fff;border-left-color:var(--g)}
+.it.cr{background:#fdecec;border-left-color:var(--r)}
+.it.gold{background:#fff6e2;border-left-color:var(--g)}
+.it .k{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--m);margin-bottom:4px}
+.it.big .k{color:var(--g2)}
+.it .v{font-family:'Archivo Black';font-size:26px;line-height:1.05;color:var(--n)}
+.it.big .v{color:#fff;font-size:30px}
+.it.cr .v{color:var(--r)}
+.it .s{font-size:14px;line-height:1.4;margin-top:5px}
+.it.big .s{color:#d6e0ec}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chips span{font-size:12px;font-weight:700;background:#fff;color:var(--n);border-radius:12px;padding:2px 8px;border:1px solid var(--l)}
+@keyframes up{to{opacity:1;transform:none}}
+@media(max-width:520px){.ball{width:40px;height:40px;font-size:21px}.balls{gap:5px}.hd{justify-content:center;text-align:center}}
+</style></head><body><div class="w">
+<div class="card">
+ <div class="hd">
+  <h1>¿Qué historia tiene <em>tu número</em> en el Gordo?</h1>
+  <div class="dec">
+   <div class="lb">Escribe tu número</div>
+   <div class="balls" id="balls"></div>
+   <input id="inp" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="Tu número de lotería">
+   <div class="acts"><button class="b1" id="rnd">Número al azar</button><button class="b2" id="clr">Borrar</button></div>
+  </div>
+ </div>
+ <div class="ch"><svg id="sv" viewBox="0 0 840 400"></svg><div class="tip" id="tip"></div></div>
+ <div class="lg"><span><i style="background:#6f8fb3"></i>Gordos de Navidad desde 1812</span><span><i style="background:var(--r);border:1.5px solid #fff"></i>Gordos de la provincia de Ciudad Real</span><span id="lgy" style="display:none"><i style="background:var(--g)"></i>Misma terminación que tu número</span></div>
+</div>
+<div class="res" id="res"></div>
+</div>
+<script>
+const D=[[1812,"03604"],[1813,"08553"],[1814,"23892"],[1815,"33466"],[1816,"34503"],[1817,"32026"],[1818,"08705"],[1819,"15389"],[1820,"02457"],[1821,"08364"],[1822,"09311"],[1823,"01879"],[1824,"02124"],[1825,"09275"],[1826,"14544"],[1827,"06835"],[1828,"00523"],[1829,"02127"],[1830,"02652"],[1831,"01490"],[1832,"08318"],[1833,"07589"],[1834,"09703"],[1835,"07175"],[1836,"07102"],[1837,"03616"],[1837,"10998"],[1838,"06094"],[1839,"01833"],[1840,"01660"],[1841,"06585"],[1842,"05228"],[1843,"09975"],[1844,"07312"],[1845,"13046"],[1846,"04457"],[1847,"13656"],[1848,"01474"],[1849,"12724"],[1850,"12223"],[1851,"12105"],[1852,"11528"],[1853,"16673"],[1854,"14938"],[1855,"15406"],[1856,"13094"],[1857,"02147"],[1858,"12085"],[1859,"18400"],[1860,"20563"],[1861,"23033"],[1862,"04036"],[1863,"03224"],[1864,"18968"],[1865,"01603"],[1866,"00615"],[1867,"14985"],[1868,"04385"],[1869,"18875"],[1870,"09914"],[1871,"09457"],[1872,"16374"],[1873,"10014"],[1874,"09452"],[1875,"07932"],[1876,"21690"],[1877,"12797"],[1878,"06157"],[1879,"25018"],[1880,"35999"],[1881,"17057"],[1882,"06679"],[1883,"38608"],[1884,"14292"],[1885,"45488"],[1886,"06695"],[1887,"24566"],[1888,"04211"],[1889,"45400"],[1890,"15020"],[1891,"33558"],[1892,"40297"],[1893,"31892"],[1894,"08653"],[1895,"25444"],[1896,"08669"],[1897,"13515"],[1898,"52761"],[1899,"12515"],[1900,"26285"],[1901,"30565"],[1902,"28038"],[1903,"20297"],[1904,"15162"],[1905,"32865"],[1906,"34746"],[1907,"02048"],[1908,"35819"],[1909,"24056"],[1910,"22101"],[1911,"03884"],[1912,"10644"],[1913,"18073"],[1914,"50047"],[1915,"48685"],[1916,"19158"],[1917,"02091"],[1918,"05605"],[1919,"53452"],[1920,"09053"],[1921,"28876"],[1922,"46460"],[1923,"18398"],[1924,"15770"],[1925,"11519"],[1926,"17229"],[1927,"10123"],[1928,"06692"],[1929,"53453"],[1930,"24630"],[1931,"24717"],[1932,"29757"],[1933,"07139"],[1934,"02686"],[1935,"25888"],[1936,"05287"],[1937,"01165"],[1938,"22655"],[1938,"36758"],[1939,"13093"],[1940,"43944"],[1941,"58856"],[1942,"09029"],[1943,"34545"],[1944,"33037"],[1945,"42587"],[1946,"45590"],[1947,"35920"],[1948,"26664"],[1949,"55666"],[1950,"45749"],[1951,"02704"],[1952,"25766"],[1953,"03270"],[1954,"53584"],[1955,"50580"],[1956,"15640"],[1957,"53414"],[1958,"33704"],[1959,"36600"],[1960,"02365"],[1961,"24964"],[1962,"00675"],[1963,"19936"],[1964,"20426"],[1965,"49873"],[1966,"48677"],[1967,"43758"],[1968,"57150"],[1969,"59536"],[1970,"19381"],[1971,"23238"],[1972,"42435"],[1973,"34739"],[1974,"12176"],[1975,"47107"],[1976,"49764"],[1977,"34571"],[1978,"15640"],[1979,"40286"],[1980,"60076"],[1981,"23786"],[1982,"21515"],[1983,"53288"],[1984,"50076"],[1985,"63369"],[1986,"03772"],[1987,"20064"],[1988,"21583"],[1989,"61714"],[1990,"32522"],[1991,"47996"],[1992,"31466"],[1993,"47884"],[1994,"49595"],[1995,"45495"],[1996,"56169"],[1997,"43728"],[1998,"21856"],[1999,"65379"],[2000,"49740"],[2001,"18795"],[2002,"08103"],[2003,"42473"],[2004,"54600"],[2005,"20085"],[2006,"20297"],[2007,"06381"],[2008,"32365"],[2009,"78294"],[2010,"79250"],[2011,"58268"],[2012,"76058"],[2013,"62246"],[2014,"13437"],[2015,"79140"],[2016,"66513"],[2017,"71198"],[2018,"03347"],[2019,"26590"],[2020,"72897"],[2021,"86148"],[2022,"05490"],[2023,"88008"],[2024,"72480"],[2025,"79432"]]
+;
+const CR={1962:'Ciudad Real',1970:'Calzada de Calatrava',1988:'Socuéllamos',2018:'Ciudad Real',2022:'Ciudad Real',2023:'Alcázar de San Juan'};
+const fmt=n=>{n=String(n).padStart(5,'0');return n.slice(0,2)+'.'+n.slice(2)};
+const nf=x=>String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+let W=840,H=400,L=52,R=16,T=18,B=30,x0=1810,x1=2027,dots=[],yl,ylt,cur='';
+const X=y=>L+(y-x0)/(x1-x0)*(W-L-R), Y=v=>T+(1-v/99999)*(H-T-B);
+const sv=document.getElementById('sv'),NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||sv).appendChild(e);return e};
+const tip=document.getElementById('tip'),ch=document.querySelector('.ch');
+function draw(){
+ const cw=Math.round(ch.clientWidth-16)||840,mob=cw<560;
+ W=Math.max(300,cw);H=mob?Math.round(W*0.95):400;L=mob?44:52;
+ sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.innerHTML='';
+ const ax=el('g',{class:'ax'});
+ [0,25000,50000,75000,99999].forEach(v=>{el('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v)},ax);const t=el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end'},ax);t.textContent=v==99999?'99.999':nf(v)});
+ (mob?[1812,1900,2025]:[1812,1850,1900,1950,2000,2025]).forEach(y=>{const t=el('text',{x:X(y),y:H-8,'text-anchor':'middle'},ax);t.textContent=y});
+ yl=el('line',{class:'yl',x1:L,x2:W-R,y1:0,y2:0});ylt=el('text',{class:'ylt',x:L+6,y:0});
+ dots=D.map(([y,n])=>{const c=!!CR[y];const d=el('circle',{class:'dot'+(c?' cr':''),cx:X(y),cy:Y(+n),r:c?(mob?5.5:6.5):(mob?3:3.6)});d.dataset.y=y;d.dataset.n=n;return d});
+ dots.filter(d=>d.classList.contains('cr')).forEach(d=>sv.appendChild(d));
+ const lab=mob?{1962:[7,-7,'start'],1970:[7,4,'start'],1988:[-7,-7,'end'],2018:[-8,10,'end'],2022:[-8,-6,'end'],2023:[-8,4,'end']}:{1962:[8,-8,'start'],1970:[8,4,'start'],1988:[-8,-8,'end'],2018:[-9,4,'end'],2022:[-9,-6,'end'],2023:[-9,4,'end']};
+ Object.keys(CR).forEach(y=>{const n=D.find(d=>d[0]==y)[1],[dx,dy,a]=lab[y];const t=el('text',{class:'crl',x:X(+y)+dx,y:Y(+n)+dy,'text-anchor':a});t.textContent=mob?y:CR[y].replace('Calzada de Calatrava','Calzada').replace('Alcázar de San Juan','Alcázar')+' '+y});
+ dots.forEach(d=>{d.style.cursor='pointer';d.addEventListener('mouseenter',()=>show(d));d.addEventListener('click',()=>show(d));d.addEventListener('mouseleave',()=>tip.style.opacity=0)});
+ if(cur)mark(cur);
+}
+function show(d){const r=sv.getBoundingClientRect(),cr=ch.getBoundingClientRect(),s=r.width/W;const y=+d.dataset.y;tip.innerHTML=`<b>${fmt(d.dataset.n)}</b>${y}${CR[y]?' · '+CR[y]:''}`;let lx=r.left-cr.left+(+d.getAttribute('cx'))*s,ly=r.top-cr.top+(+d.getAttribute('cy'))*s;tip.style.opacity=1;const tw=tip.offsetWidth;lx=Math.min(Math.max(lx-tw/2,4),cr.width-tw-4);tip.style.left=lx+'px';tip.style.top=(ly-52<0?ly+12:ly-52)+'px'}
+function mark(v){const n=+v,e2=v.slice(-2);
+ dots.forEach(d=>{const h=d.dataset.n.slice(-2)===e2,c=d.classList.contains('cr');d.classList.toggle('hit',h&&!c);d.classList.toggle('dim',!h&&!c);if(h&&!c)d.setAttribute('r',W<560?4.5:5.5)});
+ yl.setAttribute('y1',Y(n));yl.setAttribute('y2',Y(n));yl.style.opacity=1;ylt.setAttribute('y',Y(n)+(n>90000?18:-7));ylt.textContent=fmt(v);ylt.style.opacity=1}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,150)});
+// stats
+const N=D.length,nums=D.map(d=>d[1]);
+const cnt=f=>{const m={};nums.forEach(n=>{const k=f(n);m[k]=(m[k]||0)+1});return m};
+const t2=cnt(n=>n.slice(-2)),t3=cnt(n=>n.slice(-3)),t1=cnt(n=>n.slice(-1)),mil=cnt(n=>n.slice(0,2));
+const rank1=Object.entries(t1).sort((a,b)=>b[1]-a[1]);
+const yrs=f=>D.filter(([y,n])=>f(n)).map(d=>d[0]);
+const ord=['la que más','la segunda','la tercera','la cuarta','la quinta','la sexta','la séptima','la octava','la novena','la que menos'];
+// balls
+const bw=document.getElementById('balls'),inp=document.getElementById('inp');
+const balls=[...Array(5)].map(()=>{const b=document.createElement('div');b.className='ball empty';b.textContent='0';bw.appendChild(b);return b});
+bw.addEventListener('click',()=>inp.focus());
+let prev='';
+function paint(){const v=inp.value;balls.forEach((b,i)=>{const c=v[i];b.textContent=c??'0';b.classList.toggle('empty',c==null);b.classList.toggle('cur',i===v.length&&document.activeElement===inp);if(c!=null&&prev[i]!==c){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}});prev=v;if(v.length===5)run(v);else reset()}
+inp.addEventListener('input',()=>{inp.value=inp.value.replace(/\D/g,'').slice(0,5);paint()});
+inp.addEventListener('focus',paint);inp.addEventListener('blur',()=>balls.forEach(b=>b.classList.remove('cur')));
+document.getElementById('rnd').onclick=()=>{inp.value=String(Math.floor(Math.random()*100000)).padStart(5,'0');paint()};
+document.getElementById('clr').onclick=()=>{inp.value='';paint();inp.focus()};
+const res=document.getElementById('res');
+function reset(){cur='';res.innerHTML='';draw();yl.style.opacity=0;ylt.style.opacity=0;document.getElementById('lgy').style.display='none';alto()}
+const veces=k=>k===1?'una vez':k+' veces';
+function card(cls,k,v,s,extra){return `<div class="it ${cls}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div>${extra||''}</div>`}
+function run(v){
+ const n=+v,e2=v.slice(-2),e3=v.slice(-3),e1=v.slice(-1),m=v.slice(0,2);
+ cur=v;mark(v);
+ document.getElementById('lgy').style.display=t2[e2]?'flex':'none';
+ let h='';
+ const same=yrs(x=>x===v);
+ h+= same.length?card('big','Tu número','¡Ya fue Gordo!',`El ${fmt(v)} se llevó el primer premio en ${same.join(' y ')}${same.length>1?': es uno de los dos únicos números que lo han conseguido dos veces':''}.${same.filter(y=>CR[y]).map(y=>' Aquel año pasó por la provincia: se vendió en '+CR[y]+'.').join('')}`)
+   :card('big','Tu número',fmt(v),`Nunca ha sido Gordo. En ${N} primeros premios desde 1812 solo dos números han repetido: el 15.640 y el 20.297.`);
+ const y2=yrs(x=>x.slice(-2)===e2);
+ h+= y2.length?card('gold','Terminación '+e2,veces(y2.length),y2.length===1?`El Gordo ha acabado así una sola vez, en ${y2[0]}.`:`El Gordo ha acabado así ${veces(y2.length)}, la última en ${y2[y2.length-1]}.`,`<div class="chips">${y2.map(y=>`<span>${y}</span>`).join('')}</div>`)
+   :card('','Terminación '+e2,'Nunca',`Es una de las 15 terminaciones de dos cifras con las que el Gordo no ha salido jamás.`);
+ const y3=yrs(x=>x.slice(-3)===e3);
+ h+=card('','Tres últimas cifras: '+e3,y3.length?veces(y3.length):'Ninguna vez',y3.length?`Gordos acabados en ${e3}: ${D.filter(d=>d[1].slice(-3)===e3).map(d=>fmt(d[1])+' ('+d[0]+')').join(', ')}.`:`Ningún Gordo ha terminado en ${e3}.`);
+ const c1=t1[e1]||0,pos=rank1.filter(r=>r[1]>c1).length,tie=rank1.filter(r=>r[1]===c1&&r[0]!==e1).map(r=>r[0]);
+ const last=pos+tie.length===9;
+ const pl=pos===0?'la que más se repite':last?'la que menos se repite':ord[pos]+' que más se repite';
+ h+=card('','Reintegro: el '+e1,veces(c1),`Es la última cifra del Gordo ${veces(c1)} de ${N}, ${pl}${tie.length?' (empatada con el '+tie.join(' y el ')+')':''}.`);
+ const mc=mil[m]||0,mlo=+m*1000;
+ h+=card('',`Del ${nf(mlo)} al ${nf(mlo+999)}`,mc?veces(mc):'Nunca',mc?`El Gordo ha caído ${veces(mc)} en el mismo millar que tu número.`:`El Gordo nunca ha salido en el millar de tu número.`);
+ let best=D[0],bd=1e9;D.forEach(d=>{const x=Math.abs(+d[1]-n);if(x<bd&&x>0){bd=x;best=d}});
+ h+=card('','El Gordo más cercano',fmt(best[1]),`Salió en ${best[0]}${CR[best[0]]&&best[0]!==1938?', en '+CR[best[0]]:''}, a ${bd===1?'un solo número':nf(bd)+' números'} del tuyo.`);
+ const crs=Object.keys(CR).map(y=>[+y,D.find(d=>d[0]==y)[1]]);
+ const ct=crs.filter(c=>c[1].slice(-2)===e2);
+ if(ct.length) h+=card('cr','Con acento manchego','¡Terminación provincial!',`Tu número acaba igual que el Gordo de ${ct.map(c=>CR[c[0]]+' en '+c[0]+' ('+fmt(c[1])+')').join(' y ')}.`);
+ else{let cb=crs[0],cd=1e9;crs.forEach(c=>{const x=Math.abs(+c[1]-n);if(x<cd){cd=x;cb=c}});
+  h+=card('cr','Con acento manchego',fmt(cb[1]),`De los seis Gordos de la provincia, el más parecido al tuyo es el de ${CR[cb[0]]} en ${cb[0]}, a ${cd===0?'cero números':cd===1?'un solo número':nf(cd)+' números'}.`)}
+ res.innerHTML=h;alto();
+}
+function alto(){try{parent.postMessage({tribunaAlto:Math.ceil(document.body.getBoundingClientRect().height)+24,id:'gordotunumero'},'*')}catch(e){}}
+draw();alto();addEventListener('resize',alto);new ResizeObserver(alto).observe(document.body);
+</script></body></html>
