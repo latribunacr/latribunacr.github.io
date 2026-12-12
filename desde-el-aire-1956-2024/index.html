@@ -236,6 +236,23 @@ contL.addEventListener("click",function(e){
   var l=LUGARES[+b.dataset.i]; map.flyTo(l.c,l.z,{duration:1.2});
 });
 
+/* Enlaces directos: ?lugar=puertollano&izq=1956&der=2024 */
+function slug(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function buscaAnio(a){for(var i=0;i<VUELOS.length;i++){if(VUELOS[i].anio===a)return i}return -1}
+var pIzq=buscaAnio(params.get("izq")||""), pDer=buscaAnio(params.get("der")||"");
+if(pIzq>=0) idxIzq=pIzq; if(pDer>=0) idxDer=pDer;
+if(idxIzq===idxDer){idxIzq=0; idxDer=VUELOS.length-1}
+var pLugar=params.get("lugar");
+if(pLugar){
+  for(var k=0;k<LUGARES.length;k++){
+    if(slug(LUGARES[k].n)===slug(pLugar)){
+      map.setView(LUGARES[k].c,LUGARES[k].z);
+      [].forEach.call(contL.children,function(x,j){x.classList.toggle("on",j===k)});
+      var bt=contL.children[k]; contL.scrollLeft=bt.offsetLeft-8;
+      break;
+    }
+  }
+}
 ponIzq(idxIzq); ponDer(idxDer);
 setTimeout(function(){map.invalidateSize();recorta()},50);
 
