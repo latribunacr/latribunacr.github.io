@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quinientos años en doce cifras: Álvaro de Bazán</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#1e3550;--az:#46698f;--oro:#e3a52b;--terra:#b5543a;--mute:#6b7c90}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;color:#1b2b3d;background:#fff;max-width:900px;margin:0 auto;padding:10px}
+h1{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:38px;line-height:.95;color:var(--noche);text-transform:uppercase;letter-spacing:.01em;margin:4px 2px 14px}
+h1 span{color:var(--oro)}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.t{perspective:900px;height:170px;cursor:pointer;opacity:0;animation:in .5s forwards}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.t .in{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.t.fl .in{transform:rotateY(180deg)}
+.f,.b{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:14px;display:flex;flex-direction:column;overflow:hidden}
+.f{color:#fff;justify-content:space-between}
+.f .n{padding-right:26px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:58px;line-height:.9;letter-spacing:-.01em}
+.f .u{font-weight:700;font-size:14px;line-height:1.2}
+.f .ic{position:absolute;right:12px;top:10px;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.f:after{content:'';position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.08)}
+.b{transform:rotateY(180deg);background:#f4f6f9;border:2px solid currentColor;justify-content:center}
+.b p{font-size:13.5px;line-height:1.4;color:#2d3c50}
+.b .k{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;line-height:1;margin-bottom:6px}
+.c0 .f{background:var(--noche)}.c0{color:var(--noche)}
+.c1 .f{background:var(--az)}.c1{color:var(--az)}
+.c2 .f{background:var(--oro);color:#2b1d00}.c2{color:#b07d12}.c2 .f .ic{background:rgba(0,0,0,.12)}
+.c3 .f{background:var(--terra)}.c3{color:var(--terra)}
+.src{font-size:11px;color:var(--mute);margin-top:10px}
+@media(max-width:640px){.g{grid-template-columns:repeat(2,1fr);gap:8px}.t{height:158px}.f .n{font-size:48px}h1{font-size:30px}.b p{font-size:12.8px}.b{padding:11px}}
+</style></head><body>
+<h1>Quinientos años <span>en doce cifras</span></h1>
+<div class="g" id="g"></div>
+<div class="src">La Tribuna de Ciudad Real. Fuentes: Museo Naval, Guillermo Nicieza y Asociación Porque Pudo y Porque Quiso.</div>
+<script>
+const D=[
+ {n:500,u:'años del nacimiento del marqués',k:'12 de diciembre',p:'Álvaro de Bazán nació en Granada en 1526. Sus restos reposan en la capilla de su palacio del Viso.'},
+ {n:0,u:'batallas navales perdidas',k:'El invicto',p:'Su historial sin derrotas y sus innovaciones tácticas lo convierten, para Guillermo Nicieza, en el mejor marino de la historia.'},
+ {n:85000,u:'ducados para socorrer Túnez',k:'1574',p:'Pidió a su esposa que vendiese sus joyas para pagar el socorro. Felipe II acabó desistiendo de la empresa.'},
+ {n:61,u:'años tenía al morir',k:'Lisboa, 1588',p:'Murió el 9 de febrero preparando la Gran Armada contra Inglaterra, que acabó mandando el duque de Medina Sidonia.'},
+ {n:22,u:'años de obras en el palacio',k:'1564-1586',p:'Lo decoraron artistas italianos y lo levantaron canteros y artesanos de Almagro, Valdepeñas y Ciudad Real.'},
+ {n:4,u:'torres perdidas en 1755',k:'Terremoto de Lisboa',p:'El seísmo del día de Todos los Santos se llevó las torres de las esquinas y la cubierta del salón de honor.'},
+ {n:1,u:'peseta al año de alquiler',k:'Desde 1949',p:'Es lo que pagaba la Armada a los descendientes del marqués por ocupar el palacio.'},
+ {n:2088,u:'fin de la cesión a la Armada',k:'Ampliada en 2023',p:'El acuerdo se prorrogó hasta finales de 2088, con el palacio como sede del Archivo Histórico de la Armada.'},
+ {n:20000,u:'visitas se superarán en 2026',k:'Primavera y otoño',p:'Son las épocas de más público. En noviembre llegaron numerosos grupos en autobús, muchos de ellos desde Granada.'},
+ {n:26,u:'vecinos que reviven su época',k:'Porque Pudo y Porque Quiso',p:'Desde veinteañeros hasta mayores de ochenta, hacen visitas teatralizadas vestidos del siglo XVI.'},
+ {n:10,u:'generaciones de viseños',k:'Hasta 1690',p:'Las que ha rastreado en su propia familia Soledad Chico, técnica del archivo, historiadora del arte y viseña.'},
+ {n:2000,u:'habitantes, apenas, en el Viso',k:'Lejos del mar',p:'«Lejos del mar, este pueblo llega a muchísimos puertos», resume la vecina Miguela Megía.'}
+];
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const g=document.getElementById('g');
+g.innerHTML=D.map((d,i)=>`<div class="t c${[0,1,3,2][i%4]}" style="animation-delay:${i*70}ms"><div class="in"><div class="f"><span class="ic">+</span><div class="n" data-v="${d.n}">0</div><div class="u">${d.u}</div></div><div class="b"><div class="k">${d.k}</div><p>${d.p}</p></div></div></div>`).join('');
+g.querySelectorAll('.t').forEach(t=>t.onclick=()=>t.classList.toggle('fl'));
+const nums=[...g.querySelectorAll('.n')],t0=performance.now(),dur=1600;
+(function tick(now){const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);
+ nums.forEach(el=>{const v=+el.dataset.v;el.textContent=v===2088?Math.round(1526+(2088-1526)*e):fmt(Math.round(v*e))});
+ if(p<1)requestAnimationFrame(tick)})(t0);
+function alto(){try{parent.postMessage({tribunaAlto:Math.ceil(document.body.getBoundingClientRect().height)+24,id:'bazancifras'},'*')}catch(e){}}alto();addEventListener('resize',alto);new ResizeObserver(alto).observe(document.body);
+</script>
+</body></html>

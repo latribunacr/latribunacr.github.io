@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Por fuera, discreto. Por dentro, la riqueza: el palacio del Viso</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#1e3550;--az:#46698f;--oro:#e3a52b;--piedra:#e8dcc4;--piedra2:#d8c7a6;--crema:#faf6ee;--terra:#b5543a;--ocre:#d9a441;--mute:#6b7c90}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;color:#1b2b3d;background:#fff;max-width:900px;margin:0 auto;padding:10px}
+.wrap{background:var(--crema);border-radius:16px;overflow:hidden;border:1px solid #ece3d2}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px 6px;flex-wrap:wrap}
+.hd h1{font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1;color:var(--noche)}
+.hd h1 em{font-style:italic;color:var(--terra)}
+.sw{display:flex;background:#fff;border-radius:30px;padding:4px;box-shadow:inset 0 0 0 1.5px var(--noche)}
+.sw button{font:700 13px Inter;border:0;background:none;color:var(--noche);padding:7px 16px;border-radius:30px;cursor:pointer;transition:.3s}
+.sw button.on{background:var(--noche);color:#fff}
+.stage{position:relative;padding:4px 8px 0}
+svg{display:block;width:100%;height:auto}
+#fuera{transition:opacity .8s ease,transform .8s ease;transform-origin:425px 340px}
+.in #fuera{opacity:0;transform:scale(1.04);pointer-events:none}
+#dentro{opacity:0;transition:opacity .8s ease .15s}
+.in #dentro{opacity:1}
+.ghost{fill:none;stroke:var(--noche);stroke-width:1.6;stroke-dasharray:5 5;opacity:.45;transition:.5s}
+.ghost.hi{opacity:1;stroke:var(--terra);stroke-width:2.4}
+.glab{font:600 11px Inter;fill:var(--mute);opacity:0;transition:.5s}
+.glab.hi{opacity:1;fill:var(--terra)}
+.room{stroke:#fff;stroke-width:3;transition:filter .3s,opacity .3s}
+.room.dim{opacity:.55}
+.rl{font:700 11px Inter;fill:#fff;pointer-events:none;letter-spacing:.02em}
+.hs{cursor:pointer}
+.hs circle{fill:var(--oro);stroke:#fff;stroke-width:2.5;transition:.3s}
+.hs text{font:800 12px Inter;fill:var(--noche);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.hs.on circle{fill:var(--noche);r:15}
+.hs.on text{fill:#fff}
+.hs.on .ring{fill:none;stroke:var(--noche);stroke-width:2;animation:p 1.8s infinite}
+@keyframes p{0%{r:14;opacity:.8}100%{r:28;opacity:0}}
+.card{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:14px 18px 6px;min-height:200px}
+.num{font-family:'Cormorant Garamond',serif;font-size:58px;font-weight:700;color:var(--terra);line-height:.9;text-align:center}
+.num small{display:block;font:600 10px Inter;color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin-top:6px}
+.card h2{font-family:'Cormorant Garamond',serif;font-size:25px;color:var(--noche);line-height:1.05;margin-bottom:6px}
+.card p{font-size:15px;line-height:1.5;color:#3a4657}
+.card q{display:block;margin-top:10px;padding:8px 12px;border-left:4px solid var(--oro);background:#fff;font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;color:var(--noche);line-height:1.2;quotes:none}
+.card q cite{display:block;font:600 11px Inter;font-style:normal;color:var(--mute);margin-top:4px}
+.fade{animation:f .45s ease}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.nav{display:flex;gap:8px;padding:8px 18px 16px;align-items:center}
+.nav button{font:700 14px Inter;border:0;border-radius:30px;padding:10px 16px;cursor:pointer;background:var(--noche);color:#fff}
+.nav button.prev{background:#ece3d2;color:var(--noche)}
+.nav .bar{flex:1;height:5px;background:#ece3d2;border-radius:4px;overflow:hidden}
+.nav .bar i{display:block;height:100%;background:var(--oro);transition:width .5s}
+.src{font-size:11px;color:var(--mute);margin-top:8px}
+@media(max-width:560px){.hd h1{font-size:25px}.card{grid-template-columns:46px 1fr;gap:10px}.num{font-size:44px}.card h2{font-size:22px}.card p{font-size:14px}.card q{font-size:18px}}
+</style></head><body>
+<div class="wrap" id="w">
+ <div class="hd"><h1>Por fuera, discreto. <em>Por dentro, la riqueza</em></h1>
+  <div class="sw"><button id="bF" class="on">Fuera</button><button id="bD">Dentro</button></div></div>
+ <div class="stage">
+ <svg viewBox="0 0 850 400" id="svg">
+  <defs>
+   <pattern id="sil" width="26" height="12" patternUnits="userSpaceOnUse"><rect width="26" height="12" fill="#e8dcc4"/><path d="M0 12H26M13 0V6M0 6H26M0 0V6" stroke="#d6c6a6" stroke-width="1"/></pattern>
+   <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe7ef"/><stop offset="1" stop-color="#faf6ee"/></linearGradient>
+  </defs>
+  <rect width="850" height="400" fill="url(#cielo)"/>
+  <rect y="340" width="850" height="60" fill="#e6dccb"/>
+  <line x1="0" y1="340" x2="850" y2="340" stroke="#cbbd9f" stroke-width="2"/>
+  <!-- torres perdidas -->
+  <g id="torres">
+   <path class="ghost" d="M200 112V40H262V112M200 40L231 10L262 40"/>
+   <path class="ghost" d="M588 112V40H650V112M588 40L619 10L650 40"/>
+   <text class="glab" x="425" y="30" text-anchor="middle">Torres perdidas en el terremoto de 1755</text>
+  </g>
+  <!-- DENTRO -->
+  <g id="dentro">
+   <rect x="200" y="112" width="450" height="228" fill="#efe4cf"/>
+   <path d="M196 112L425 84L654 112Z" fill="#9c5a3c"/>
+   <rect class="room" data-s="9" x="200" y="226" width="80" height="114" fill="#46698f"/>
+   <text class="rl" x="240" y="300" text-anchor="middle">ARCHIVO</text>
+   <rect class="room" data-s="2" x="280" y="112" width="60" height="228" fill="#c58a52"/>
+   <path d="M286 334L334 120" stroke="#fff" stroke-width="2" stroke-dasharray="6 5"/>
+   <text class="rl" x="310" y="200" text-anchor="middle" transform="rotate(-77 310 200)">ESCALERA</text>
+   <rect class="room" data-s="5" x="200" y="112" width="80" height="114" fill="#1e3550"/>
+   <text class="rl" x="240" y="174" text-anchor="middle">LEPANTO</text>
+   <g class="room" data-s="1">
+    <rect x="340" y="226" width="170" height="114" fill="#e3a52b"/>
+    <path d="M352 340V268a21 21 0 0 1 42 0V340M404 340V268a21 21 0 0 1 42 0V340M456 340V268a21 21 0 0 1 42 0V340" fill="#f4d48b" stroke="#fff" stroke-width="2"/>
+   </g>
+   <text class="rl" x="425" y="242" text-anchor="middle">PATIO</text>
+   <g class="room" data-s="3">
+    <rect x="340" y="112" width="170" height="114" fill="#d9a441"/>
+    <path d="M352 226V170a21 21 0 0 1 42 0V226M404 226V170a21 21 0 0 1 42 0V226M456 226V170a21 21 0 0 1 42 0V226" fill="#efc77a" stroke="#fff" stroke-width="2"/>
+   </g>
+   <text class="rl" x="425" y="140" text-anchor="middle">GALERÍA</text>
+   <rect class="room" data-s="4" x="510" y="112" width="70" height="114" fill="#b5543a"/>
+   <text class="rl" x="545" y="174" text-anchor="middle">SALÓN</text>
+   <rect class="room" data-s="8" x="580" y="112" width="70" height="114" fill="#7a4a63"/>
+   <text class="rl" x="615" y="168" text-anchor="middle">APO-</text><text class="rl" x="615" y="182" text-anchor="middle">SENTO</text>
+   <rect class="room" data-s="6" x="510" y="226" width="70" height="114" fill="#2f5e5a"/>
+   <text class="rl" x="545" y="300" text-anchor="middle">COMEDOR</text>
+   <g class="room" data-s="7"><rect x="580" y="226" width="70" height="114" fill="#5b3a2e"/><path d="M615 244V272M603 254H627" stroke="#f4d48b" stroke-width="4" stroke-linecap="round"/></g>
+   <text class="rl" x="615" y="297" text-anchor="middle">CAPILLA</text>
+  </g>
+  <!-- FUERA -->
+  <g id="fuera">
+   <rect x="200" y="112" width="450" height="228" fill="url(#sil)"/>
+   <path d="M196 112L425 88L654 112Z" fill="#a8664a"/>
+   <rect x="196" y="108" width="458" height="8" fill="#cdb995"/>
+   <g fill="#5d6b7a">
+    <rect x="232" y="150" width="22" height="34" rx="2"/><rect x="292" y="150" width="22" height="34" rx="2"/><rect x="352" y="150" width="22" height="34" rx="2"/><rect x="476" y="150" width="22" height="34" rx="2"/><rect x="536" y="150" width="22" height="34" rx="2"/><rect x="596" y="150" width="22" height="34" rx="2"/>
+    <rect x="236" y="262" width="16" height="26" rx="2"/><rect x="296" y="262" width="16" height="26" rx="2"/><rect x="540" y="262" width="16" height="26" rx="2"/><rect x="600" y="262" width="16" height="26" rx="2"/>
+   </g>
+   <rect x="392" y="134" width="66" height="62" fill="#d8c7a6" stroke="#b9a37b" stroke-width="2"/>
+   <path d="M412 196V160a13 13 0 0 1 26 0V196" fill="#5d6b7a"/>
+   <rect x="380" y="226" width="90" height="114" fill="#d8c7a6" stroke="#b9a37b" stroke-width="2"/>
+   <path d="M398 340V280a27 27 0 0 1 54 0V340" fill="#3e3127"/>
+   <path d="M386 226V340M464 226V340" stroke="#b9a37b" stroke-width="5"/>
+   <!-- estatua -->
+   <g transform="translate(110 0)"><rect x="-22" y="300" width="44" height="40" fill="#cdb995"/><rect x="-14" y="290" width="28" height="12" fill="#b9a37b"/><circle cx="0" cy="238" r="9" fill="#55606d"/><path d="M-11 290L-8 250H8L11 290Z" fill="#55606d"/><path d="M8 256L22 240" stroke="#55606d" stroke-width="5" stroke-linecap="round"/></g>
+   <text x="110" y="364" text-anchor="middle" font="600 12px Inter" style="font:600 12px Inter;fill:#7d6f58">Plaza del Pradillo</text>
+  </g>
+  <g id="hs"></g>
+ </svg>
+ </div>
+ <div class="card" id="c"></div>
+ <div class="nav"><button class="prev" id="pv">Anterior</button><div class="bar"><i id="pb"></i></div><button id="nx">Siguiente</button></div>
+</div>
+<div class="src">La Tribuna de Ciudad Real. Fuentes: Museo Naval del Viso del Marqués, Guillermo Nicieza.</div>
+<script>
+const S=[
+ {v:'f',x:110,y:222,t:'La plaza del Pradillo',p:'Una estatua del marino preside la plaza. Durante años, los vecinos se acercaban hasta aquí solo para ver el cambio de guardia de los militares ante la puerta del palacio.',q:['El barco lo tenemos atracado ahí','Andrés Pisa, guía del palacio']},
+ {v:'f',x:425,y:300,t:'Una fachada sobria',p:'La obra se levantó entre 1564 y 1586. Desde fuera nada hace intuir lo que guarda: según Nicieza, Bazán quiso un lugar apartado de la corte donde la magnificencia de su casa no despertase recelos.',q:['Si lo ves por fuera, ves que es un palacio muy discreto. Por dentro es donde está la riqueza','Guillermo Nicieza, historiador naval']},
+ {v:'d',x:425,y:296,s:1,t:'El patio',p:'Artistas italianos como Giovanni Battista y Esteban Peroli o Cesare de Bellis decoraron el edificio, pero en su construcción trabajaron canteros y artesanos de Almagro, Valdepeñas y Ciudad Real.',q:['No es un palacio italiano, es un palacio español, un palacio perfectamente castellano','Guillermo Nicieza']},
+ {v:'d',x:310,y:262,s:2,t:'La escalera monumental',p:'Las pinturas murales reúnen a los dioses de la mitología clásica con los miembros del linaje de los Bazán, y recrean ciudades del Mediterráneo.'},
+ {v:'d',x:425,y:196,s:3,t:'La galería superior',p:'Junto a la pintura que representa Túnez sigue legible el testimonio de alguien que sintió el terremoto de Lisboa del 1 de noviembre de 1755. Aquel seísmo se llevó las cuatro torres de las esquinas y la cubierta del salón de honor.',q:['El año de 1755 tembló la tierra mientras en misa mayor','Inscripción en la galería'],torres:1},
+ {v:'d',x:545,y:200,s:4,t:'El salón de honor',p:'Las escenas navales llevan inscripciones con lugares, contendientes y circunstancias de cada batalla. Nicieza y la historiadora María Fidalgo creen que pudo inspirarlas el poeta Cristóbal Mosquera de Figueroa, auditor de la armada de Bazán.',q:['Una autobiografía pictórica heroica','Guillermo Nicieza']},
+ {v:'d',x:240,y:200,s:5,t:'La sala de Lepanto',p:'Modelos navales, armas, retratos y pinturas explican la batalla de 1571, en la que fue decisiva la escuadra de reserva que mandaba Bazán. Pronto sumará una pieza nueva.'},
+ {v:'d',x:545,y:322,s:6,t:'El comedor',p:'Aquí espera, aún sin presentar, una réplica del Santo Cristo de Lepanto de la catedral de Barcelona, hecha en resina y madera en los años setenta. Su cesión se firmó el 15 de octubre y se descubrirá estos días por el quinto centenario.'},
+ {v:'d',x:615,y:322,s:7,t:'La capilla',p:'En ella reposan los restos mortales del marqués. Otro grafito, escrito en francés, recuerda el paso de las tropas napoleónicas por el palacio durante la guerra de la Independencia.'},
+ {v:'d',x:615,y:200,s:8,t:'Un aposento sobre la capilla',p:'Es la habitación del subteniente José Ginés Seco Pérez, recién llegado para seis u ocho meses. Lo primero que ha descubierto de su destino es el frío de las noches manchegas de diciembre.',q:['Las condiciones del palacio son las que son y hay que adaptarse','José Ginés Seco Pérez, subteniente de la Armada']},
+ {v:'d',x:240,y:322,s:9,t:'El archivo',p:'Es la sede Álvaro de Bazán del Archivo Histórico de la Armada, con expedientes y hojas de servicio de miles de marinos desde finales del siglo XVIII. Lo más consultado son las genealogías, al calor de la ley de nietos.'}
+];
+let i=0;const w=document.getElementById('w');
+const hs=document.getElementById('hs');
+const M=innerWidth<560;if(M)document.getElementById('svg').setAttribute('viewBox','72 0 598 372');
+hs.innerHTML=S.map((s,n)=>`<g class="hs" data-n="${n}" data-v="${s.v}" transform="translate(${s.x} ${s.y}) scale(${M?1.3:1})"><circle class="ring" r="14"/><circle r="12"/><text>${n+1}</text></g>`).join('');
+hs.querySelectorAll('.hs').forEach(e=>e.onclick=()=>go(+e.dataset.n));
+document.querySelectorAll('#dentro .room').forEach(r=>r.style.cursor='pointer');
+document.querySelectorAll('#dentro .room').forEach(r=>r.onclick=()=>{const k=S.findIndex(s=>s.s==r.dataset.s);if(k>=0)go(k)});
+function view(v){w.classList.toggle('in',v==='d');document.getElementById('bF').classList.toggle('on',v==='f');document.getElementById('bD').classList.toggle('on',v==='d');
+ hs.querySelectorAll('.hs').forEach(e=>e.style.display=e.dataset.v===v?'':'none')}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));const s=S[i];view(s.v);
+ hs.querySelectorAll('.hs').forEach(e=>e.classList.toggle('on',+e.dataset.n===i));
+ document.querySelectorAll('#dentro .room').forEach(r=>r.classList.toggle('dim',s.v==='d'&&r.dataset.s!=s.s));
+ document.querySelectorAll('.ghost,.glab').forEach(e=>e.classList.toggle('hi',!!s.torres));
+ document.getElementById('c').innerHTML=`<div class="num fade">${i+1}<small>de ${S.length}</small></div><div class="fade"><h2>${s.t}</h2><p>${s.p}</p>${s.q?`<q>«${s.q[0]}»<cite>${s.q[1]}</cite></q>`:''}</div>`;
+ document.getElementById('pb').style.width=((i+1)/S.length*100)+'%';
+ document.getElementById('pv').style.visibility=i?'visible':'hidden';
+ document.getElementById('nx').textContent=i===S.length-1?'Volver a empezar':'Siguiente';
+}
+document.getElementById('pv').onclick=()=>go(i-1);
+document.getElementById('nx').onclick=()=>go(i===S.length-1?0:i+1);
+document.getElementById('bF').onclick=()=>go(0);
+document.getElementById('bD').onclick=()=>go(2);
+go(0);
+function alto(){try{parent.postMessage({tribunaAlto:Math.ceil(document.body.getBoundingClientRect().height)+24,id:'bazanpalacio'},'*')}catch(e){}}alto();addEventListener('resize',alto);new ResizeObserver(alto).observe(document.body);
+</script>
+</body></html>

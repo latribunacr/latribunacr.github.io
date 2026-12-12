@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Del Viso a medio mundo: las campañas de Álvaro de Bazán</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#1e3550;--az:#46698f;--oro:#e3a52b;--crema:#f4ecdc;--tierra:#e9dcc2;--mute:#6b7c90;--mar:#203a58}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;color:#1b2b3d;background:#fff;max-width:900px;margin:0 auto;padding:10px}
+.wrap{background:var(--noche);border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(30,53,80,.18)}
+.hd{padding:16px 18px 10px;color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.hd h1{font-family:Fraunces,serif;font-weight:800;font-size:26px;line-height:1.05}
+.hd h1 span{color:var(--oro)}
+.hd .k{font-size:12px;color:#b9c9dc;text-align:right}
+.hd .k b{display:block;font-family:Fraunces,serif;font-size:30px;color:#fff;line-height:1}
+#map{position:relative;width:100%;background:var(--mar)}
+#map svg{display:block;width:100%}
+.land{fill:var(--tierra);stroke:#cdbb98;stroke-width:.5}
+.grat{fill:none;stroke:#2f5075;stroke-width:.6}
+.arc{fill:none;stroke:var(--oro);stroke-width:2;stroke-linecap:round;opacity:.28}
+.arc.on{opacity:1;stroke-width:3}
+.pt{fill:#fff;stroke:var(--noche);stroke-width:1.6;cursor:pointer;transition:r .3s}
+.pt.on{fill:var(--oro)}
+.viso{fill:#c0392b;stroke:#fff;stroke-width:2}
+.pulse{fill:none;stroke:#c0392b;stroke-width:2;animation:p 2s infinite}
+@keyframes p{0%{r:6;opacity:1}100%{r:22;opacity:0}}
+.lb{font:700 12px Inter;fill:var(--noche);paint-order:stroke;stroke:var(--tierra);stroke-width:3px;pointer-events:none}
+.lb.sea{fill:#fff;stroke:var(--mar)}
+.ship{font-size:18px}
+.card{background:#fff;margin:0;padding:16px 18px 14px;min-height:190px;position:relative}
+.top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.yr{font-family:Fraunces,serif;font-weight:800;font-size:40px;color:var(--noche);line-height:1}
+.pl{font-weight:700;color:var(--az);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.card h2{font-family:Fraunces,serif;font-size:20px;color:var(--noche);margin:8px 0 6px;line-height:1.15}
+.card p{font-size:15px;line-height:1.5;color:#334356}
+.dist{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:var(--crema);border-radius:30px;padding:5px 12px 5px 6px;font-size:13px;color:var(--noche);font-weight:600}
+.dist i{width:22px;height:22px;border-radius:50%;background:var(--oro);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px}
+.nav{display:flex;align-items:center;gap:10px;padding:10px 18px 16px;background:#fff;border-top:1px solid #eef1f5}
+.nav button{font:700 14px Inter;border:0;border-radius:30px;padding:10px 16px;cursor:pointer;background:var(--noche);color:#fff;transition:.2s}
+.nav button:disabled{opacity:.25;cursor:default}
+.nav button.prev{background:#e8eef5;color:var(--noche)}
+.dots{flex:1;display:flex;justify-content:center;gap:5px;flex-wrap:wrap}
+.dots span{width:9px;height:9px;border-radius:50%;background:#d6dee8;cursor:pointer;transition:.25s}
+.dots span.on{background:var(--oro);width:22px;border-radius:6px}
+.fade{animation:f .45s ease}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.src{font-size:11px;color:var(--mute);margin-top:8px}
+@media(max-width:560px){.hd h1{font-size:21px}.hd .k{text-align:left}.yr{font-size:32px}.card h2{font-size:18px}.card p{font-size:14px}.nav button{padding:9px 13px;font-size:13px}.lb{font-size:10.5px}}
+</style></head><body>
+<div class="wrap">
+ <div class="hd"><h1>Del Viso a <span>medio mundo</span></h1><div class="k"><b id="kmax">0</b>kilómetros separan el palacio de su campaña más lejana</div></div>
+ <div id="map"></div>
+ <div class="card"><div id="c"></div></div>
+ <div class="nav"><button class="prev" id="pv">Anterior</button><div class="dots" id="dots"></div><button id="nx">Siguiente</button></div>
+</div>
+<div class="src">La Tribuna de Ciudad Real. Fuentes: Guillermo Nicieza, «Álvaro de Bazán. El invicto» (Desperta Ferro) y Museo Naval.</div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script>
+const VISO=[-3.563,38.523];
+const S=[
+ {y:'',pl:'Viso del Marqués',t:'Un almirante con casa tierra adentro',p:'El marino más ilustre de la Armada levantó su palacio en un pueblo manchego, lejos de cualquier puerto. Desde allí, sus campañas se extienden por el Mediterráneo y el Atlántico.',c:null,lab:'Viso del Marqués'},
+ {y:'1526',pl:'Granada',t:'Nace el futuro marqués',p:'Viene al mundo el 12 de diciembre, hijo de otro Álvaro de Bazán, capitán general de las galeras, a cuyas órdenes aprenderá el oficio.',c:[-3.599,37.177],lab:'Granada'},
+ {y:'1544',pl:'Ría de Muros, Galicia',t:'Su bautismo de fuego',p:'Todavía muy joven, conoce el combate junto a su padre frente a la armada francesa en la costa gallega.',c:[-9.06,42.77],lab:'Muros'},
+ {y:'1550s',pl:'Golfo de Cádiz',t:'Guardián de la Carrera de Indias',p:'Protege las flotas que llegan de América, de las que sale buena parte del dinero con el que la Corona paga sus guerras en Europa. «La logística no gana batallas, pero gana guerras», resume Nicieza.',c:[-6.6,36.4],lab:'Carrera de Indias',sea:1},
+ {y:'1564',pl:'Peñón de Vélez de la Gomera',t:'La toma del peñón',p:'Participa en la conquista de esta plaza en la costa del norte de África, base de corsarios que hostigaban el litoral.',c:[-4.30,35.17],lab:'Vélez de la Gomera'},
+ {y:'1565',pl:'Malta',t:'El socorro de la isla',p:'Acude en auxilio de Malta, cercada por los otomanos, una de las operaciones que le dan fama en el Mediterráneo.',c:[14.51,35.90],lab:'Malta'},
+ {y:'1571',pl:'Lepanto',t:'La reserva que decide la batalla',p:'Al frente de la escuadra de reserva, su intervención resulta decisiva en el gran choque naval contra la flota otomana.',c:[21.1,38.3],lab:'Lepanto',sea:1,end:1},
+ {y:'1574',pl:'Túnez',t:'Las joyas de su esposa',p:'Con los otomanos sobre Túnez, pide a su mujer que venda sus joyas para pagar el socorro de su bolsillo: unos 85.000 ducados. Felipe II acaba desistiendo de la empresa.',c:[10.18,36.80],lab:'Túnez'},
+ {y:'1580',pl:'Lisboa',t:'La campaña de Portugal',p:'Manda la armada en la campaña que incorpora Portugal a la Monarquía Hispánica.',c:[-9.14,38.71],lab:'Lisboa'},
+ {y:'1582',pl:'Isla de San Miguel, Azores',t:'Victoria en mar abierto',p:'Derrota a la flota francesa en aguas de las Azores, en una de las primeras grandes batallas de galeones del Atlántico.',c:[-25.6,37.6],lab:'San Miguel',sea:1},
+ {y:'1583',pl:'Isla Terceira, Azores',t:'Un desembarco que mira al futuro',p:'Conquista la isla con una operación anfibia. Algunos de sus principios, según Nicieza, pueden rastrearse en el desembarco de Normandía casi cuatro siglos después.',c:[-27.2,38.72],lab:'Terceira'},
+ {y:'1588',pl:'Lisboa',t:'Muere sin zarpar hacia Inglaterra',p:'Fallece el 9 de febrero, a los 61 años, mientras preparaba la Gran Armada. El mando pasa al duque de Medina Sidonia. Sus restos reposan hoy en la capilla del palacio del Viso.',c:[-9.14,38.71],lab:'Lisboa'}
+];
+function hav(a,b){const R=6371,r=Math.PI/180,dl=(b[1]-a[1])*r,dn=(b[0]-a[0])*r,x=Math.sin(dl/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+function hum(k){const n=k<1000?Math.round(k/10)*10:Math.round(k/50)*50;return 'A unos '+fmt(n)+' km del Viso, en línea recta'}
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+let i=0,svg,g,proj,path,W,H,world,arcs,pts;
+const mapEl=document.getElementById('map');
+function build(){
+ mapEl.innerHTML='';W=mapEl.clientWidth;H=Math.max(300,Math.round(W*(W<560?0.72:0.55)));
+ proj=d3.geoMercator().fitExtent([[10,10],[W-10,H-10]],{type:'MultiPoint',coordinates:[[-29.5,44],[24.5,34.2]]});
+ path=d3.geoPath(proj);
+ svg=d3.select(mapEl).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H);
+ g=svg.append('g');
+ g.append('path').datum(d3.geoGraticule().step([5,5])()).attr('class','grat').attr('d',path);
+ g.append('path').datum(world).attr('class','land').attr('d',path);
+ const ag=g.append('g'),pg=g.append('g'),lg=g.append('g');
+ arcs=S.map((s,k)=>s.c?ag.append('path').attr('class','arc').attr('d',path({type:'LineString',coordinates:[VISO,s.c]})):null);
+ pts=S.map((s,k)=>{if(!s.c)return null;const [x,y]=proj(s.c);return pg.append('circle').attr('class','pt').attr('cx',x).attr('cy',y).attr('r',5).on('click',()=>go(k))});
+ S.forEach((s,k)=>{if(!s.c)return;const [x,y]=proj(s.c);s.lb=lg.append('text').attr('class','lb'+(s.sea?' sea':'')).attr('text-anchor',s.end?'end':'start').attr('x',x+8).attr('y',y-8).text(s.lab).style('opacity',0)});
+ const [vx,vy]=proj(VISO);
+ pg.append('circle').attr('class','pulse').attr('cx',vx).attr('cy',vy);
+ pg.append('circle').attr('class','viso').attr('cx',vx).attr('cy',vy).attr('r',6);
+ S[0].lb=lg.append('text').attr('class','lb').attr('x',vx+9).attr('y',vy-10).text('Viso del Marqués');
+ render(false);
+}
+function zoomTo(s,anim){
+ let pts2=[VISO];if(s.c)pts2.push(s.c);
+ let k=1,tx=0,ty=0;
+ if(s.c){const P=pts2.map(p=>proj(p)),x0=d3.min(P,d=>d[0]),x1=d3.max(P,d=>d[0]),y0=d3.min(P,d=>d[1]),y1=d3.max(P,d=>d[1]);
+  const pad=W<560?60:110;k=Math.min(4,Math.max(1,Math.min(W/(x1-x0+pad*2),H/(y1-y0+pad*2))));
+  tx=W/2-k*(x0+x1)/2;ty=H/2-k*(y0+y1)/2;
+  tx=Math.min(0,Math.max(W-W*k,tx));ty=Math.min(0,Math.max(H-H*k,ty));}
+ const t=`translate(${tx},${ty}) scale(${k})`;
+ (anim?g.transition().duration(1100).ease(d3.easeCubicInOut):g).attr('transform',t);
+ g.selectAll('.pt').attr('r',5/k).attr('stroke-width',1.6/k);
+ g.selectAll('.viso').attr('r',6/k).attr('stroke-width',2/k);
+ g.selectAll('.arc').style('stroke-width',null);
+ g.selectAll('.lb').style('font-size',(W<560?10.5:12)/k+'px').style('stroke-width',3/k+'px');
+ S.forEach(q=>{if(q.c&&q.lb){const [x,y]=proj(q.c);q.lb.attr('x',x+(q.end?-8:8)/k).attr('y',y-8/k)}});
+ arcs.forEach(a=>a&&a.attr('stroke-width',2/k));
+ return k;
+}
+function render(anim){
+ const s=S[i];
+ const k=zoomTo(s,anim);
+ arcs.forEach((a,n)=>{if(!a)return;a.classed('on',n===i).style('stroke-width',(n===i?3:2)/k+'px').style('opacity',i===0?.75:null)});
+ if(arcs[i]){const a=arcs[i].node(),L=a.getTotalLength();arcs[i].attr('stroke-dasharray',L).attr('stroke-dashoffset',L).transition().delay(anim?500:0).duration(900).attr('stroke-dashoffset',0)}
+ pts.forEach((p,n)=>p&&p.classed('on',n===i||i===0));
+ S.forEach((q,n)=>q.lb&&q.lb.style('opacity',(i===0?(W<560?n===0:n!==11):(n===i||n===0))?1:0));
+ const d=s.c?hav(VISO,s.c):0;
+ document.getElementById('c').innerHTML=`<div class="fade"><div class="top">${s.y?`<div class="yr">${s.y}</div>`:''}<div class="pl">${s.pl}</div></div><h2>${s.t}</h2><p>${s.p}</p>${s.c?`<div class="dist"><i>⚓</i>${hum(d)}</div>`:''}</div>`;
+ document.getElementById('pv').disabled=i===0;
+ const nx=document.getElementById('nx');nx.textContent=i===0?'Empezar':(i===S.length-1?'Volver al inicio':'Siguiente');
+ document.querySelectorAll('.dots span').forEach((e,n)=>e.classList.toggle('on',n===i));
+}
+function go(n){i=(n+S.length)%S.length;render(true)}
+document.getElementById('pv').onclick=()=>go(i-1);
+document.getElementById('nx').onclick=()=>go(i===S.length-1?0:i+1);
+document.getElementById('dots').innerHTML=S.map(()=>'<span></span>').join('');
+document.querySelectorAll('.dots span').forEach((e,n)=>e.onclick=()=>go(n));
+const kmax=d3.max(S.filter(s=>s.c),s=>hav(VISO,s.c));
+d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/land-50m.json').then(t=>{world=topojson.feature(t,t.objects.land);build();
+ d3.select('#kmax').transition().duration(1600).tween('t',function(){const f=d3.interpolate(0,Math.round(kmax/50)*50);return x=>this.textContent=fmt(Math.round(f(x)/10)*10)});
+});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(world&&Math.abs(mapEl.clientWidth-W)>20)build()},200)});
+function alto(){try{parent.postMessage({tribunaAlto:Math.ceil(document.body.getBoundingClientRect().height)+24,id:'bazanmapa'},'*')}catch(e){}}alto();addEventListener('resize',alto);new ResizeObserver(alto).observe(document.body);
+</script>
+</body></html>

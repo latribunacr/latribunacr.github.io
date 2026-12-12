@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>De 1526 a 2088: Álvaro de Bazán y el Viso del Marqués</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#1e3550;--az:#46698f;--oro:#e3a52b;--terra:#b5543a;--mute:#6b7c90;--linea:#dde4ec;--gris:#f0f3f7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;color:#1b2b3d;background:#fff;max-width:880px;margin:0 auto;padding:10px}
+.hd{background:var(--noche);color:#fff;border-radius:16px 16px 0 0;padding:18px 18px 14px}
+.hd h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:34px;line-height:1}
+.hd h1 span{color:var(--oro)}
+.strip{position:relative;height:64px;margin:16px 4px 0}
+.strip .ax{position:absolute;left:0;right:0;top:26px;height:2px;background:#46698f}
+.strip .tk{position:absolute;top:34px;font-size:10.5px;color:#b9c9dc;transform:translateX(-50%)}
+.strip .d{position:absolute;top:20px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--noche);cursor:pointer;transition:transform .25s}
+.strip .d:hover,.strip .d.on{transform:scale(1.5)}
+.strip .hoy{position:absolute;top:0;bottom:6px;width:2px;background:#fff}
+.strip .hoy b{position:absolute;top:-2px;left:6px;font-size:10.5px;white-space:nowrap;color:#fff}
+.strip .fut{position:absolute;top:26px;height:2px;background:repeating-linear-gradient(90deg,#fff 0 4px,transparent 4px 8px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:14px 4px 4px}
+.chips button{font:700 13px Inter;border-radius:30px;padding:7px 14px 7px 10px;cursor:pointer;background:#fff;border:1.5px solid var(--linea);color:var(--noche);display:flex;align-items:center;gap:7px;transition:.2s}
+.chips button i{width:12px;height:12px;border-radius:50%}
+.chips button.off{opacity:.4}
+.list{position:relative;padding:10px 0 4px}
+.list:before{content:'';position:absolute;left:92px;top:0;bottom:0;width:2px;background:var(--linea)}
+.it{display:grid;grid-template-columns:78px 30px 1fr;align-items:start;padding:9px 0;opacity:0;transform:translateY(8px);animation:in .5s forwards;transition:background .3s;border-radius:10px}
+.it.hide{display:none}
+.it.flash{background:#fff7e6}
+@keyframes in{to{opacity:1;transform:none}}
+.yr{font-family:'DM Serif Display',serif;font-size:26px;color:var(--noche);text-align:right;line-height:1;padding-top:2px}
+.yr small{display:block;font:600 10px Inter;color:var(--mute);margin-top:2px}
+.dot{width:16px;height:16px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px currentColor;background:currentColor;margin:6px auto 0;position:relative;z-index:1}
+.tx h3{font-size:16px;color:var(--noche);line-height:1.25}
+.tx p{font-size:14px;line-height:1.45;color:#46546a;margin-top:3px}
+.tag{display:inline-block;font:700 10px Inter;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.fut .yr{color:var(--az)}
+.src{font-size:11px;color:var(--mute);margin-top:6px}
+@media(max-width:560px){.hd h1{font-size:27px}.list:before{left:72px}.it{grid-template-columns:60px 26px 1fr}.yr{font-size:21px}.tx h3{font-size:15px}.tx p{font-size:13.5px}.strip .tk.o{display:none}}
+</style></head><body>
+<div class="hd"><h1>De <span>1526</span> a <span>2088</span></h1>
+ <div class="strip" id="strip"></div></div>
+<div class="chips" id="chips"></div>
+<div class="list" id="list"></div>
+<div class="src">La Tribuna de Ciudad Real. Fuentes: Museo Naval, Archivo Histórico de la Armada, Guillermo Nicieza y Real Decreto 33/2023.</div>
+<script>
+const C={v:{n:'El marino',c:'#e3a52b'},p:{n:'El palacio',c:'#b5543a'},a:{n:'La Armada en el Viso',c:'#46698f'}};
+const E=[
+ {y:1526,k:'v',t:'Nace en Granada',p:'El 12 de diciembre viene al mundo Álvaro de Bazán y Guzmán, hijo de otro marino del mismo nombre.'},
+ {y:1539,k:'p',t:'Su padre compra el señorío',p:'Álvaro de Bazán el Viejo adquiere a la Corona la jurisdicción del Viso y de Santa Cruz de Mudela.'},
+ {y:1544,k:'v',t:'Combate en la ría de Muros',p:'Todavía muy joven, se estrena junto a su padre frente a la armada francesa.'},
+ {y:1564,k:'v',t:'Toma del peñón de Vélez de la Gomera',p:'Una plaza clave frente a la costa del norte de África.'},
+ {y:1564,k:'p',t:'Empiezan las obras del palacio',p:'Artistas italianos y canteros de Almagro, Valdepeñas o Ciudad Real trabajarán en él durante más de dos décadas.'},
+ {y:1565,k:'v',t:'Socorro de Malta',p:'Acude en auxilio de la isla, cercada por los otomanos.'},
+ {y:1569,k:'v',t:'Primer marqués de Santa Cruz',p:'El título toma el nombre de Santa Cruz de Mudela, en su señorío manchego.'},
+ {y:1571,k:'v',t:'Lepanto',p:'Su escuadra de reserva resulta decisiva en la gran batalla contra la flota otomana.'},
+ {y:1574,k:'v',t:'Las joyas para Túnez',p:'Compromete unos 85.000 ducados de su bolsillo para socorrer la plaza. Felipe II desiste de la empresa.'},
+ {y:1583,k:'v',t:'Conquista de la isla Terceira',p:'Un desembarco en las Azores cuyos principios, según Nicieza, llegan hasta Normandía.'},
+ {y:1586,k:'p',t:'Termina la obra',p:'Veintidós años después de empezarla, la casa queda convertida en una autobiografía pintada de sus victorias.'},
+ {y:1588,k:'v',t:'Muere en Lisboa',p:'El 9 de febrero, a los 61 años, cuando preparaba la Gran Armada contra Inglaterra.'},
+ {y:1755,k:'p',t:'El terremoto de Lisboa',p:'El 1 de noviembre el palacio pierde sus cuatro torres y la cubierta del salón de honor. Una inscripción en la galería lo recuerda.'},
+ {y:1808,y2:'a 1814',k:'p',t:'Paso de las tropas de Napoleón',p:'Un grafito en francés, en la capilla, deja constancia de la guerra de la Independencia.'},
+ {y:1949,k:'a',t:'Alquilado por una peseta',p:'Los descendientes del marqués ceden el palacio a la Armada por una peseta al año.'},
+ {y:2023,k:'a',t:'Un solo archivo con dos sedes',p:'Nace el Archivo Histórico de la Armada, con sede en el Viso y en Madrid. La cesión del palacio se amplía hasta 2088.'},
+ {y:2026,k:'a',t:'Quinto centenario',p:'El palacio espera superar las 20.000 visitas en el año y suma una réplica del Cristo de Lepanto que está a punto de presentarse.'},
+ {y:2088,k:'a',t:'Fin del acuerdo vigente',p:'Hasta entonces seguirá la Armada al frente de este barco atracado en La Mancha.',fut:1}
+];
+const Y0=1500,Y1=2100,pos=y=>((y-Y0)/(Y1-Y0)*100)+'%';
+const st=document.getElementById('strip');
+let h='<div class="ax"></div><div class="fut" style="left:'+pos(2026)+';right:'+(100-parseFloat(pos(2088)))+'%"></div>';
+[1500,1600,1700,1800,1900,2000,2100].forEach((y,n)=>h+=`<div class="tk ${n%2?'o':''}" style="left:${pos(y)}">${y}</div>`);
+h+=`<div class="hoy" style="left:${pos(2026)}"><b>Hoy</b></div>`;
+E.forEach((e,n)=>h+=`<div class="d" data-n="${n}" title="${e.y}" style="left:${pos(e.y)};background:${C[e.k].c}"></div>`);
+st.innerHTML=h;
+const ch=document.getElementById('chips'),on={v:1,p:1,a:1};
+ch.innerHTML=Object.entries(C).map(([k,c])=>`<button data-k="${k}"><i style="background:${c.c}"></i>${c.n}</button>`).join('');
+const L=document.getElementById('list');
+L.innerHTML=E.map((e,n)=>`<div class="it ${e.fut?'fut':''}" id="e${n}" data-k="${e.k}" style="animation-delay:${n*60}ms"><div class="yr">${e.y}${e.y2?`<small>${e.y2}</small>`:''}</div><div class="dot" style="color:${C[e.k].c}"></div><div class="tx"><span class="tag" style="color:${C[e.k].c==='#e3a52b'?'#b07d12':C[e.k].c}">${C[e.k].n}</span><h3>${e.t}</h3><p>${e.p}</p></div></div>`).join('');
+function apply(){document.querySelectorAll('.it').forEach(e=>e.classList.toggle('hide',!on[e.dataset.k]));
+ document.querySelectorAll('.strip .d').forEach(d=>d.style.opacity=on[E[d.dataset.n].k]?1:.15);
+ ch.querySelectorAll('button').forEach(b=>b.classList.toggle('off',!on[b.dataset.k]))}
+ch.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;const all=Object.values(on).every(Boolean);
+ if(all){for(const q in on)on[q]=q===k?1:0}else{on[k]=on[k]?0:1;if(!Object.values(on).some(Boolean))for(const q in on)on[q]=1}apply()});
+st.querySelectorAll('.d').forEach(d=>d.onclick=()=>{const n=+d.dataset.n,e=E[n];if(!on[e.k]){on[e.k]=1;apply()}
+ const el=document.getElementById('e'+n);el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)});
+apply();
+function alto(){try{parent.postMessage({tribunaAlto:Math.ceil(document.body.getBoundingClientRect().height)+24,id:'bazancronologia'},'*')}catch(e){}}alto();addEventListener('resize',alto);new ResizeObserver(alto).observe(document.body);
+</script>
+</body></html>
