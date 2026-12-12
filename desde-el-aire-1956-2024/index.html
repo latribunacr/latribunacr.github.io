@@ -29,6 +29,20 @@ html,body{background:#fff;color:var(--texto);font-family:Archivo,system-ui,sans-
 .lugar:hover{border-color:var(--azul);color:var(--azul)}
 .lugar.on{background:var(--tinta);border-color:var(--tinta);color:#fff}
 
+
+/* Buscador */
+.busca{position:relative;margin-bottom:10px}
+.busca input{width:100%;border:1.5px solid var(--linea);border-radius:12px;padding:12px 14px 12px 42px;font:500 15px/1.2 Archivo,sans-serif;color:var(--tinta);background:#fff;outline:none;transition:.15s}
+.busca input:focus{border-color:var(--azul);box-shadow:0 0 0 4px rgba(0,113,155,.12)}
+.busca svg{position:absolute;left:14px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--navy);pointer-events:none}
+.res{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:1000;background:#fff;border:1.5px solid var(--linea);border-radius:12px;box-shadow:0 14px 30px -12px rgba(12,31,51,.35);overflow:hidden;display:none;max-height:320px;overflow-y:auto}
+.res.si{display:block}
+.res button{display:block;width:100%;text-align:left;border:none;background:#fff;padding:10px 14px;font:600 14px/1.25 Archivo,sans-serif;color:var(--tinta);cursor:pointer;border-bottom:1px solid #eef3f7}
+.res button small{display:block;font-weight:500;font-size:12px;color:#6b7f90;margin-top:2px}
+.res button:hover,.res button.act{background:var(--claro)}
+.res .nada{padding:12px 14px;font:500 13px Archivo,sans-serif;color:#6b7f90}
+.pin{width:18px;height:18px;border-radius:50%;background:#e8b04a;border:3px solid #fff;box-shadow:0 0 0 2px rgba(12,31,51,.5),0 3px 10px rgba(0,0,0,.5)}
+
 /* Mapa */
 .marco{position:relative;border-radius:14px;overflow:hidden;background:#1b2a38;box-shadow:0 10px 30px -14px rgba(12,31,51,.55);height:min(68vh,620px);min-height:400px}
 #mapa{position:absolute;inset:0;background:#1b2a38}
@@ -84,6 +98,12 @@ html,body{background:#fff;color:var(--texto);font-family:Archivo,system-ui,sans-
   <div class="cab">
     <h1>La provincia, <em>desde el aire</em></h1>
     <div class="anos"><span id="cabIzq">1956</span><b>VS</b><span id="cabDer">2024</span></div>
+  </div>
+
+  <div class="busca">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" type="search" autocomplete="off" placeholder="Busca tu pueblo o tu calle" aria-label="Busca un pueblo o una calle de la provincia">
+    <div class="res" id="res" role="listbox"></div>
   </div>
 
   <div class="lugares" id="lugares" role="tablist" aria-label="Lugares"></div>
@@ -235,6 +255,72 @@ contL.addEventListener("click",function(e){
   [].forEach.call(contL.children,function(x){x.classList.toggle("on",x===b)});
   var l=LUGARES[+b.dataset.i]; map.flyTo(l.c,l.z,{duration:1.2});
 });
+
+
+/* Buscador (CartoCiudad, IGN) */
+var GEO="https://www.cartociudad.es/geocoder/api/geocoder/";
+var q=document.getElementById("q"), res=document.getElementById("res"), cands=[], act=-1, temp=null, nPet=0, pin=null;
+function jsonp(url,cb){
+  var nombre="_cc"+(++nPet)+"_"+Date.now(), sc=document.createElement("script"), hecho=false;
+  window[nombre]=function(d){hecho=true;cb(d);limpia()};
+  function limpia(){try{delete window[nombre]}catch(e){window[nombre]=undefined}if(sc.parentNode)sc.parentNode.removeChild(sc)}
+  sc.onerror=function(){if(!hecho){cb(null);limpia()}};
+  sc.src=url+(url.indexOf("?")<0?"?":"&")+"callback="+nombre;
+  document.head.appendChild(sc);
+}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var TIPOS={poblacion:"Población",Municipio:"Municipio",callejero:"Calle",portal:"Dirección",carretera:"Carretera",toponimo:"Lugar",ngbe:"Lugar"};
+function muestra(){
+  if(!cands.length){res.innerHTML='<div class="nada">Sin resultados en la provincia de Ciudad Real</div>';res.classList.add("si");return}
+  res.innerHTML=cands.map(function(c,i){
+    var t=c.address||""; var m=c.muni||c.poblacion||"";
+    return '<button role="option" data-i="'+i+'"'+(i===act?' class="act"':'')+'>'+esc(t)+'<small>'+esc(TIPOS[c.type]||c.type||"")+(m?' · '+esc(m):'')+'</small></button>';
+  }).join("");
+  res.classList.add("si");
+}
+function cierra(){res.classList.remove("si");act=-1}
+q.addEventListener("input",function(){
+  clearTimeout(temp); var t=q.value.trim();
+  if(t.length<3){cierra();return}
+  temp=setTimeout(function(){
+    var mio=t;
+    jsonp(GEO+"candidatesJsonp?limit=25&q="+encodeURIComponent(t),function(d){
+      if(q.value.trim()!==mio)return;
+      if(!d){res.innerHTML='<div class="nada">El buscador no responde ahora mismo</div>';res.classList.add("si");return}
+      var vistos={};
+      cands=(d||[]).filter(function(c){
+        var ok=(c.provinceCode==="13"||c.province==="Ciudad Real"); var k=c.type+"|"+c.id;
+        if(!ok||vistos[k])return false; vistos[k]=1; return true;
+      }).slice(0,8);
+      act=-1; muestra();
+    });
+  },280);
+});
+q.addEventListener("keydown",function(e){
+  if(!res.classList.contains("si")||!cands.length)return;
+  if(e.key==="ArrowDown"){act=Math.min(cands.length-1,act+1);muestra();e.preventDefault()}
+  else if(e.key==="ArrowUp"){act=Math.max(0,act-1);muestra();e.preventDefault()}
+  else if(e.key==="Enter"){elige(act<0?0:act);e.preventDefault()}
+  else if(e.key==="Escape"){cierra()}
+});
+res.addEventListener("click",function(e){var b=e.target.closest("button");if(b)elige(+b.dataset.i)});
+document.addEventListener("click",function(e){if(!e.target.closest(".busca"))cierra()});
+function vuela(lat,lng,tipo){
+  var z=(tipo==="callejero"||tipo==="portal")?17:(tipo==="carretera"?15:15);
+  map.flyTo([lat,lng],z,{duration:1.2});
+  if(pin)map.removeLayer(pin);
+  pin=L.marker([lat,lng],{icon:L.divIcon({className:"",html:'<div class="pin"></div>',iconSize:[18,18],iconAnchor:[9,9]}),interactive:false,keyboard:false}).addTo(map);
+  [].forEach.call(contL.children,function(x){x.classList.remove("on")});
+}
+function elige(i){
+  var c=cands[i]; if(!c)return; cierra(); q.value=c.address||""; q.blur();
+  if(c.lat&&c.lng){vuela(c.lat,c.lng,c.type);return}
+  var u=GEO+"findJsonp?q="+encodeURIComponent(c.address||"")+"&type="+encodeURIComponent(c.type||"")+"&tip_via="+encodeURIComponent(c.tip_via||"")+"&id="+encodeURIComponent(c.id||"")+"&portal="+encodeURIComponent(c.portalNumber||"");
+  jsonp(u,function(d){
+    if(d&&d.lat&&d.lng){vuela(d.lat,d.lng,c.type)}
+  });
+}
+contL.addEventListener("click",function(){if(pin){map.removeLayer(pin);pin=null}});
 
 /* Enlaces directos: ?lugar=puertollano&izq=1956&der=2024 */
 function slug(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
