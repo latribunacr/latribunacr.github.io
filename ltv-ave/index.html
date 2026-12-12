@@ -23,10 +23,6 @@ svg{width:100%;height:auto;display:block}
 .pt.sel{stroke:var(--ink);stroke-width:3}
 .leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:8px 0 12px}
 .leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:6px;vertical-align:-1px}
-#det{background:var(--card);border-radius:10px;padding:12px 16px;min-height:64px}
-#det h2{font:700 19px/1.2 "Red Hat Display",sans-serif;margin:0}
-#det p{margin:2px 0 0;color:var(--mute);font-size:15px}
-#det .v{font:700 26px/1 "Red Hat Display",sans-serif;float:inline-end;margin-inline-start:12px;color:var(--hot)}
 .crs{margin-top:28px}.crs h2{font:700 24px/1.15 "Red Hat Display",sans-serif;margin:0 0 4px}
 .cd{border-top:3px solid var(--hot);background:var(--card);border-radius:0 0 10px 10px;padding:14px 16px;margin:0 0 14px}
 .ch{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:8px}
@@ -34,13 +30,19 @@ svg{width:100%;height:auto;display:block}
 dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 14px;margin:0;font-size:15px}
 dt{color:var(--mute)}dd{margin:0}.nc{color:var(--mute);font-style:italic}
 @media(max-width:480px){dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
+.mw{position:relative}
+.tip{position:absolute;z-index:5;width:min(300px,92%);background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-top:3px solid var(--hot);border-radius:0 0 10px 10px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:10px 12px;pointer-events:none;opacity:0;transition:opacity .12s}
+.tip.on{opacity:1}
+.tip .ch{margin-bottom:6px}.tip h3{font:700 16px/1.2 "Red Hat Display",sans-serif;margin:0}.tip .v{font:700 19px "Red Hat Display",sans-serif;white-space:nowrap}
+.tip dl{grid-template-columns:auto minmax(0,1fr);gap:2px 10px;font-size:13px}.tip dt{margin:0}
+#det{font-size:14px;color:var(--mute);margin:0 0 4px}
 footer{font-size:13px;color:var(--mute);margin-top:16px}
 </style></head><body><div class="w">
 <h1>Limitaciones temporales de velocidad</h1>
 <p class="sub">Alta velocidad Madrid-Sevilla y Córdoba-Málaga. Datos de Adif, 12 de diciembre de 2026.</p>
-<svg id="m" role="img" aria-label="Mapa de las limitaciones temporales de velocidad entre Madrid, Sevilla y Málaga"></svg>
+<div class="mw" id="mw"><svg id="m" role="img" aria-label="Mapa de las limitaciones temporales de velocidad entre Madrid, Sevilla y Málaga"></svg><div class="tip" id="tip" role="status" aria-live="polite"></div></div>
 <div class="leg"><span><i style="background:var(--hot)"></i>80 km/h o menos</span><span><i style="background:var(--low)"></i>Más de 80 km/h</span></div>
-<div id="det"><p>Pulsa un punto para ver el tramo y la velocidad.</p></div>
+<p id="det">Pasa el ratón o pulsa sobre un punto para ver sus características.</p>
 <section class="crs"><h2>Las cuatro limitaciones en la provincia de Ciudad Real</h2>
 <article class="cd"><div class="ch"><h3>Malagón – Ciudad Real</h3><span class="v" style="color:var(--low)">120 km/h</span></div><dl><dt>Línea</dt><dd>010 · Pta. de Atocha-Sevilla-S. Justa</dd><dt>Tramo</dt><dd>Malagón – Ciudad Real</dd><dt>Códigos de estación</dt><dd>37110 a 37200</dd><dt>Punto kilométrico</dt><dd>150,448 a 150,760</dd><dt>Longitud</dt><dd>312 m</dd><dt>Vía</dt><dd>I</dd><dt>Coordenadas</dt><dd>39,15837, -3,86288</dd><dt>Identificador Adif</dt><dd>LTV 194402</dd></dl></article><article class="cd"><div class="ch"><h3>Calatrava</h3><span class="v" style="color:var(--low)">160 km/h</span></div><dl><dt>Línea</dt><dd>010 · Pta. de Atocha-Sevilla-S. Justa</dd><dt>Tramo</dt><dd>Calatrava</dd><dt>Códigos de estación</dt><dd>37210 a 37210</dd><dt>Punto kilométrico</dt><dd>196,863 a 196,923</dd><dt>Longitud</dt><dd>60 m</dd><dt>Vía</dt><dd>I</dd><dt>Coordenadas</dt><dd>38,80051, -4,07182</dd><dt>Identificador Adif</dt><dd>LTV 162021</dd></dl></article><article class="cd"><div class="ch"><h3>Puertollano – Venta la Inés</h3><span class="v" style="color:var(--hot)">80 km/h</span></div><dl><dt>Línea</dt><dd>010 · Pta. de Atocha-Sevilla-S. Justa</dd><dt>Tramo</dt><dd>Puertollano – Venta la Inés</dd><dt>Códigos de estación</dt><dd>37700 a 37702</dd><dt>Punto kilométrico</dt><dd>224,857 a 225,826</dd><dt>Longitud</dt><dd>969 m</dd><dt>Vía</dt><dd>II</dd><dt>Coordenadas</dt><dd>38,67020, -4,27590</dd><dt>Identificador Adif</dt><dd>LTV 185882</dd></dl></article><article class="cd"><div class="ch"><h3>Venta la Inés – Conquista</h3><span class="v" style="color:var(--low)">120 km/h</span></div><dl><dt>Línea</dt><dd>010 · Pta. de Atocha-Sevilla-S. Justa</dd><dt>Tramo</dt><dd>Venta la Inés – Conquista</dd><dt>Códigos de estación</dt><dd>37702 a 37703</dd><dt>Punto kilométrico</dt><dd>244,761 a 245,071</dd><dt>Longitud</dt><dd>310 m</dd><dt>Vía</dt><dd>II</dd><dt>Coordenadas</dt><dd>38,56236, -4,42858</dd><dt>Identificador Adif</dt><dd>LTV 185863</dd></dl></article></section>
 <footer>Fuente: Adif, limitaciones temporales de velocidad, consulta del 12/12/2026 a las 10:23. El trazado de las vías es aproximado.</footer>
@@ -61,11 +63,20 @@ const a030=[S['Córdoba'],I(161090),I(200921),...[198903,201401,193982,185281,18
 let h=D.provs.map(p=>`<path class="pv${p.n==='Ciudad Real'?' cr':''}" d="${p.d}"/>`).join('');
 h+=`<path class="trk" d="${path(a010)}"/><path class="trk" d="${path(a030)}"/>`;
 h+=D.st.map(s=>`<circle class="st" cx="${s.x}" cy="${s.y}" r="5"/><text class="sl" x="${s.x+10}" y="${s.y+5}">${esc(s.n)}</text>`).join('');
-h+=[...D.ltv].sort((a,b)=>b.v-a.v).map(l=>`<circle class="pt" id="p${l.id}" cx="${l.x}" cy="${l.y}" r="${l.v<=80?9:7}" fill="${col(l.v)}"><title>${l.v} km/h</title></circle>`).join('');
+h+=[...D.ltv].sort((a,b)=>b.v-a.v).map(l=>`<circle class="pt" id="p${l.id}" cx="${l.x}" cy="${l.y}" r="${l.v<=80?9:7}" fill="${col(l.v)}"></circle>`).join('');
 h+=`<text class="pl" x="350" y="345">CIUDAD REAL</text>`;
 svg.innerHTML=h;
-const det=document.getElementById('det');let cur=null;
-for(const l of D.ltv)document.getElementById('p'+l.id).addEventListener('click',()=>{if(cur)cur.classList.remove('sel');cur=document.getElementById('p'+l.id);cur.classList.add('sel');cur.parentNode.appendChild(cur);
-det.innerHTML=`<span class="v" style="color:${col(l.v)}">${l.v} km/h</span><h2>${esc(cap(l.de))}${l.de!==l.a?' – '+esc(cap(l.a)):''}</h2><p>${L[l.l]} · PK ${l.pi.toLocaleString('es-ES')}${l.o?' · '+esc(l.o):''}</p>`});
+const mw=document.getElementById('mw'),tip=document.getElementById('tip');let cur=null;
+const nf=(x,d)=>x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const row=(k,v)=>`<dt>${k}</dt><dd>${v}</dd>`;
+const html=l=>{const lg=Math.round((l.pf-l.pi)*1000);return `<div class="ch"><h3>${esc(cap(l.de))}${l.de!==l.a?' – '+esc(cap(l.a)):''}</h3><span class="v" style="color:${col(l.v)}">${l.v} km/h</span></div><dl>`+
+row('Línea',`${l.l} · ${L[l.l]}`)+row('Punto kilométrico',`${nf(l.pi,3)} a ${nf(l.pf,3)}`)+row('Longitud',`${lg.toLocaleString('es-ES')} m`)+(l.vi?row('Vía',esc(l.vi)):'')+(l.o?row('Observaciones',esc(l.o)):'')+row('Coordenadas',`${nf(l.lat,5)}, ${nf(l.lon,5)}`)+row('Identificador Adif',`LTV ${l.id}`)+'</dl>'};
+const show=l=>{tip.innerHTML=html(l);const c=document.getElementById('p'+l.id).getBoundingClientRect(),m=mw.getBoundingClientRect(),cx=c.left+c.width/2-m.left,cy=c.top+c.height/2-m.top,w=tip.offsetWidth,h=tip.offsetHeight;
+let x=Math.max(4,Math.min(m.width-w-4,cx-w/2)),y=cy-h-14;if(y<4)y=cy+14;tip.style.left=x+'px';tip.style.top=y+'px';tip.classList.add('on')};
+const hide=()=>{if(cur)show(cur.l);else tip.classList.remove('on')};
+const pick=l=>{const el=document.getElementById('p'+l.id);if(cur)cur.el.classList.remove('sel');if(cur&&cur.l===l){cur=null;hide();return}cur={l,el};el.classList.add('sel');el.parentNode.appendChild(el);show(l)};
+for(const l of D.ltv){const el=document.getElementById('p'+l.id);el.addEventListener('mouseenter',()=>show(l));el.addEventListener('mouseleave',hide);el.addEventListener('click',e=>{e.stopPropagation();pick(l)})}
+document.addEventListener('click',()=>{if(cur){cur.el.classList.remove('sel');cur=null;hide()}});
+addEventListener('resize',()=>{if(cur)show(cur.l)});
 }
 </script><script>{const t=()=>{try{parent.postMessage({ltvAltura:document.documentElement.scrollHeight},'*')}catch(e){}};addEventListener('load',t);new ResizeObserver(t).observe(document.body)}</script></body></html>
