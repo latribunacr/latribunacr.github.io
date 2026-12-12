@@ -135,15 +135,15 @@ function run(v){
  const same=yrs(x=>x===v);
  h+= same.length?card('big','Tu número','¡Ya fue Gordo!',`El ${fmt(v)} se llevó el primer premio en ${same.join(' y ')}${same.length>1?': es uno de los dos únicos números que lo han conseguido dos veces':''}.${same.filter(y=>CR[y]).map(y=>' Aquel año pasó por la provincia: se vendió en '+CR[y]+'.').join('')}`)
    :card('big','Tu número',fmt(v),`Nunca ha sido Gordo. En ${N} primeros premios desde 1812 solo dos números han repetido: el 15.640 y el 20.297.`);
+ const c1=t1[e1]||0,pos=rank1.filter(r=>r[1]>c1).length,tie=rank1.filter(r=>r[1]===c1&&r[0]!==e1).map(r=>r[0]);
+ const last=pos+tie.length===9;
+ const pl=pos===0?'la que más se repite':last?'la que menos se repite':ord[pos]+' que más se repite';
+ h+=card('','Reintegro: el '+e1,veces(c1),`Es la última cifra del Gordo ${veces(c1)} de ${N}, ${pl}${tie.length?' (empatada con el '+tie.join(' y el ')+')':''}.`);
  const y2=yrs(x=>x.slice(-2)===e2);
  h+= y2.length?card('gold','Terminación '+e2,veces(y2.length),y2.length===1?`El Gordo ha acabado así una sola vez, en ${y2[0]}.`:`El Gordo ha acabado así ${veces(y2.length)}, la última en ${y2[y2.length-1]}.`,`<div class="chips">${y2.map(y=>`<span>${y}</span>`).join('')}</div>`)
    :card('','Terminación '+e2,'Nunca',`Es una de las 15 terminaciones de dos cifras con las que el Gordo no ha salido jamás.`);
  const y3=yrs(x=>x.slice(-3)===e3);
  h+=card('','Tres últimas cifras: '+e3,y3.length?veces(y3.length):'Ninguna vez',y3.length?`Gordos acabados en ${e3}: ${D.filter(d=>d[1].slice(-3)===e3).map(d=>fmt(d[1])+' ('+d[0]+')').join(', ')}.`:`Ningún Gordo ha terminado en ${e3}.`);
- const c1=t1[e1]||0,pos=rank1.filter(r=>r[1]>c1).length,tie=rank1.filter(r=>r[1]===c1&&r[0]!==e1).map(r=>r[0]);
- const last=pos+tie.length===9;
- const pl=pos===0?'la que más se repite':last?'la que menos se repite':ord[pos]+' que más se repite';
- h+=card('','Reintegro: el '+e1,veces(c1),`Es la última cifra del Gordo ${veces(c1)} de ${N}, ${pl}${tie.length?' (empatada con el '+tie.join(' y el ')+')':''}.`);
  const mc=mil[m]||0,mlo=+m*1000;
  h+=card('',`Del ${nf(mlo)} al ${nf(mlo+999)}`,mc?veces(mc):'Nunca',mc?`El Gordo ha caído ${veces(mc)} en el mismo millar que tu número.`:`El Gordo nunca ha salido en el millar de tu número.`);
  let best=D[0],bd=1e9;D.forEach(d=>{const x=Math.abs(+d[1]-n);if(x<bd&&x>0){bd=x;best=d}});
