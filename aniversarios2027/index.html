@@ -137,7 +137,7 @@ const EV=[
 const anio=document.getElementById('anio'), ficha=document.getElementById('ficha');
 [-1,...MESES.keys()].forEach(i=>{
   const nom=i<0?'Todo el año':MESES[i];
-  const evs=EV.filter(e=>e.m===i);
+  const evs=EV.filter(e=>e.m===i).sort((a,b)=>(parseInt(a.d)||99)-(parseInt(b.d)||99));
   const box=document.createElement('section'); box.className='mes'+(i<0?' todo':'')+(evs.length?'':' vacio');
   box.innerHTML=`<h2>${nom}<span>${i<0?'∞':String(i+1).padStart(2,'0')}</span></h2>`;
   let wrap=box; if(i<0){wrap=document.createElement('div');wrap.className='todogrid';box.appendChild(wrap);}
