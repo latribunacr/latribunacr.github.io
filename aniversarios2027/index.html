@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027, año de aniversarios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rojo:#1e3550; --rojo2:#46698f; --tinta:#1e3550; --gris:#5b6f86;
+    --papel:#f0f3f7; --linea:#dde4ec; --oro:#e3a52b;
+    --c-cultura:#e3a52b; --c-historia:#46698f; --c-fe:#a0743a; --c-politica:#2e8b57; --c-economia:#7a5c99; --c-deporte:#d2691e; --c-sociedad:#2f9a9a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Source Sans 3',system-ui,sans-serif;background:var(--papel);color:var(--tinta);padding:18px 14px 24px}
+  .wrap{max-width:1100px;margin:0 auto}
+  header{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--tinta);padding-bottom:12px;margin-bottom:14px}
+  .big{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(56px,11vw,104px);line-height:.85;color:var(--tinta);letter-spacing:-2px}.big span{color:var(--oro)}
+  h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(20px,3.2vw,30px);line-height:1.1;max-width:520px}
+  .filtros{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+  .filtros button{font:600 14px 'Source Sans 3';border:1.5px solid var(--tinta);background:transparent;color:var(--tinta);border-radius:999px;padding:6px 13px;cursor:pointer;transition:.2s}
+  .filtros button .pt{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+  .filtros button.on{background:var(--tinta);color:#fff}
+  .anio{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:860px){.anio{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:600px){.anio{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:380px){.anio{grid-template-columns:1fr}}
+  .mes{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:10px 10px 12px;min-height:150px;position:relative;overflow:hidden}
+  .mes h2{font-family:'Fraunces',serif;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:1.5px;color:var(--gris);margin-bottom:8px;display:flex;justify-content:space-between}
+  .mes h2 span{color:var(--linea);font-size:28px;line-height:.8;letter-spacing:-1px}
+  .mes.vacio{opacity:.45}
+  .mes.todo{grid-column:1/-1;background:var(--tinta);border-color:var(--tinta)}
+  .mes.todo h2{color:#fff}.mes.todo h2 span{color:var(--oro)}
+  .todogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}
+  .mes.todo .ev{margin:0;background:rgba(255,255,255,.08);color:#fff}.mes.todo .ev.sel{background:rgba(255,255,255,.16)}.mes.todo .ev .dia{filter:brightness(1.7)}
+  .ev{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;border:0;background:var(--papel);border-radius:9px;padding:7px 8px;margin-bottom:6px;cursor:pointer;font:inherit;color:inherit;border-left:4px solid var(--c);transition:transform .15s, box-shadow .15s, opacity .25s}
+  .ev:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.08)}
+  .ev .dia{font-family:'Fraunces',serif;font-weight:800;font-size:20px;line-height:1;color:var(--c);min-width:30px;text-align:center}
+  .ev .dia small{display:block;font:700 9px 'Source Sans 3';letter-spacing:.5px;text-transform:uppercase;color:var(--gris);margin-top:2px}
+  .ev .t{font-weight:700;font-size:14px;line-height:1.15}
+  .ev .n{display:inline-block;font:800 11px 'Source Sans 3';color:#fff;background:var(--c);border-radius:4px;padding:1px 5px;margin-top:4px}
+  .ev.off{opacity:.15;pointer-events:none}
+  .ev.sel{background:#fff;box-shadow:0 0 0 2px var(--c)}
+  #ficha{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);width:min(560px,calc(100% - 24px));background:var(--tinta);color:#fff;border-radius:14px;padding:16px 18px 16px 18px;box-shadow:0 12px 36px rgba(0,0,0,.3);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:9}
+  #ficha.show{transform:translate(-50%,0)}
+  #ficha .k{font:700 12px 'Source Sans 3';letter-spacing:1px;text-transform:uppercase;color:var(--oro)}
+  #ficha h3{font-family:'Fraunces',serif;font-weight:800;font-size:22px;line-height:1.1;margin:4px 0 6px}
+  #ficha p{font-size:15px;line-height:1.4;color:#E9E4DC}
+  #ficha .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;opacity:.7}
+  .cifra{position:absolute;right:-6px;bottom:-14px;font-family:'Fraunces',serif;font-weight:800;font-size:64px;color:var(--papel);z-index:0;pointer-events:none}
+  .mes>*{position:relative;z-index:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="big">20<span>27</span></div>
+    <h1>Aniversarios, centenarios y grandes citas de la provincia</h1>
+  </header>
+  <div class="filtros" id="filtros"></div>
+  <div class="anio" id="anio"></div>
+</div>
+<div id="ficha" role="dialog" aria-live="polite"><button class="x" aria-label="Cerrar">×</button><div class="k"></div><h3></h3><p></p></div>
+<script>
+const CAT={cultura:'Cultura',historia:'Historia',fe:'Religión',politica:'Política',economia:'Economía',deporte:'Deporte',sociedad:'Sociedad'};
+const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const EV=[
+ {m:-1,d:'Año',c:'cultura',n:'100',t:'Centenario de la Generación del 27',x:'Valdepeñas lo vive a través de Gregorio Prieto, el pintor del grupo, con una comisión mixta entre el Ayuntamiento y la fundación que lleva su nombre. Manzanares guarda el legado de Ignacio Sánchez Mejías, impulsor del homenaje a Góngora, en su Archivo-Museo.'},
+ {m:-1,d:'Año',c:'cultura',n:'400',t:'«Los Sueños» de Quevedo',x:'La primera edición salió en Barcelona en 1627. El último de los sueños está firmado en la Torre de Juan Abad en 1622.'},
+ {m:-1,d:'Año',c:'historia',n:'100',t:'Tomelloso, ciudad',x:'Alfonso XIII concedió a la villa el título de ciudad por real decreto publicado en la Gaceta el 30 de diciembre de 1927.'},
+ {m:-1,d:'Año',c:'historia',n:'100',t:'El tren de Peñarroya llega a Puertollano',x:'Culmina el ferrocarril de vía estrecha entre Peñarroya y Puertollano, ligado a la hulla de la cuenca minera.'},
+ {m:-1,d:'Año',c:'historia',n:'100',t:'Guadalmez, municipio propio',x:'Se constituye como ayuntamiento independiente.'},
+ {m:-1,d:'Año',c:'economia',n:'100',t:'Estación Enológica de Alcázar',x:'Abre sus puertas el centro de análisis del vino que hoy gestiona el IRIAF en Alcázar de San Juan.'},
+ {m:-1,d:'Año',c:'historia',n:'50',t:'Primeras excavaciones en el Cerro de la Encantada',x:'La primera campaña arqueológica en este poblado de la Edad del Bronce de Granátula de Calatrava se planificó en 1977.'},
+ {m:0,d:'1',c:'cultura',n:'100',t:'Nacimiento de Vicente Cano',x:'El poeta nació en Argamasilla de Alba el 1 de enero de 1927.'},
+ {m:5,d:'2',c:'historia',n:'500',t:'Carlos I confirma el privilegio de Torrenueva',x:'El rey firmó el 2 de junio de 1527 el pergamino que confirma el privilegio fundacional de la villa.'},
+ {m:8,d:'21',c:'historia',n:'200',t:'Ejecución de Chaleco',x:'El guerrillero valdepeñero Francisco Abad Moreno fue ahorcado en Granada el 21 de septiembre de 1827.'},
+ {m:0,d:'1',c:'sociedad',n:'25',t:'Llegada del euro',x:'El 1 de enero de 2002 las pesetas dieron paso a los euros en bolsillos y cajas registradoras.'},
+ {m:-1,d:'Año',c:'sociedad',n:'50',t:'La quinta del 77',x:'La generación nacida en pleno baby boom cumple medio siglo.'},
+ {m:-1,d:'Año',c:'historia',n:'100',t:'Monumento a Cervantes',x:'Felipe García Coronado firmó en 1927 el monumento y los relieves de la plaza de Cervantes de Ciudad Real.'},
+ {m:-1,d:'Año',c:'deporte',n:'25',t:'Primera Recopa del BM Ciudad Real',x:'El club ganó en 2002 la primera de sus dos Recopas de Europa, el inicio de su década dorada.'},
+ {m:5,d:'9',c:'deporte',n:'20',t:'BM Ciudad Real, campeón del mundo de clubes',x:'Ganó el Super Globe de la IHF en El Cairo, el 9 de junio de 2007, sin perder un partido. Ese mismo curso conquistó la Liga ASOBAL, la primera de cuatro seguidas.'},
+ {m:0,d:'6',c:'fe',n:'',t:'Natalicio de san Juan de Ávila',x:'Jornada jubilar en Almodóvar del Campo dentro del año que conmemora los 500 años de su primera misa.'},
+ {m:2,d:'21',dd:'al 28',c:'fe',n:'',t:'Semana Santa',x:'Del Domingo de Ramos, 21 de marzo, al Domingo de Resurrección, 28 de marzo.'},
+ {m:3,d:'21',c:'historia',n:'35',t:'Primer AVE con parada en Ciudad Real y Puertollano',x:'El servicio comercial Madrid-Sevilla arrancó el 21 de abril de 1992, una semana después de la inauguración de la línea.'},
+ {m:4,d:'2',c:'cultura',n:'130',t:'Nacimiento de Gregorio Prieto',x:'El pintor valdepeñero nació el 2 de mayo de 1897.'},
+ {m:4,d:'10',c:'fe',n:'500',t:'Cierre del Año Jubilar Avilista',x:'Almodóvar del Campo clausura el año que recuerda la primera misa de san Juan de Ávila en su villa natal, en 1526.'},
+ {m:4,d:'11',dd:'al 13',c:'economia',n:'',t:'Fenavin 2027',x:'La Feria Nacional del Vino vuelve al pabellón ferial de Ciudad Real.'},
+ {m:4,d:'23',c:'politica',n:'',t:'Elecciones municipales y autonómicas',x:'Cuarto domingo de mayo, fecha prevista aunque todavía sin convocatoria oficial en el BOE.'},
+ {m:5,d:'15',c:'politica',n:'50',t:'Primeras elecciones democráticas',x:'Medio siglo de las generales del 15 de junio de 1977.'},
+ {m:5,d:'30',c:'historia',n:'45',t:'Creación de la UCLM',x:'La Universidad de Castilla-La Mancha, con rectorado en Ciudad Real, se creó el 30 de junio de 1982.'},
+ {m:5,d:'30',c:'historia',n:'15',t:'Almadén, Patrimonio de la Humanidad',x:'La Unesco reconoció el Patrimonio del Mercurio de Almadén e Idrija el 30 de junio de 2012.'},
+ {m:6,d:'Jul',c:'cultura',n:'50',t:'50ª edición del Festival de Almagro',x:'Declarada acontecimiento de excepcional interés público. Fechas exactas aún sin anunciar.'},
+ {m:6,d:'31',c:'cultura',n:'',t:'Pandorga, festivo local',x:'Primera vez que el día de la Pandorga es fiesta local en Ciudad Real, en lugar de la Octava de la Virgen, que cae en domingo.'},
+ {m:7,d:'10',c:'politica',n:'45',t:'Estatuto de Autonomía de Castilla-La Mancha',x:'Ley Orgánica 9/1982, de 10 de agosto.'},
+ {m:10,d:'14',c:'cultura',n:'35',t:'Muerte de Gregorio Prieto',x:'Falleció el 14 de noviembre de 1992.'},
+ {m:11,d:'16',dd:'y 17',c:'cultura',n:'100',t:'Homenaje a Góngora en el Ateneo de Sevilla',x:'Las dos jornadas de diciembre de 1927 que dieron nombre a la Generación del 27.'}
+];
+const anio=document.getElementById('anio'), ficha=document.getElementById('ficha');
+[-1,...MESES.keys()].forEach(i=>{
+  const nom=i<0?'Todo el año':MESES[i];
+  const evs=EV.filter(e=>e.m===i);
+  const box=document.createElement('section'); box.className='mes'+(i<0?' todo':'')+(evs.length?'':' vacio');
+  box.innerHTML=`<h2>${nom}<span>${i<0?'∞':String(i+1).padStart(2,'0')}</span></h2>`;
+  let wrap=box; if(i<0){wrap=document.createElement('div');wrap.className='todogrid';box.appendChild(wrap);}
+  evs.forEach(e=>{
+    const b=document.createElement('button'); b.className='ev'; b.dataset.c=e.c;
+    b.style.setProperty('--c',`var(--c-${e.c})`);
+    const dia=e.d==='Año'?`<span style="font-size:20px">✦</span>`:/^\d+$/.test(e.d)?`${e.d}${e.dd?`<small>${e.dd}</small>`:''}`:`<span style="font-size:13px">${e.d}</span>`;
+    b.innerHTML=`<div class="dia">${dia}</div><div><div class="t">${e.t}</div>${e.n?`<span class="n">${e.n} años</span>`:''}</div>`;
+    b.onclick=()=>{document.querySelectorAll('.ev.sel').forEach(z=>z.classList.remove('sel'));b.classList.add('sel');
+      ficha.querySelector('.k').textContent=`${CAT[e.c]} · ${/^\d+$/.test(e.d)?e.d+(e.dd?' '+e.dd:'')+' de '+nom.toLowerCase():(e.d==='Año'?'Todo el año':nom)}`;
+      ficha.querySelector('h3').textContent=e.t; ficha.querySelector('p').textContent=e.x; ficha.classList.add('show');};
+    wrap.appendChild(b);
+  });
+  anio.appendChild(box);
+});
+ficha.querySelector('.x').onclick=()=>{ficha.classList.remove('show');document.querySelectorAll('.ev.sel').forEach(z=>z.classList.remove('sel'));};
+const fil=document.getElementById('filtros'); let activo=null;
+const mk=(k,txt)=>{const b=document.createElement('button');b.innerHTML=(k?`<span class="pt" style="background:var(--c-${k})"></span>`:'')+txt;if(!k)b.classList.add('on');
+  b.onclick=()=>{activo=k;fil.querySelectorAll('button').forEach(z=>z.classList.remove('on'));b.classList.add('on');
+  document.querySelectorAll('.ev').forEach(ev=>ev.classList.toggle('off',!!k&&ev.dataset.c!==k));};fil.appendChild(b);};
+mk(null,'Todo'); Object.entries(CAT).forEach(([k,v])=>mk(k,v));
+</script>
+</body>
+</html>
