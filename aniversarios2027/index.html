@@ -10,7 +10,7 @@
   :root{
     --rojo:#1e3550; --rojo2:#46698f; --tinta:#1e3550; --gris:#5b6f86;
     --papel:#f0f3f7; --linea:#dde4ec; --oro:#e3a52b;
-    --c-cultura:#e3a52b; --c-historia:#46698f; --c-fe:#a0743a; --c-politica:#2e8b57; --c-economia:#7a5c99; --c-deporte:#d2691e; --c-sociedad:#2f9a9a;
+    --c-cultura:#e3a52b; --c-historia:#46698f; --c-fe:#a0743a; --c-politica:#2e8b57; --c-economia:#7a5c99; --c-deporte:#d2691e; --c-sociedad:#2f9a9a; --c-gente:#c2417a;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Source Sans 3',system-ui,sans-serif;background:var(--papel);color:var(--tinta);padding:18px 14px 24px}
@@ -63,18 +63,35 @@
 </div>
 <div id="ficha" role="dialog" aria-live="polite"><button class="x" aria-label="Cerrar">×</button><div class="k"></div><h3></h3><p></p></div>
 <script>
-const CAT={cultura:'Cultura',historia:'Historia',fe:'Religión',politica:'Política',economia:'Economía',deporte:'Deporte',sociedad:'Sociedad'};
+const CAT={cultura:'Cultura',historia:'Historia',fe:'Religión',politica:'Política',economia:'Economía',deporte:'Deporte',sociedad:'Sociedad',gente:'Cumpleaños'};
 const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const EV=[
- {"m": 6, "d": "30", "c": "cultura", "n": "50", "t": "Javier Botet cumple 50", "x": "El actor de Ciudad Real, rostro de criaturas del cine de terror como «Mamá» o «It», nació el 30 de julio de 1977."},
- {"m": 9, "d": "11", "c": "sociedad", "n": "70", "t": "Casimiro García-Abadillo cumple 70", "x": "El periodista nació en La Solana el 11 de octubre de 1957."},
- {"m": 4, "d": "17", "c": "deporte", "n": "80", "t": "Vicente Paniagua habría cumplido 80", "x": "El alero de Alcázar de San Juan, leyenda del Real Madrid de baloncesto con 21 títulos, nació el 17 de mayo de 1947 y murió en marzo de 2026."},
- {"m": 10, "d": "15", "c": "deporte", "n": "75", "t": "Ángel Castellanos habría cumplido 75", "x": "El futbolista de Miguelturra, internacional y campeón de la Recopa con el Valencia en 1980, nació el 15 de noviembre de 1952. Murió en 2024."},
+ {"m": 9, "d": "Oct", "c": "cultura", "n": "400", "t": "Muerte de Bernardo de Balbuena", "x": "Cuatro siglos de la muerte del poeta de Valdepeñas, obispo de Puerto Rico."},
+ {"m": 5, "d": "28", "c": "gente", "n": "30", "t": "Paula Sevilla cumple 30", "x": "La velocista de La Solana, olímpica en París 2024."},
+ {"m": 1, "d": "20", "c": "gente", "n": "70", "t": "Juan Gómez-Cornejo cumple 70", "x": "Diseñador de iluminación escénica de Valdepeñas, Premio Nacional de Teatro en 2011."},
+ {"m": 9, "d": "14", "c": "gente", "n": "40", "t": "Tomás Pina cumple 40", "x": "Exfutbolista de Primera de Villarta de San Juan: Mallorca, Villarreal, Alavés."},
+ {"m": 5, "d": "12", "c": "gente", "n": "35", "t": "María José Pérez cumple 35", "x": "Atleta internacional de fondo y obstáculos de Carrión de Calatrava."},
+ {"m": 2, "d": "27", "c": "gente", "n": "45", "t": "Francisco José Pacheco cumple 45", "x": "Exciclista profesional de Valdepeñas."},
+ {"m": 0, "d": "27", "c": "gente", "n": "70", "t": "Carmen Orellana cumple 70", "x": "Primera mujer que consiguió plaza de guarda forestal en España."},
+ {"m": 0, "d": "4", "c": "gente", "n": "75", "t": "Juan Andrés Naranjo cumple 75", "x": "Exdiputado europeo del PP, de Ciudad Real."},
+ {"m": -1, "d": "Año", "c": "gente", "n": "60", "t": "José Luis Serrano cumple 60", "x": "Escritor y matemático de Ciudad Real."},
+ {"m": -1, "d": "Año", "c": "gente", "n": "65", "t": "Carmen García de Merlo cumple 65", "x": "Abogada valdepeñera y expresidenta de COGAM."},
+ {"m": 0, "d": "7", "c": "gente", "n": "280", "t": "Nacimiento de Salvador Jiménez Coronado", "x": "Astrónomo de Ciudad Real, primer director del Real Observatorio de Madrid."},
+ {"m": -1, "d": "Año", "c": "gente", "n": "200", "t": "Nacimiento de Antonio Hurtado de Mendoza", "x": "Pintor de Valdepeñas, nacido en 1827."},
+ {"m": 5, "d": "18", "c": "gente", "n": "150", "t": "Nacimiento de Bernardo Mulleras", "x": "El médico que da nombre a una de las calles más céntricas de Ciudad Real."},
+ {"m": 8, "d": "21", "c": "gente", "n": "120", "t": "Nacimiento de Juan Alcaide", "x": "El «poeta de la Mancha», de Valdepeñas."},
+ {"m": 1, "d": "4", "c": "gente", "n": "90", "t": "Nacimiento de Félix Grande", "x": "Poeta y flamencólogo nacido en Mérida y criado en Tomelloso."},
+ {"m": -1, "d": "Año", "c": "gente", "n": "80", "t": "Nacimiento de José Luis Cabañas", "x": "Ilustrador y humorista gráfico de Tomelloso."},
+ {"m": 6, "d": "17", "c": "gente", "n": "70", "t": "Nacimiento de Julián Infante", "x": "Guitarrista de Tequila y Los Rodríguez, vinculado a Fuente el Fresno."},
+ {"m": 6, "d": "30", "c": "gente", "n": "50", "t": "Javier Botet cumple 50", "x": "El actor de Ciudad Real, rostro de criaturas del cine de terror como «Mamá» o «It», nació el 30 de julio de 1977."},
+ {"m": 9, "d": "11", "c": "gente", "n": "70", "t": "Casimiro García-Abadillo cumple 70", "x": "El periodista nació en La Solana el 11 de octubre de 1957."},
+ {"m": 4, "d": "17", "c": "gente", "n": "80", "t": "Vicente Paniagua habría cumplido 80", "x": "El alero de Alcázar de San Juan, leyenda del Real Madrid de baloncesto con 21 títulos, nació el 17 de mayo de 1947 y murió en marzo de 2026."},
+ {"m": 10, "d": "15", "c": "gente", "n": "75", "t": "Ángel Castellanos habría cumplido 75", "x": "El futbolista de Miguelturra, internacional y campeón de la Recopa con el Valencia en 1980, nació el 15 de noviembre de 1952. Murió en 2024."},
  {"m": 6, "d": "28", "c": "historia", "n": "50", "t": "La explosión de la estación de Ciudad Real", "x": "En la madrugada del 28 de julio de 1977 una gran explosión e incendio en la estación de Renfe sembró el pánico en la ciudad."},
  {"m": -1, "d": "Año", "c": "cultura", "n": "100", "t": "Centenario de la Generación del 27", "x": "Valdepeñas reivindica a Gregorio Prieto, el pintor del grupo. Manzanares guarda en su Archivo-Museo el legado de Ignacio Sánchez Mejías, impulsor del homenaje a Góngora."},
  {"m": -1, "d": "Año", "c": "cultura", "n": "400", "t": "«Los Sueños» de Quevedo", "x": "Primera edición en Barcelona en 1627. El último sueño está firmado en la Torre de Juan Abad."},
  {"m": -1, "d": "Año", "c": "historia", "n": "100", "t": "Monumento a Cervantes", "x": "Felipe García Coronado firma en 1927 el monumento y los relieves de la plaza de Cervantes de Ciudad Real."},
- {"m": -1, "d": "Año", "c": "cultura", "n": "100", "t": "Nacimiento de Fernando Calatayud", "x": "Poeta y crítico literario nacido en Ciudad Real."},
+ {"m": -1, "d": "Año", "c": "gente", "n": "100", "t": "Nacimiento de Fernando Calatayud", "x": "Poeta y crítico literario nacido en Ciudad Real."},
  {"m": -1, "d": "Año", "c": "sociedad", "n": "100", "t": "Residencia San Ramón", "x": "Socuéllamos abre su residencia de ancianos."},
  {"m": -1, "d": "Año", "c": "historia", "n": "50", "t": "Primeras excavaciones en el Cerro de la Encantada", "x": "La primera campaña en este poblado de la Edad del Bronce de Granátula de Calatrava se planificó en 1977."},
  {"m": -1, "d": "Año", "c": "sociedad", "n": "50", "t": "La quinta del 77", "x": "La generación nacida en pleno baby boom cumple medio siglo."},
@@ -86,11 +103,11 @@ const EV=[
  {"m": -1, "d": "Año", "c": "economia", "n": "110", "t": "Cooperativa El Progreso", "x": "Villarrubia de los Ojos, 1917."},
  {"m": -1, "d": "Año", "c": "sociedad", "n": "55", "t": "Hospital Virgen de Altagracia", "x": "Manzanares abre su hospital en 1972."},
  {"m": -1, "d": "Año", "c": "sociedad", "n": "25", "t": "Laborvalía", "x": "Nace la asociación dedicada a la inclusión laboral de personas con discapacidad."},
- {"m": 0, "d": "1", "c": "cultura", "n": "100", "t": "Nacimiento de Vicente Cano", "x": "El poeta nació en Argamasilla de Alba el 1 de enero de 1927."},
+ {"m": 0, "d": "1", "c": "gente", "n": "100", "t": "Nacimiento de Vicente Cano", "x": "El poeta nació en Argamasilla de Alba el 1 de enero de 1927."},
  {"m": 0, "d": "1", "c": "sociedad", "n": "25", "t": "Llegada del euro", "x": "Monedas y billetes llegan a los bolsillos el 1 de enero de 2002."},
  {"m": 0, "d": "1", "c": "sociedad", "n": "25", "t": "El Sescam asume la sanidad", "x": "La Junta toma la gestión de la red sanitaria pública el 1 de enero de 2002."},
  {"m": 0, "d": "6", "c": "fe", "n": "", "t": "Natalicio de san Juan de Ávila", "x": "Jornada jubilar en Almodóvar del Campo."},
- {"m": 1, "d": "15", "c": "cultura", "n": "125", "t": "Nacimiento de Felipe García Coronado", "x": "El escultor de la saga de artistas de la capital nació el 15 de febrero de 1902."},
+ {"m": 1, "d": "15", "c": "gente", "n": "125", "t": "Nacimiento de Felipe García Coronado", "x": "El escultor de la saga de artistas de la capital nació el 15 de febrero de 1902."},
  {"m": 1, "d": "15", "c": "historia", "n": "250", "t": "Decreto del cardenal Lorenzana", "x": "Antecedente de la Casa de la Misericordia, hoy Rectorado de la UCLM."},
  {"m": 1, "d": "27", "c": "cultura", "n": "100", "t": "Biblioteca popular de Manzanares", "x": "El maestro Cirilo Muñoz la propuso el 27 de febrero de 1927. Fue pionera en la provincia."},
  {"m": 2, "d": "9", "c": "sociedad", "n": "20", "t": "Hospital General de Tomelloso", "x": "Inauguración oficial el 9 de marzo de 2007."},
@@ -100,7 +117,7 @@ const EV=[
  {"m": 3, "d": "13", "c": "historia", "n": "35", "t": "Estación de Ciudad Real", "x": "La estación actual se inauguró el 13 de abril de 1992."},
  {"m": 3, "d": "21", "c": "historia", "n": "35", "t": "Primer AVE con parada en Ciudad Real y Puertollano", "x": "Servicio comercial Madrid-Sevilla desde el 21 de abril de 1992."},
  {"m": 3, "d": "Abr", "c": "deporte", "n": "25", "t": "Primera Recopa del BM Ciudad Real", "x": "Ganada frente al Flensburg alemán en 2002."},
- {"m": 4, "d": "2", "c": "cultura", "n": "130", "t": "Nacimiento de Gregorio Prieto", "x": "Valdepeñas, 2 de mayo de 1897."},
+ {"m": 4, "d": "2", "c": "gente", "n": "130", "t": "Nacimiento de Gregorio Prieto", "x": "Valdepeñas, 2 de mayo de 1897."},
  {"m": 4, "d": "10", "c": "fe", "n": "500", "t": "Cierre del Año Jubilar Avilista", "x": "Almodóvar del Campo recuerda la primera misa de san Juan de Ávila, en 1526."},
  {"m": 4, "d": "11", "c": "economia", "n": "", "t": "Fenavin 2027", "x": "La Feria Nacional del Vino vuelve a Ciudad Real.", "dd": "al 13"},
  {"m": 4, "d": "20", "c": "politica", "n": "50", "t": "Marcelino Camacho en Puertollano", "x": "Primeros actos públicos de CCOO tras su legalización, en el Gran Teatro, el 20 de mayo de 1977."},
@@ -115,16 +132,16 @@ const EV=[
  {"m": 5, "d": "30", "c": "historia", "n": "45", "t": "Creación de la UCLM", "x": "30 de junio de 1982."},
  {"m": 5, "d": "30", "c": "historia", "n": "15", "t": "Almadén, Patrimonio de la Humanidad", "x": "Declaración de la Unesco junto a Idrija, 30 de junio de 2012."},
  {"m": 6, "d": "14", "c": "historia", "n": "250", "t": "Estudios de Ingeniería de Minas", "x": "Almadén, cuna de la formación minera en España desde 1777."},
- {"m": 6, "d": "21", "c": "cultura", "n": "125", "t": "Nacimiento de Antonio López Torres", "x": "El pintor de Tomelloso nació el 21 de julio de 1902."},
+ {"m": 6, "d": "21", "c": "gente", "n": "125", "t": "Nacimiento de Antonio López Torres", "x": "El pintor de Tomelloso nació el 21 de julio de 1902."},
  {"m": 6, "d": "Jul", "c": "cultura", "n": "50", "t": "50ª edición del Festival de Almagro", "x": "Acontecimiento de excepcional interés público. Fechas aún sin anunciar."},
  {"m": 6, "d": "31", "c": "cultura", "n": "", "t": "Pandorga, festivo local", "x": "Primera vez que es fiesta local en Ciudad Real."},
  {"m": 7, "d": "10", "c": "politica", "n": "45", "t": "Estatuto de Autonomía de Castilla-La Mancha", "x": "Aprobado el 10 de agosto de 1982."},
  {"m": 7, "d": "22", "c": "economia", "n": "100", "t": "Comunidad de Labradores de La Solana", "x": "Constituida el 22 de agosto de 1927. Llegó a tener 1.600 asociados."},
- {"m": 8, "d": "20", "c": "cultura", "n": "100", "t": "Nacimiento de Antonio Fernández Molina", "x": "Escritor y artista plástico de Alcázar de San Juan."},
+ {"m": 8, "d": "20", "c": "gente", "n": "100", "t": "Nacimiento de Antonio Fernández Molina", "x": "Escritor y artista plástico de Alcázar de San Juan."},
  {"m": 8, "d": "21", "c": "historia", "n": "200", "t": "Ejecución de Chaleco", "x": "El guerrillero valdepeñero Francisco Abad Moreno fue ahorcado en Granada el 21 de septiembre de 1827."},
  {"m": 9, "d": "Oct", "c": "economia", "n": "100", "t": "Estación Enológica de Alcázar", "x": "Arranca en octubre de 1927 el centro de análisis del vino."},
  {"m": 9, "d": "15", "c": "sociedad", "n": "75", "t": "Mercedarios de Herencia", "x": "El colegio empieza a dar clase el 15 de octubre de 1952."},
- {"m": 9, "d": "30", "c": "historia", "n": "150", "t": "Nacimiento de José Castillejo", "x": "Pedagogo y jurista, nacido en Ciudad Real el 30 de octubre de 1877."},
+ {"m": 9, "d": "30", "c": "gente", "n": "150", "t": "Nacimiento de José Castillejo", "x": "Pedagogo y jurista, nacido en Ciudad Real el 30 de octubre de 1877."},
  {"m": 10, "d": "14", "c": "cultura", "n": "35", "t": "Muerte de Gregorio Prieto", "x": "14 de noviembre de 1992."},
  {"m": 10, "d": "15", "c": "historia", "n": "100", "t": "Guadalmez se independiza", "x": "Decreto de segregación de Chillón, firmado el 15 de noviembre de 1927."},
  {"m": 10, "d": "15", "c": "cultura", "n": "40", "t": "Muerte de Antonio López Torres", "x": "15 de noviembre de 1987."},
