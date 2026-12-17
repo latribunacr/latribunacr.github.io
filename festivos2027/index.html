@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Festivos locales 2027 en la provincia de Ciudad Real</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul:#00719B; --nav:#3B6A92; --oscuro:#004688; --txt:#2F2F2F;
+  --claro:#E8F4F9; --gris:#EEF1F4; --gris2:#D9DEE3;
+  --local:#F08A24; --local2:#C9620A;
+  --reg:#004688;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Archivo',system-ui,sans-serif;color:var(--txt);background:#fff;font-size:15px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 14px 22px}
+.cab{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:4px solid var(--azul);padding-bottom:12px}
+.cab h1{font-stretch:75%;font-weight:800;font-size:clamp(28px,5.4vw,46px);line-height:.95;color:var(--oscuro);letter-spacing:-.01em;text-transform:uppercase}
+.cab h1 span{color:var(--local)}
+.anio{font-stretch:75%;font-weight:800;font-size:clamp(46px,9vw,84px);line-height:.8;color:var(--claro);-webkit-text-stroke:2px var(--azul)}
+.busca{margin:16px 0 10px;position:relative}
+.busca input{width:100%;font:inherit;font-size:17px;padding:13px 44px 13px 16px;border:2px solid var(--nav);border-radius:10px;outline:none;color:var(--oscuro);font-weight:600}
+.busca input:focus{border-color:var(--azul);box-shadow:0 0 0 4px rgba(0,113,155,.15)}
+.busca button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:var(--gris);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;color:var(--nav);display:none}
+.sug{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid var(--gris2);border-radius:10px;box-shadow:0 10px 28px rgba(0,40,80,.16);z-index:9;max-height:260px;overflow:auto;display:none}
+.sug div{padding:10px 16px;cursor:pointer;font-weight:600;color:var(--oscuro)}
+.sug div:hover,.sug div.on{background:var(--claro)}
+.sug small{font-weight:400;color:#6b7785;margin-left:6px}
+.pueblo{display:none;margin:6px 0 14px}
+.pueblo.on{display:block;animation:sube .35s ease}
+@keyframes sube{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pn{font-stretch:80%;font-weight:800;font-size:28px;color:var(--oscuro);margin-bottom:10px}
+.fichas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ficha{border-radius:12px;padding:12px 14px;background:var(--gris);position:relative;overflow:hidden}
+.ficha.f1{background:var(--local);color:#fff}
+.ficha.f2{background:var(--oscuro);color:#fff}
+.ficha .et{font-size:11px;text-transform:uppercase;letter-spacing:.09em;font-weight:700;opacity:.85}
+.ficha .v{font-stretch:80%;font-weight:800;font-size:22px;line-height:1.1;margin-top:4px}
+.ficha .s{font-size:13px;margin-top:3px;opacity:.9}
+.ley{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;margin:12px 0 8px;color:#4a5560}
+.ley i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.ley .lh{display:flex;align-items:center;gap:2px}
+.ley .lh b{display:inline-block;width:12px;height:14px}
+.meses{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 14px}
+@media(max-width:760px){.meses{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.meses{grid-template-columns:repeat(2,1fr);gap:12px 10px}}
+.mes h3{font-stretch:80%;font-size:14px;font-weight:800;text-transform:uppercase;color:var(--nav);margin-bottom:4px;letter-spacing:.04em;display:flex;justify-content:space-between}
+.mes h3 em{font-style:normal;font-weight:600;color:#9aa5b1;font-size:11px}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.g .ds{font-size:9.5px;text-align:center;color:#9aa5b1;font-weight:700;padding-bottom:1px}
+.c{aspect-ratio:1;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;cursor:pointer;position:relative;transition:transform .12s;background:#F5F7F9;color:#5b6672;border:0;font-family:inherit}
+.c:hover{transform:scale(1.18);z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.c.fs{color:#b5bec7}
+.c.reg{background:var(--reg)!important;color:#fff!important}
+.c.loc{background:var(--local)!important;color:#fff!important;font-weight:800}
+.c.loc.fsl{background:repeating-linear-gradient(135deg,var(--local) 0 4px,#f7b56f 4px 7px)!important}
+.c.pte{background:repeating-linear-gradient(135deg,#fff 0 3px,#cfe6f0 3px 6px)!important;color:var(--azul)!important;outline:1.5px dashed var(--azul);outline-offset:-2px}
+.c.run{box-shadow:inset 0 -3px 0 var(--local2)}
+.c.sel{outline:2.5px solid var(--txt);outline-offset:1px}
+.c .n{position:absolute;top:-5px;right:-5px;background:var(--local2);color:#fff;font-size:8.5px;min-width:15px;height:15px;border-radius:8px;display:none;align-items:center;justify-content:center;padding:0 3px;font-weight:800}
+.prov .c .n{display:flex}
+.prov .c.z .n{display:none}
+.dia{margin-top:16px;border-radius:12px;background:var(--claro);padding:14px 16px;display:none}
+.dia.on{display:block;animation:sube .3s ease}
+.dia h4{font-stretch:80%;font-size:20px;font-weight:800;color:var(--oscuro);margin-bottom:6px}
+.dia p{font-size:14px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--azul);color:var(--azul);background:#fff;border-radius:20px;padding:4px 11px;cursor:pointer}
+.chips button:hover{background:var(--azul);color:#fff}
+.top{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:620px){.top{grid-template-columns:1fr}}
+.bloque h5{font-stretch:80%;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--nav);margin-bottom:8px}
+.barra{display:grid;grid-template-columns:76px 1fr 30px;align-items:center;gap:8px;margin-bottom:5px;font-size:13px}
+.barra .t{height:16px;background:var(--gris);border-radius:4px;overflow:hidden}
+.barra .t b{display:block;height:100%;background:linear-gradient(90deg,var(--azul),var(--oscuro));border-radius:4px;width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.barra .t b.hot{background:linear-gradient(90deg,#f7a55a,var(--local2))}
+.barra .k{font-weight:800;text-align:right;color:var(--oscuro)}
+.pie{margin-top:16px;font-size:11.5px;color:#8a96a3;border-top:1px solid var(--gris2);padding-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="cab">
+    <h1>Los festivos<br>de <span>tu pueblo</span></h1>
+    <div class="anio">2027</div>
+  </div>
+
+  <div class="busca">
+    <input id="q" type="text" placeholder="Escribe tu municipio…" autocomplete="off" aria-label="Municipio">
+    <button id="x" aria-label="Borrar">✕</button>
+    <div class="sug" id="sug"></div>
+  </div>
+
+  <div class="pueblo" id="pueblo">
+    <div class="pn" id="pn"></div>
+    <div class="fichas">
+      <div class="ficha f1"><div class="et">Fiestas locales</div><div class="v" id="v1"></div><div class="s" id="s1"></div></div>
+      <div class="ficha f2"><div class="et">Descanso más largo</div><div class="v" id="v2"></div><div class="s" id="s2"></div></div>
+      <div class="ficha"><div class="et">Días puente</div><div class="v" id="v3"></div><div class="s" id="s3"></div></div>
+    </div>
+  </div>
+
+  <div class="ley" id="ley"></div>
+  <div class="meses prov" id="cal"></div>
+  <div class="dia" id="dia"></div>
+
+  <div class="top" id="top">
+    <div class="bloque"><h5>Festivos locales por mes</h5><div id="bm"></div></div>
+    <div class="bloque"><h5>Por día de la semana</h5><div id="bd"></div></div>
+  </div>
+  <div class="pie">Fuente: DOCM, 17 de diciembre de 2026 (fiestas locales) y Decreto 34/2026 (calendario laboral regional). La Tribuna de Ciudad Real.</div>
+</div>
+<script>
+const DATA=[{"n":"Abenójar","d":["2027-03-15","2027-06-24"]},{"n":"Agudo","d":["2027-06-11","2027-09-08"]},{"n":"Alamillo","d":["2027-06-12","2027-08-21"]},{"n":"Albaladejo","d":["2027-05-14","2027-10-11"]},{"n":"Alcázar de San Juan","d":["2027-05-15","2027-09-08"]},{"n":"Alcoba de los Montes","d":["2027-05-21","2027-09-14"]},{"n":"Alcolea de Calatrava","d":["2027-02-10","2027-08-16"]},{"n":"Alcubillas","d":["2027-05-03","2027-10-07"]},{"n":"Aldea del Rey","d":["2027-04-23","2027-09-08"]},{"n":"Alhambra","d":["2027-06-04","2027-08-24"]},{"n":"Almadén","d":["2027-07-27","2027-09-14"]},{"n":"Almadenejos","d":["2027-03-29","2027-10-04"]},{"n":"Almagro","d":["2027-08-05","2027-08-24"]},{"n":"Almedina","d":["2027-10-07","2027-10-08"]},{"n":"Almodóvar del Campo","d":["2027-05-10","2027-07-16"]},{"n":"Almuradiel","d":["2027-05-14","2027-12-07"]},{"n":"Anchuras","d":["2027-06-14","2027-09-29"]},{"n":"Arenales de San Gregorio","d":["2027-05-07","2027-05-10"]},{"n":"Arenas de San Juan","d":["2027-06-11","2027-07-16"]},{"n":"Argamasilla de Alba","d":["2027-05-14","2027-09-06"]},{"n":"Argamasilla de Calatrava","d":["2027-05-15","2027-09-08"]},{"n":"Arroba de los Montes","d":["2027-02-02","2027-05-03"]},{"n":"Ballesteros de Calatrava","d":["2027-07-05","2027-08-30"]},{"n":"Bolaños de Calatrava","d":["2027-04-26","2027-09-14"]},{"n":"Brazatortas","d":["2027-05-14","2027-09-14"]},{"n":"Cabezarados","d":["2027-05-15","2027-07-27"]},{"n":"Cabezarrubias del Puerto","d":["2027-01-25","2027-07-27"]},{"n":"Calzada de Calatrava","d":["2027-08-02","2027-09-08"]},{"n":"Campo de Criptana","d":["2027-03-29","2027-08-24"]},{"n":"Cañada de Calatrava","d":["2027-09-13","2027-12-09"]},{"n":"Caracuel de Calatrava","d":["2027-02-05","2027-05-06"]},{"n":"Carrión de Calatrava","d":["2027-03-29","2027-07-23"]},{"n":"Carrizosa","d":["2027-03-29","2027-05-03"]},{"n":"Castellar de Santiago","d":["2027-09-13","2027-09-14"]},{"n":"Chillón","d":["2027-08-12","2027-09-08"]},{"n":"Ciudad Real","d":["2027-05-17","2027-07-31"]},{"n":"Corral de Calatrava","d":["2027-01-25","2027-08-13"]},{"n":"Cózar","d":["2027-05-03","2027-09-14"]},{"n":"Daimiel","d":["2027-09-01","2027-09-03"]},{"n":"El Robledo","d":["2027-09-03","2027-12-31"]},{"n":"Fernán Caballero","d":["2027-01-20","2027-08-28"]},{"n":"Fontanarejo","d":["2027-04-30","2027-07-26"]},{"n":"Fuencaliente","d":["2027-05-03","2027-09-08"]},{"n":"Fuenllana","d":["2027-05-21","2027-09-17"]},{"n":"Fuente el Fresno","d":["2027-05-21","2027-12-13"]},{"n":"Granátula de Calatrava","d":["2027-09-08","2027-09-14"]},{"n":"Guadalmez","d":["2027-05-14","2027-09-13"]},{"n":"Herencia","d":["2027-02-09","2027-09-24"]},{"n":"Hinojosas de Calatrava","d":["2027-02-03","2027-08-20"]},{"n":"Horcajo de los Montes","d":["2027-06-24","2027-09-08"]},{"n":"La Solana","d":["2027-01-25","2027-07-26"]},{"n":"Las Labores","d":["2027-08-16","2027-11-04"]},{"n":"Llanos del Caudillo","d":["2027-05-14","2027-09-08"]},{"n":"Los Cortijos","d":["2027-09-24","2027-09-27"]},{"n":"Los Pozuelos de Calatrava","d":["2027-05-24","2027-08-23"]},{"n":"Luciana","d":["2027-02-02","2027-09-08"]},{"n":"Malagón","d":["2027-09-14","2027-10-15"]},{"n":"Manzanares","d":["2027-07-09","2027-09-14"]},{"n":"Membrilla","d":["2027-07-26","2027-08-23"]},{"n":"Mestanza","d":["2027-05-24","2027-07-27"]},{"n":"Miguelturra","d":["2027-02-10","2027-09-08"]},{"n":"Montiel","d":["2027-05-07","2027-09-14"]},{"n":"Moral de Calatrava","d":["2027-08-16","2027-09-14"]},{"n":"Navalpino","d":["2027-05-17","2027-08-24"]},{"n":"Navas de Estena","d":["2027-06-01","2027-09-20"]},{"n":"Pedro Muñoz","d":["2027-04-30","2027-08-02"]},{"n":"Picón","d":["2027-05-03","2027-05-04"]},{"n":"Piedrabuena","d":["2027-05-03","2027-09-14"]},{"n":"Poblete","d":["2027-05-17","2027-07-22"]},{"n":"Porzuna","d":["2027-05-03","2027-07-27"]},{"n":"Pozuelo de Calatrava","d":["2027-07-15","2027-08-06"]},{"n":"Puebla de Don Rodrigo","d":["2027-05-03","2027-12-07"]},{"n":"Puebla del Príncipe","d":["2027-06-07","2027-09-08"]},{"n":"Puerto Lápice","d":["2027-01-18","2027-09-08"]},{"n":"Puertollano","d":["2027-05-13","2027-09-08"]},{"n":"Retuerta del Bullaque","d":["2027-05-17","2027-08-24"]},{"n":"Ruidera","d":["2027-02-02","2027-09-21"]},{"n":"Saceruela","d":["2027-05-03","2027-09-14"]},{"n":"San Carlos del Valle","d":["2027-08-18","2027-09-14"]},{"n":"San Lorenzo de Calatrava","d":["2027-04-09","2027-08-10"]},{"n":"Santa Cruz de Cañamos","d":["2027-08-24","2027-10-07"]},{"n":"Santa Cruz de Mudela","d":["2027-08-06","2027-09-08"]},{"n":"Socuéllamos","d":["2027-08-10","2027-09-08"]},{"n":"Solana del Pino","d":["2027-05-10","2027-07-27"]},{"n":"Terrinches","d":["2027-05-14","2027-08-16"]},{"n":"Tomelloso","d":["2027-08-25","2027-08-31"]},{"n":"Torralba de Calatrava","d":["2027-09-14","2027-12-07"]},{"n":"Torre de Juan Abad","d":["2027-05-28","2027-12-07"]},{"n":"Torrenueva","d":["2027-02-09","2027-03-29"]},{"n":"Valdemanco de Esteras","d":["2027-01-20","2027-09-08"]},{"n":"Valdepeñas","d":["2027-08-02","2027-09-08"]},{"n":"Valenzuela de Calatrava","d":["2027-05-15","2027-10-05"]},{"n":"Villahermosa","d":["2027-08-30","2027-09-13"]},{"n":"Villamanrique","d":["2027-05-14","2027-09-29"]},{"n":"Villamayor de Calatrava","d":["2027-03-01","2027-09-14"]},{"n":"Villanueva de la Fuente","d":["2027-05-10","2027-09-01"]},{"n":"Villanueva de San Carlos","d":["2027-05-14","2027-10-07"]},{"n":"Villanueva de los Infantes","d":["2027-05-03","2027-09-08"]},{"n":"Villar del Pozo","d":["2027-02-03","2027-06-24"]},{"n":"Villarrubia de los Ojos","d":["2027-03-29","2027-09-08"]},{"n":"Villarta de San Juan","d":["2027-01-25","2027-06-24"]},{"n":"Viso del Marqués","d":["2027-07-23","2027-11-30"]}];
+const REG={"2027-01-01":"Año Nuevo","2027-01-06":"Epifanía del Señor","2027-03-25":"Jueves Santo","2027-03-26":"Viernes Santo","2027-05-01":"Fiesta del Trabajo","2027-05-27":"Corpus Christi","2027-05-31":"Día de Castilla-La Mancha","2027-10-12":"Fiesta Nacional","2027-11-01":"Todos los Santos","2027-12-06":"Día de la Constitución","2027-12-08":"Inmaculada Concepción","2027-12-25":"Navidad"};
+const MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const DS=["lunes","martes","miércoles","jueves","viernes","sábado","domingo"];
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const dow=d=>(d.getDay()+6)%7;
+const fmt=s=>{const d=new Date(s+"T12:00");return d.getDate()+" de "+MES[d.getMonth()]};
+const fmtL=s=>{const d=new Date(s+"T12:00");return DS[dow(d)]+" "+d.getDate()+" de "+MES[d.getMonth()]};
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+
+// conteo provincial
+const CNT={};DATA.forEach(p=>p.d.forEach(x=>{(CNT[x]=CNT[x]||[]).push(p.n)}));
+const MAX=Math.max(...Object.values(CNT).map(a=>a.length));
+const DAYS=[];for(let d=new Date(2027,0,1,12);d.getFullYear()===2027;d.setDate(d.getDate()+1))DAYS.push(new Date(d));
+
+let sel=null,selDay=null;
+const cal=document.getElementById("cal");
+
+function analiza(p){
+  const off=new Set([...Object.keys(REG),...p.d]);
+  const isOff=d=>dow(d)>=5||off.has(iso(d));
+  const runs=[];let cur=[];
+  DAYS.forEach(d=>{if(isOff(d))cur.push(iso(d));else{if(cur.length)runs.push(cur);cur=[]}});
+  if(cur.length)runs.push(cur);
+  const conLocal=runs.filter(r=>r.some(x=>p.d.includes(x)));
+  const best=Math.max(...runs.map(r=>r.length));
+  const bestRuns=runs.filter(r=>r.length===best);
+  const pte=new Set();
+  DAYS.forEach((d,i)=>{if(isOff(d))return;const a=DAYS[i-1],b=DAYS[i+1];
+    if(a&&b&&isOff(a)&&isOff(b)&&(p.d.includes(iso(a))||p.d.includes(iso(b))))pte.add(iso(d));});
+  return{best,bestRuns,conLocal,pte};
+}
+
+function color(n){
+  if(!n)return null;
+  const t=Math.sqrt(n/MAX);
+  // de azul claro a azul La Tribuna oscuro
+  const a=[214,236,245],b=[0,70,136];
+  const c=a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+  return `rgb(${c})`;
+}
+
+function pinta(){
+  cal.innerHTML="";
+  cal.classList.toggle("prov",!sel);
+  const A=sel?analiza(sel):null;
+  const runSet=new Set();
+  if(A)A.conLocal.forEach(r=>{if(r.length>=3)r.forEach(x=>runSet.add(x))});
+  for(let m=0;m<12;m++){
+    const box=document.createElement("div");box.className="mes";
+    const nLoc=Object.entries(CNT).filter(([k])=>+k.slice(5,7)===m+1).reduce((s,[,v])=>s+v.length,0);
+    box.innerHTML=`<h3>${MES[m]}<em>${sel?"":nLoc?nLoc+" fiestas":""}</em></h3>`;
+    const g=document.createElement("div");g.className="g";
+    "LMXJVSD".split("").forEach(l=>{const e=document.createElement("div");e.className="ds";e.textContent=l;g.appendChild(e)});
+    const first=new Date(2027,m,1,12);for(let i=0;i<dow(first);i++)g.appendChild(document.createElement("div"));
+    DAYS.filter(d=>d.getMonth()===m).forEach(d=>{
+      const k=iso(d),b=document.createElement("button");b.className="c";b.textContent=d.getDate();
+      const fs=dow(d)>=5;if(fs)b.classList.add("fs");
+      if(REG[k])b.classList.add("reg");
+      if(sel){
+        if(sel.d.includes(k)){b.classList.add("loc");if(fs)b.classList.add("fsl")}
+        if(A.pte.has(k))b.classList.add("pte");
+        if(runSet.has(k))b.classList.add("run");
+      }else{
+        const n=(CNT[k]||[]).length;
+        if(n&&!REG[k]){b.style.background=color(n);if(n/MAX>.3)b.style.color="#fff"}
+        const s=document.createElement("span");s.className="n";s.textContent=n;b.appendChild(s);
+        if(!n||n<4)b.classList.add("z");
+      }
+      if(k===selDay)b.classList.add("sel");
+      b.onclick=()=>verDia(k);
+      g.appendChild(b);
+    });
+    box.appendChild(g);cal.appendChild(box);
+  }
+  leyenda();altura();
+}
+
+function leyenda(){
+  const L=document.getElementById("ley");
+  if(sel)L.innerHTML=`<span><i style="background:var(--local)"></i>Fiesta local</span><span><i style="background:var(--reg)"></i>Festivo regional o nacional</span><span><i style="background:repeating-linear-gradient(135deg,#fff 0 3px,#cfe6f0 3px 6px);outline:1.5px dashed var(--azul);outline-offset:-2px"></i>Día puente</span><span><i style="background:repeating-linear-gradient(135deg,var(--local) 0 4px,#f7b56f 4px 7px)"></i>Fiesta local en sábado</span>`;
+  else{
+    const st=[1,3,6,10,21].map(n=>`<b style="background:${color(n)}"></b>`).join("");
+    L.innerHTML=`<span class="lh">Pueblos de fiesta ese día:&nbsp;1 ${st} ${MAX}</span><span><i style="background:var(--reg)"></i>Festivo regional o nacional</span>`;
+  }
+}
+
+function verDia(k){
+  selDay=k;const D=document.getElementById("dia");const l=CNT[k]||[];
+  let h=`<h4>${fmtL(k)[0].toUpperCase()+fmtL(k).slice(1)}</h4>`;
+  if(REG[k])h+=`<p><b>${REG[k]}</b>, festivo en toda Castilla-La Mancha.</p>`;
+  if(l.length){h+=`<p>${l.length===1?"Fiesta local en 1 municipio":"Fiesta local en "+l.length+" municipios"}:</p><div class="chips">${l.map(n=>`<button data-n="${n}">${n}</button>`).join("")}</div>`}
+  else if(!REG[k])h+=`<p>Ningún municipio de la provincia tiene fiesta local este día.</p>`;
+  D.innerHTML=h;D.classList.add("on");
+  D.querySelectorAll("button").forEach(b=>b.onclick=()=>elige(DATA.find(p=>p.n===b.dataset.n)));
+  pinta();
+}
+
+function elige(p){
+  sel=p;q.value=p.n;sug.style.display="none";x.style.display="block";
+  const A=analiza(p);
+  document.getElementById("pn").textContent=p.n;
+  const sab=p.d.filter(k=>dow(new Date(k+"T12:00"))===5);
+  document.getElementById("v1").textContent=p.d.map(fmt).join(" y ");
+  document.getElementById("s1").textContent=p.d.map(k=>DS[dow(new Date(k+"T12:00"))]).join(" y ")+(sab.length?(sab.length===2?". Las dos caen en sábado":". Una cae en sábado"):"");
+  const rango=r=>{const a=new Date(r[0]+"T12:00"),b=new Date(r[r.length-1]+"T12:00");return a.getMonth()===b.getMonth()?"del "+a.getDate()+" al "+fmt(r[r.length-1]):"del "+fmt(r[0])+" al "+fmt(r[r.length-1])};
+  const conL=A.bestRuns.filter(r=>r.some(k=>p.d.includes(k)));
+  const usa=conL.length?conL:[A.bestRuns[0]];
+  document.getElementById("v2").textContent=A.best+" días"+(usa.length>1?", dos veces":"");
+  const t=usa.map(rango).join(" y ");
+  document.getElementById("s2").textContent=t[0].toUpperCase()+t.slice(1);
+  const pt=[...A.pte];
+  document.getElementById("v3").textContent=pt.length?pt.length+(pt.length===1?" día":" días"):"Ninguno";
+  document.getElementById("s3").textContent=pt.length?pt.map(fmtL).join(", "):"Sus fiestas no dejan días sueltos";
+  document.getElementById("pueblo").classList.add("on");
+  selDay=null;document.getElementById("dia").classList.remove("on");
+  pinta();
+}
+
+const q=document.getElementById("q"),sug=document.getElementById("sug"),x=document.getElementById("x");let hi=0,lista=[];
+q.addEventListener("input",()=>{
+  const v=norm(q.value.trim());x.style.display=q.value?"block":"none";
+  if(!v){sug.style.display="none";return}
+  lista=DATA.filter(p=>norm(p.n).includes(v)).sort((a,b)=>norm(a.n).indexOf(v)-norm(b.n).indexOf(v)).slice(0,8);hi=0;
+  sug.innerHTML=lista.map((p,i)=>`<div class="${i?"":"on"}" data-i="${i}">${p.n}<small>${p.d.map(fmt).join(" · ")}</small></div>`).join("")||`<div style="color:#8a96a3;cursor:default">Sin resultados</div>`;
+  sug.style.display="block";
+  sug.querySelectorAll("[data-i]").forEach(e=>e.onclick=()=>elige(lista[+e.dataset.i]));
+});
+q.addEventListener("keydown",e=>{
+  const it=sug.querySelectorAll("[data-i]");if(!it.length)return;
+  if(e.key==="ArrowDown"){hi=Math.min(hi+1,it.length-1)}else if(e.key==="ArrowUp"){hi=Math.max(hi-1,0)}else if(e.key==="Enter"){elige(lista[hi]);return}else return;
+  e.preventDefault();it.forEach((el,i)=>el.classList.toggle("on",i===hi));
+});
+x.onclick=()=>{sel=null;q.value="";x.style.display="none";sug.style.display="none";document.getElementById("pueblo").classList.remove("on");selDay=null;document.getElementById("dia").classList.remove("on");pinta();q.focus()};
+document.addEventListener("click",e=>{if(!e.target.closest(".busca"))sug.style.display="none"});
+
+// barras
+function barras(){
+  const bm=document.getElementById("bm"),bd=document.getElementById("bd");
+  const pm=Array(12).fill(0),pd=Array(7).fill(0);
+  DATA.forEach(p=>p.d.forEach(k=>{const d=new Date(k+"T12:00");pm[d.getMonth()]++;pd[dow(d)]++}));
+  const mx=Math.max(...pm),md=Math.max(...pd);
+  bm.innerHTML=pm.map((v,i)=>`<div class="barra"><span>${MES[i][0].toUpperCase()+MES[i].slice(1,3)}</span><div class="t"><b class="${v===mx?"hot":""}" data-w="${v/mx*100}"></b></div><span class="k">${v}</span></div>`).join("");
+  bd.innerHTML=pd.map((v,i)=>`<div class="barra"><span>${DS[i][0].toUpperCase()+DS[i].slice(1)}</span><div class="t"><b class="${v===md?"hot":""}" data-w="${v/md*100}"></b></div><span class="k">${v}</span></div>`).join("");
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll("b").forEach(b=>b.style.width=b.dataset.w+"%");io.unobserve(e.target)}}),{threshold:.2});
+  [bm,bd].forEach(e=>io.observe(e));
+}
+function altura(){try{parent.postMessage({type:"tcr-festivos-height",h:document.documentElement.scrollHeight},"*")}catch(e){}}
+new ResizeObserver(altura).observe(document.body);
+barras();pinta();
+const pq=new URLSearchParams(location.search).get("m");
+if(pq){const p=DATA.find(p=>norm(p.n)===norm(pq));if(p)elige(p)}
+</script>
+</body>
+</html>
