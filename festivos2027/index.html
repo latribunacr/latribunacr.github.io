@@ -62,7 +62,7 @@ body{font-family:'Archivo',system-ui,sans-serif;color:var(--txt);background:#fff
 .c .n{position:absolute;top:-5px;right:-5px;background:var(--local2);color:#fff;font-size:8.5px;min-width:15px;height:15px;border-radius:8px;display:none;align-items:center;justify-content:center;padding:0 3px;font-weight:800}
 .prov .c .n{display:flex}
 .prov .c.z .n{display:none}
-.dia{margin-top:16px;border-radius:12px;background:var(--claro);padding:14px 16px;display:none}
+.dia{margin:4px 0 8px;border-radius:12px;background:var(--claro);padding:14px 16px;display:none}
 .dia.on{display:block;animation:sube .3s ease}
 .dia h4{font-stretch:80%;font-size:20px;font-weight:800;color:var(--oscuro);margin-bottom:6px}
 .dia p{font-size:14px;line-height:1.5}
@@ -102,9 +102,9 @@ body{font-family:'Archivo',system-ui,sans-serif;color:var(--txt);background:#fff
     </div>
   </div>
 
+  <div class="dia" id="dia"></div>
   <div class="ley" id="ley"></div>
   <div class="meses prov" id="cal"></div>
-  <div class="dia" id="dia"></div>
 
   <div class="top" id="top">
     <div class="bloque"><h5>Festivos locales por mes</h5><div id="bm"></div></div>
@@ -209,6 +209,7 @@ function verDia(k){
   D.innerHTML=h;D.classList.add("on");
   D.querySelectorAll("button").forEach(b=>b.onclick=()=>elige(DATA.find(p=>p.n===b.dataset.n)));
   pinta();
+  try{D.scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}
 }
 
 function elige(p){
