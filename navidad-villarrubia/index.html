@@ -108,11 +108,6 @@ h1 span{display:block;font:700 12px 'Libre Franklin';letter-spacing:1.6px;text-t
   <div class="panel" id="panel"></div>
 </div>
 
-<div class="rutas" id="rutas">
-  <h2>Durante todas las fiestas</h2>
-  <div class="eje" id="eje"></div>
-  <div id="filas"></div>
-</div>
 
 <div class="pie"><span>Fuente: <b>Ayuntamiento de Villarrubia de los Ojos</b></span><span><b>La Tribuna de Ciudad Real</b></span></div>
 </div>
@@ -229,7 +224,7 @@ function pintaRutas(){
 }
 function todo(){pintaFiltros();pintaCal();pintaPanel()}
 sel=conEv.find(f=>f>=HOY)||conEv[0];
-todo();pintaRutas();
+todo();
 
 // altura para iframe
 const enviaAlto=()=>parent.postMessage({alto:document.body.scrollHeight},'*');addEventListener('load',enviaAlto);addEventListener('resize',enviaAlto);
