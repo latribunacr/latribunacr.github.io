@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ciudad Real frente a las grandes provincias exportadoras de vino</title>
-<link rel="stylesheet" href="estilo.css?v=1">
+<link rel="stylesheet" href="estilo.css?v=3">
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 <style>
-.vistas{display:flex;gap:0;background:#fff;border:1.5px solid var(--suave);border-radius:10px;overflow:hidden;width:max-content;margin-bottom:10px}
-.vistas button{font:600 13px Inter,sans-serif;border:0;background:none;padding:8px 14px;cursor:pointer;color:var(--gris)}
+.vistas{display:inline-flex;background:var(--claro);border-radius:999px;padding:3px;margin-bottom:8px}
+.vistas button{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;border:0;background:none;padding:6px 15px;border-radius:999px;cursor:pointer;color:var(--nav)}
 .vistas button.on{background:var(--azul);color:#fff}
-.chips-t{font-size:12px;color:var(--gris);font-weight:600;margin:2px 0 6px}
+.chips-t{font-family:'Barlow Condensed',sans-serif;font-size:14px;color:var(--nav);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:2px 0 4px}
+#chips{background:none;padding:0;gap:6px}#chips .btn{background:var(--claro);font-size:15px;padding:5px 12px}#chips .btn.on{background:var(--naranja)}
 </style>
 </head><body><div class="pieza">
 <div class="antetitulo">La carrera de las provincias</div>
@@ -16,12 +17,12 @@
 <div class="chips-t">Compara con</div>
 <div class="controles" id="chips"></div>
 <div class="lienzo" id="c"><div class="tip" id="tip"></div></div>
-<div class="pie"><span>Fuente: <b>DataComex</b></span><span><b>La Tribuna</b></span></div>
+<div class="pie">Fuente: DataComex (Ministerio de Economía) · La Tribuna de Ciudad Real</div>
 </div>
 <script>
 const fmt=d3.formatLocale({decimal:',',thousands:'.',grouping:[3]}); const f1=fmt.format(',.1f'), f0=fmt.format(',.0f');
 const AN=d3.range(1995,2026); let R,K,vista='eur',sel='Barcelona';
-fetch('datos.json?v=1').then(r=>r.json()).then(d=>{R=d.riv;K=d.rk;chips();dibuja();});
+fetch('datos.json?v=3').then(r=>r.json()).then(d=>{R=d.riv;K=d.rk;chips();dibuja();});
 document.querySelectorAll('.vistas button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.vistas button').forEach(x=>x.classList.remove('on'));b.classList.add('on');vista=b.dataset.v;dibuja();});
 addEventListener('resize',()=>R&&dibuja());
 function chips(){const c=document.getElementById('chips');Object.keys(R).filter(p=>p!='Ciudad Real').forEach(p=>{const b=document.createElement('button');b.className='btn riv'+(p==sel?' on':'');b.textContent=p;b.onclick=()=>{sel=p;c.querySelectorAll('.btn').forEach(x=>x.classList.toggle('on',x.textContent==p));dibuja();};c.appendChild(b);});}
@@ -49,10 +50,10 @@ function dibuja(){
   const lab=['Ciudad Real',sel].map(p=>({p,yy:y(S[p][30])}));
   if(Math.abs(lab[0].yy-lab[1].yy)<30){const mid=(lab[0].yy+lab[1].yy)/2, up=S['Ciudad Real'][30]>S[sel][30]==(vista=='eur');lab[0].yy=mid+(up?-15:15);lab[1].yy=mid+(up?15:-15);}
   lab.forEach(l=>{
-    svg.append('circle').attr('cx',x(2025)).attr('cy',y(S[l.p][30])).attr('r',5).attr('fill',col(l.p)).attr('stroke','#FAF7F2').attr('stroke-width',2);
-    const t=svg.append('text').attr('x',x(2025)+10).attr('y',l.yy).attr('font-size',12.5).attr('font-weight',700).attr('fill','#1f2a36');
+    svg.append('circle').attr('cx',x(2025)).attr('cy',y(S[l.p][30])).attr('r',5).attr('fill',col(l.p)).attr('stroke','#fff').attr('stroke-width',2);
+    const t=svg.append('text').attr('x',x(2025)+10).attr('y',l.yy).attr('font-size',12.5).attr('font-weight',700).attr('fill','#2F2F2F');
     t.append('tspan').attr('x',x(2025)+10).attr('dy','-.15em').text(l.p);
-    t.append('tspan').attr('x',x(2025)+10).attr('dy','1.2em').attr('font-weight',500).attr('fill','#6b7b8a').text(vista=='eur'?f0(R[l.p][30])+' M€':K[l.p][30]+'.ª');
+    t.append('tspan').attr('x',x(2025)+10).attr('dy','1.2em').attr('font-weight',500).attr('fill','#7a8b99').text(vista=='eur'?f0(R[l.p][30])+' M€':K[l.p][30]+'.ª');
   });
   const cur=svg.append('line').attr('y1',m.t).attr('y2',H-m.b).attr('stroke','#9FB3C4').attr('opacity',0);
   svg.append('rect').attr('x',m.l).attr('y',0).attr('width',W-m.l-m.r).attr('height',H).attr('fill','transparent')
@@ -65,4 +66,4 @@ function dibuja(){
      const px=x(yr)*sx; tip.style.left=(px>cont.clientWidth*.55?px-tip.offsetWidth-14:px+14)+'px'; tip.style.top='10px'; tip.style.opacity=1;
    }).on('mouseleave',()=>{tip.style.opacity=0;cur.attr('opacity',0);});
 }
-</script></body></html>
+</script><script>function post(){parent.postMessage({type:'tcr-height',h:document.documentElement.scrollHeight},'*')}addEventListener('load',()=>setTimeout(post,1500));addEventListener('resize',()=>setTimeout(post,300));new ResizeObserver(post).observe(document.body);</script></body></html>
