@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navidad en Villarrubia de los Ojos 2026-2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rojo:#c8102e; --rojo-osc:#8e0b20; --tinta:#17151f; --tinta2:#24212f;
+  --crema:#fbf6ee; --oro:#e0b04f; --gris:#9a96a6;
+  --musica:#e0b04f; --teatro:#ff7a8a; --infantil:#5fd0c4; --tradicion:#ff5a3c;
+  --solidario:#c79bff; --deporte:#8fd16a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--tinta);color:var(--crema);font-family:'DM Sans',system-ui,sans-serif}
+.wrap{position:relative;max-width:980px;margin:0 auto;padding:22px 16px 26px;overflow:hidden}
+canvas#nieve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+header{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.marca{display:flex;align-items:center;gap:10px}
+.estrella{width:44px;height:44px;flex:none}
+h1{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(26px,5vw,42px);line-height:.95;letter-spacing:-.5px}
+h1 span{color:var(--rojo);display:block;font-size:.55em;letter-spacing:2px;text-transform:uppercase;font-family:'DM Sans';font-weight:700;margin-bottom:4px}
+.filtros{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.chip{border:1.5px solid var(--c);color:var(--crema);background:transparent;border-radius:999px;padding:6px 12px;font:500 13px 'DM Sans';cursor:pointer;display:flex;align-items:center;gap:6px;transition:.2s}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.chip.on{background:var(--c);color:var(--tinta)}
+.chip.on i{background:var(--tinta)}
+.chip.todo{--c:var(--crema)}
+.grid{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+.grid>*{min-width:0}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.dias{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+.cal{background:var(--tinta2);border-radius:18px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.mesrow{display:flex;justify-content:space-between;font:700 12px 'DM Sans';letter-spacing:2px;text-transform:uppercase;color:var(--oro);margin:0 2px 8px}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.dow{text-align:center;font:700 11px 'DM Sans';color:var(--gris);padding-bottom:3px}
+.d{aspect-ratio:1/1;border-radius:11px;background:rgba(255,255,255,.04);position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:5px 6px;cursor:default;transition:transform .2s, background .2s, box-shadow .2s;border:1.5px solid transparent}
+.d.fuera{visibility:hidden}
+.d .n{font:800 clamp(14px,2.6vw,20px) 'Fraunces',serif;line-height:1}
+.d .m{font:700 8px 'DM Sans';letter-spacing:1px;text-transform:uppercase;color:var(--gris);position:absolute;top:6px;right:6px}
+.d.ev{background:rgba(255,255,255,.08);cursor:pointer}
+.d.ev:hover{transform:translateY(-2px);background:rgba(255,255,255,.13)}
+.d.sel{background:var(--rojo)!important;box-shadow:0 6px 18px rgba(200,16,46,.55)}
+.d.sel .m{color:#ffd5db}
+.d.apagado{opacity:.28}
+.d.fiesta .n{color:var(--oro)}
+.puntos{display:flex;gap:3px;flex-wrap:wrap}
+.puntos b{width:7px;height:7px;border-radius:50%}
+.d.sel .puntos b{box-shadow:0 0 0 1.5px var(--crema)}
+.hoy::after{content:'';position:absolute;inset:-1px;border:1.5px dashed var(--oro);border-radius:11px}
+.panel{background:var(--crema);color:var(--tinta);border-radius:18px;padding:16px;min-height:300px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.fecha{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--tinta);padding-bottom:8px;margin-bottom:10px}
+.fecha .num{font:800 54px 'Fraunces',serif;color:var(--rojo);line-height:.85}
+.fecha .txt{font:700 14px 'DM Sans';text-transform:uppercase;letter-spacing:1.5px}
+.fecha .txt small{display:block;font-weight:500;letter-spacing:0;text-transform:none;color:#5b5766;font-size:13px}
+.nav{margin-left:auto;display:flex;gap:6px}
+.nav button{width:32px;height:32px;border-radius:50%;border:none;background:var(--tinta);color:var(--crema);font-size:16px;cursor:pointer}
+.nav button:disabled{opacity:.25;cursor:default}
+.evs{display:flex;flex-direction:column;gap:9px;overflow:auto}
+.card{border-left:5px solid var(--c);background:#fff;border-radius:10px;padding:10px 12px;animation:sube .35s ease both}
+@keyframes sube{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card .top{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.card .cat{font:700 10px 'DM Sans';letter-spacing:1.2px;text-transform:uppercase;color:#fff;background:var(--c);padding:2px 7px;border-radius:4px;filter:saturate(1.1) brightness(.85)}
+.card .hora{font:700 13px 'DM Sans';color:var(--rojo)}
+.card h3{font:800 18px/1.15 'Fraunces',serif;margin:6px 0 4px}
+.card p{font-size:13.5px;line-height:1.4;color:#3c3846}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.tags span{font:600 11.5px 'DM Sans';background:#f1ebe0;border-radius:5px;padding:2px 7px}
+.tags .pr{background:var(--tinta);color:var(--crema)}
+.vacio{color:#5b5766;font-size:14px;padding:8px 0}
+.rutas{position:relative;margin-top:16px;background:var(--tinta2);border-radius:18px;padding:14px 14px 10px}
+.rutas h2{font:800 20px 'Fraunces',serif;margin-bottom:10px}
+.eje{position:relative;height:18px;margin-left:var(--lab);font:700 10px 'DM Sans';color:var(--gris)}
+.eje span{position:absolute;transform:translateX(-50%);top:0;white-space:nowrap}
+.fila{display:grid;grid-template-columns:var(--lab) 1fr;align-items:center;gap:0;margin:6px 0}
+.rutas{--lab:190px}
+@media(max-width:560px){.rutas{--lab:118px}}
+.fila .lab{font:600 12.5px/1.15 'DM Sans';padding-right:10px}
+.fila .lab small{display:block;color:var(--gris);font-weight:500;font-size:11px}
+.pista{position:relative;height:24px;background:rgba(255,255,255,.05);border-radius:6px}
+.barra{position:absolute;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 70%,#fff));transform-origin:left;animation:crece 1.1s cubic-bezier(.2,.8,.2,1) both;display:flex;align-items:center;justify-content:flex-end;padding-right:7px;font:700 11px 'DM Sans';color:var(--tinta);white-space:nowrap}
+.barra.abierta{border-top-left-radius:0;border-bottom-left-radius:0}
+@keyframes crece{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.marcahoy{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--oro)}
+.pie{position:relative;margin-top:12px;font:500 11px 'DM Sans';color:var(--gris);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.pie b{color:var(--crema)}
+@media(max-width:500px){.d .m{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<canvas id="nieve"></canvas>
+<header>
+  <div class="marca">
+    <svg class="estrella" viewBox="0 0 100 100"><g fill="none" stroke="#e0b04f" stroke-width="5" stroke-linecap="round"><path d="M50 6v88M12 28l76 44M12 72l76-44"/><path d="M50 20l-9-9M50 20l9-9M50 80l-9 9M50 80l9 9M24 35l-12-3M24 35l-3-12M76 65l12 3M76 65l3 12M24 65l-12 3M24 65l-3 12M76 35l12-3M76 35l3-12"/></g><circle cx="50" cy="50" r="9" fill="#c8102e"/></svg>
+    <h1><span>Villarrubia de los Ojos</span>La Navidad, día a día</h1>
+  </div>
+</header>
+
+<div class="filtros" id="filtros"></div>
+
+<div class="grid">
+  <div class="cal">
+    <div class="mesrow"><span>Diciembre 2026</span><span>Enero 2027</span></div>
+    <div class="dias" id="dias"></div>
+  </div>
+  <div class="panel" id="panel"></div>
+</div>
+
+<div class="rutas" id="rutas">
+  <h2>Durante todas las fiestas</h2>
+  <div class="eje" id="eje"></div>
+  <div id="filas"></div>
+</div>
+
+<div class="pie"><span>Fuente: <b>Ayuntamiento de Villarrubia de los Ojos</b></span><span><b>La Tribuna de Ciudad Real</b></span></div>
+</div>
+
+<script>
+const CATS={
+  musica:{n:'Música',c:'var(--musica)'},
+  teatro:{n:'Teatro y cine',c:'var(--teatro)'},
+  infantil:{n:'Infantil',c:'var(--infantil)'},
+  tradicion:{n:'Tradición',c:'var(--tradicion)'},
+  solidario:{n:'Solidario',c:'var(--solidario)'},
+  deporte:{n:'Deporte',c:'var(--deporte)'}
+};
+const SUM='Sala de Usos Múltiples';
+// fecha: 'AAAA-MM-DD'
+const EV=[
+ {f:'2026-12-19',h:'',cat:'deporte',t:'Torneo navideño de ping-pong',lug:'Piscina Climatizada'},
+ {f:'2026-12-19',h:'20:00',cat:'musica',t:'Festival de Villancicos',d:'Agrupación Folklórica «Señora de la Sierra», alumnado de 2º de Primaria del CEIP Rufino Blanco y Rondalla de Mayores «Manolo Berlanga» de Daimiel.',lug:SUM},
+ {f:'2026-12-20',h:'19:30',cat:'teatro',t:'«Pero no se lo digas»',d:'Comedia con César Camino, Sayago Ayuso y Sara Escudero. Para público juvenil y adulto.',lug:SUM},
+ {f:'2026-12-21',h:'20:00',cat:'deporte',t:'Exhibición de Gimnasia Rítmica «Shakira»',d:'Club Lyra.',lug:'Pabellón de Deportes'},
+ {f:'2026-12-22',h:'',cat:'deporte',t:'Clases especiales de Navidad',d:'Zumba, GAP, Aquapilates y más.',lug:'Piscina Climatizada'},
+ {f:'2026-12-26',h:'21:00',cat:'musica',t:'Concierto «Una Navidad Flamenca»',d:'Agrupación Musical «Virgen de la Sierra», dirigida por Alfredo García Buendía, con la Escuela Municipal de Danza «Servando Serrano».',lug:SUM,pr:'Entrada libre'},
+ {f:'2026-12-27',h:'Tarde',cat:'infantil',t:'Pista de hielo sintético',lug:SUM,pr:'2 €'},
+ {f:'2026-12-28',h:'Mañana y tarde',cat:'infantil',t:'Pista de hielo sintético',lug:SUM,pr:'2 €'},
+ {f:'2026-12-29',h:'10:00-14:00',cat:'infantil',t:'Duendilandia',d:'Talleres, juegos, bailes e hinchables para niños de 3 a 12 años, sin inscripción.',lug:SUM,pr:'Gratis'},
+ {f:'2026-12-30',h:'10:00-14:00',cat:'infantil',t:'Duendilandia',d:'Talleres, juegos, bailes e hinchables para niños de 3 a 12 años, sin inscripción.',lug:SUM,pr:'Gratis'},
+ {f:'2026-12-31',h:'12:00',cat:'solidario',t:'Campanadas solidarias',d:'Animación desde las 11:00. Doce gominolas solidarias a beneficio de AFANION, la asociación de familias de niños con cáncer de Castilla-La Mancha.',lug:'Plaza de la Constitución',pr:'1,5 €'},
+ {f:'2027-01-02',h:'10:00-14:00',cat:'infantil',t:'Duendilandia',d:'Último día. Para niños de 3 a 12 años, sin inscripción.',lug:SUM,pr:'Gratis'},
+ {f:'2027-01-02',h:'Tarde',cat:'infantil',t:'Feria Infantil',d:'Hinchables y gafas de realidad virtual.',lug:'Pabellón de Deportes',pr:'2 €'},
+ {f:'2027-01-02',h:'18:30-21:00',cat:'tradicion',t:'Llegan los Carteros Reales',d:'Pasacalles desde el Ayuntamiento con la Asociación Cultural de Tambores y Cornetas Jesús Nazareno y recogida de cartas.',lug:SUM},
+ {f:'2027-01-02',h:'19:30',cat:'teatro',t:'«Akelarre de Fantasía»',d:'Espectáculo familiar con música en directo, muppets y criaturas fantásticas. Con Amaia Vargas, Natalia Moya, Eva Coscia y Mariano Peña.',pr:'3 €'},
+ {f:'2027-01-03',h:'Mañana y tarde',cat:'infantil',t:'Feria Infantil',d:'Hinchables y gafas de realidad virtual.',lug:'Pabellón de Deportes',pr:'2 €'},
+ {f:'2027-01-04',h:'Tarde',cat:'infantil',t:'Feria Infantil',d:'Último día.',lug:'Pabellón de Deportes',pr:'2 €'},
+ {f:'2027-01-04',h:'18:30',cat:'teatro',t:'Cine: «Tadeo Jones y la lámpara maravillosa»',lug:SUM},
+ {f:'2027-01-05',h:'19:30',cat:'tradicion',t:'Cabalgata de Reyes Magos',d:'Melchor, Gaspar y Baltasar con la Carroza del Portal de Belén, por el itinerario habitual.'}
+];
+const RUTAS=[
+ {t:'Ruta de Belenes',s:'16 nacimientos y Belén Monumental',ini:'2026-12-08',fin:'2027-01-09',cat:'tradicion',et:'hasta el 9 ene'},
+ {t:'Ruta del Pequeño Comercio',s:'45 establecimientos',ini:null,fin:'2027-01-07',cat:'solidario',et:'hasta el 7 ene'},
+ {t:'Concurso de fotos de belenes',s:'Premios de 60, 40 y 20 €',ini:null,fin:'2027-01-17',cat:'musica',et:'hasta el 17 ene'}
+];
+const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const F=s=>{const[a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d)};
+const K=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const INI=F('2026-12-19'),FIN=F('2027-01-09');
+const HOY=K(new Date());
+let filtro=null, sel=null;
+const conEv=[...new Set(EV.map(e=>e.f))].sort();
+
+// filtros
+const fl=document.getElementById('filtros');
+function pintaFiltros(){
+  fl.innerHTML='';
+  const b=document.createElement('button');b.className='chip todo'+(filtro?'':' on');b.innerHTML='<i></i>Todo';b.onclick=()=>{filtro=null;todo()};fl.appendChild(b);
+  for(const k in CATS){const c=document.createElement('button');c.className='chip'+(filtro===k?' on':'');c.style.setProperty('--c',CATS[k].c);c.innerHTML='<i></i>'+CATS[k].n;c.onclick=()=>{filtro=filtro===k?null:k;if(filtro&&!EV.some(e=>e.f===sel&&e.cat===filtro)){const p=EV.find(e=>e.cat===filtro&&e.f>=(HOY>conEv[0]?HOY:conEv[0]))||EV.find(e=>e.cat===filtro);sel=p.f}todo()};fl.appendChild(c)}
+}
+// calendario: semanas de lunes a domingo
+const dias=document.getElementById('dias');
+function pintaCal(){
+  dias.innerHTML='';
+  ['L','M','X','J','V','S','D'].forEach(x=>{const e=document.createElement('div');e.className='dow';e.textContent=x;dias.appendChild(e)});
+  const start=new Date(INI);start.setDate(start.getDate()-((start.getDay()+6)%7));
+  const end=new Date(FIN);end.setDate(end.getDate()+(7-((end.getDay()+6)%7)-1));
+  for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
+    const k=K(d),c=document.createElement('div');c.className='d';
+    if(d<INI||d>FIN){c.classList.add('fuera');dias.appendChild(c);continue}
+    const evs=EV.filter(e=>e.f===k);
+    const vis=filtro?evs.filter(e=>e.cat===filtro):evs;
+    c.innerHTML='<span class="n">'+d.getDate()+'</span>'+(d.getDate()===1||k==='2026-12-19'?'<span class="m">'+MESES[d.getMonth()].slice(0,3)+'</span>':'');
+    if(['2026-12-24','2026-12-25','2026-12-31','2027-01-01','2027-01-06'].includes(k))c.classList.add('fiesta');
+    if(k===HOY)c.classList.add('hoy');
+    if(evs.length){
+      c.classList.add('ev');
+      const p=document.createElement('div');p.className='puntos';
+      [...new Set(evs.map(e=>e.cat))].forEach(ct=>{const b=document.createElement('b');b.style.background=CATS[ct].c;p.appendChild(b)});
+      c.appendChild(p);
+      if(filtro&&!vis.length)c.classList.add('apagado');
+      c.onclick=()=>{sel=k;todo()};
+    }else if(filtro)c.classList.add('apagado');
+    if(k===sel)c.classList.add('sel');
+    dias.appendChild(c);
+  }
+}
+// panel
+const panel=document.getElementById('panel');
+function pintaPanel(){
+  const d=F(sel);const evs=EV.filter(e=>e.f===sel&&(!filtro||e.cat===filtro));
+  const lista=filtro?[...new Set(EV.filter(e=>e.cat===filtro).map(e=>e.f))].sort():conEv;
+  const i=lista.indexOf(sel);
+  let h='<div class="fecha"><span class="num">'+d.getDate()+'</span><span class="txt">'+DIAS[d.getDay()]+'<small>'+MESES[d.getMonth()]+' de '+d.getFullYear()+'</small></span><div class="nav"><button id="ant" aria-label="Anterior"'+(i<=0?' disabled':'')+'>‹</button><button id="sig" aria-label="Siguiente"'+(i<0||i>=lista.length-1?' disabled':'')+'>›</button></div></div><div class="evs">';
+  if(!evs.length)h+='<div class="vacio">Sin actividades de esta categoría este día.</div>';
+  evs.forEach((e,j)=>{
+    h+='<div class="card" style="--c:'+CATS[e.cat].c+';animation-delay:'+(j*70)+'ms"><div class="top"><span class="cat">'+CATS[e.cat].n+'</span>'+(e.h?'<span class="hora">'+e.h+'</span>':'')+'</div><h3>'+e.t+'</h3>'+(e.d?'<p>'+e.d+'</p>':'')+'<div class="tags">'+(e.lug?'<span>📍 '+e.lug+'</span>':'')+(e.pr?'<span class="pr">'+e.pr+'</span>':'')+'</div></div>';
+  });
+  panel.innerHTML=h+'</div>';
+  const go=n=>{if(lista[n]){sel=lista[n];todo()}};
+  panel.querySelector('#ant').onclick=()=>go(i-1);
+  panel.querySelector('#sig').onclick=()=>go(i+1);
+}
+// rutas (escala 19 dic - 17 ene)
+const R0=F('2026-12-19'),R1=F('2027-01-17'),SPAN=(R1-R0)/864e5+1;
+const pos=d=>Math.max(0,Math.min(100,((F(d)-R0)/864e5)/SPAN*100));
+function pintaRutas(){
+  const eje=document.getElementById('eje');eje.innerHTML='';
+  [['2026-12-19','19 dic'],['2026-12-25','25'],['2027-01-01','1 ene'],['2027-01-06','6'],['2027-01-17','17 ene']].forEach(([f,l])=>{const s=document.createElement('span');s.style.left=(f==='2027-01-17'?100:pos(f))+'%';s.textContent=l;if(f==='2027-01-17')s.style.transform='translateX(-100%)';if(f==='2026-12-19')s.style.transform='none';eje.appendChild(s)});
+  const fs=document.getElementById('filas');fs.innerHTML='';
+  RUTAS.forEach((r,j)=>{
+    const fin=(F(r.fin)-R0)/864e5+1;const w=Math.min(100,fin/SPAN*100);
+    const row=document.createElement('div');row.className='fila';
+    row.innerHTML='<div class="lab">'+r.t+'<small>'+r.s+'</small></div><div class="pista"><div class="barra abierta" style="--c:'+CATS[r.cat].c+';left:0;width:'+w+'%;animation-delay:'+(j*150)+'ms">'+r.et+'</div>'+(HOY>='2026-12-19'&&HOY<='2027-01-17'?'<div class="marcahoy" style="left:'+pos(HOY)+'%"></div>':'')+'</div>';
+    fs.appendChild(row);
+  });
+}
+function todo(){pintaFiltros();pintaCal();pintaPanel()}
+sel=conEv.find(f=>f>=HOY)||conEv[0];
+todo();pintaRutas();
+
+// nieve
+const cv=document.getElementById('nieve'),cx=cv.getContext('2d');let W,H,cop=[];
+function rs(){W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio;cop=Array.from({length:Math.round(W*H/26000)},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.8+.5)*devicePixelRatio,v:Math.random()*.5+.2,o:Math.random()*6}))}
+function loop(t){cx.clearRect(0,0,W,H);cx.fillStyle='#fff';for(const p of cop){p.y+=p.v*devicePixelRatio;p.x+=Math.sin(t/1600+p.o)*.3;if(p.y>H){p.y=-5;p.x=Math.random()*W}cx.globalAlpha=.35+p.r/6;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}requestAnimationFrame(loop)}
+addEventListener('resize',rs);rs();requestAnimationFrame(loop);
+// altura para iframe
+const enviaAlto=()=>parent.postMessage({alto:document.body.scrollHeight},'*');addEventListener('load',enviaAlto);addEventListener('resize',enviaAlto);
+</script>
+</body>
+</html>
