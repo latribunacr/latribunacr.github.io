@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ciudad Real frente a las grandes provincias exportadoras de vino</title>
+<link rel="stylesheet" href="estilo.css?v=1">
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<style>
+.vistas{display:flex;gap:0;background:#fff;border:1.5px solid var(--suave);border-radius:10px;overflow:hidden;width:max-content;margin-bottom:10px}
+.vistas button{font:600 13px Inter,sans-serif;border:0;background:none;padding:8px 14px;cursor:pointer;color:var(--gris)}
+.vistas button.on{background:var(--azul);color:#fff}
+.chips-t{font-size:12px;color:var(--gris);font-weight:600;margin:2px 0 6px}
+</style>
+</head><body><div class="pieza">
+<div class="antetitulo">La carrera de las provincias</div>
+<h1>De quinta a segunda: Ciudad Real ya solo mira a <em>Barcelona</em></h1>
+<div class="vistas"><button class="on" data-v="eur">Millones de euros</button><button data-v="rk">Puesto en España</button></div>
+<div class="chips-t">Compara con</div>
+<div class="controles" id="chips"></div>
+<div class="lienzo" id="c"><div class="tip" id="tip"></div></div>
+<div class="pie"><span>Fuente: <b>DataComex</b></span><span><b>La Tribuna</b></span></div>
+</div>
+<script>
+const fmt=d3.formatLocale({decimal:',',thousands:'.',grouping:[3]}); const f1=fmt.format(',.1f'), f0=fmt.format(',.0f');
+const AN=d3.range(1995,2026); let R,K,vista='eur',sel='Barcelona';
+fetch('datos.json?v=1').then(r=>r.json()).then(d=>{R=d.riv;K=d.rk;chips();dibuja();});
+document.querySelectorAll('.vistas button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.vistas button').forEach(x=>x.classList.remove('on'));b.classList.add('on');vista=b.dataset.v;dibuja();});
+addEventListener('resize',()=>R&&dibuja());
+function chips(){const c=document.getElementById('chips');Object.keys(R).filter(p=>p!='Ciudad Real').forEach(p=>{const b=document.createElement('button');b.className='btn riv'+(p==sel?' on':'');b.textContent=p;b.onclick=()=>{sel=p;c.querySelectorAll('.btn').forEach(x=>x.classList.toggle('on',x.textContent==p));dibuja();};c.appendChild(b);});}
+function dibuja(){
+  const cont=document.getElementById('c'), tip=document.getElementById('tip');
+  d3.select(cont).select('svg').remove();
+  const W=cont.clientWidth, H=Math.max(310,Math.min(440,W*.58)), m={t:14,r:W<520?84:110,b:30,l:vista=='eur'?40:30};
+  const S=vista=='eur'?R:K;
+  const x=d3.scaleLinear().domain([1995,2025]).range([m.l,W-m.r]);
+  const y=vista=='eur'?d3.scaleLinear().domain([0,560]).range([H-m.b,m.t]):d3.scaleLinear().domain([15.5,0.5]).range([H-m.b,m.t]);
+  const svg=d3.select(cont).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H);
+  svg.append('g').attr('class','eje').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickValues(W<520?[1995,2005,2015,2025]:[1995,2000,2005,2010,2015,2020,2025]).tickFormat(d=>d).tickSize(0).tickPadding(10));
+  svg.append('g').attr('class','eje').attr('transform',`translate(${m.l},0)`).call(vista=='eur'?d3.axisLeft(y).ticks(5).tickSize(-(W-m.l-m.r)).tickFormat(f0):d3.axisLeft(y).tickValues([1,2,3,5,10,15]).tickSize(-(W-m.l-m.r)).tickFormat(v=>v+'.º')).selectAll('line').attr('stroke-dasharray','2 3');
+  // Fenavin
+  svg.append('line').attr('x1',x(2001)).attr('x2',x(2001)).attr('y1',m.t).attr('y2',H-m.b).attr('stroke','#F28C28').attr('stroke-dasharray','4 4');
+  svg.append('text').attr('x',x(2001)+5).attr('y',vista=='eur'?m.t+10:H-m.b-8).attr('font-size',11).attr('font-weight',700).attr('fill','#F28C28').text('1.ª Fenavin');
+  const ln=d3.line().x((v,i)=>x(AN[i])).y(v=>y(v)).curve(vista=='eur'?d3.curveMonotoneX:d3.curveLinear);
+  const orden=Object.keys(S).sort((a,b)=>(a=='Ciudad Real'?2:a==sel?1:0)-(b=='Ciudad Real'?2:b==sel?1:0));
+  const col=p=>p=='Ciudad Real'?'#004688':p==sel?'#F28C28':'#C9D6E2';
+  orden.forEach(p=>{
+    const pa=svg.append('path').datum(S[p]).attr('d',ln).attr('fill','none').attr('stroke',col(p)).attr('stroke-width',p=='Ciudad Real'||p==sel?3:1.5).attr('stroke-linejoin','round');
+    if(p=='Ciudad Real'||p==sel){const L=pa.node().getTotalLength();pa.attr('stroke-dasharray',L).attr('stroke-dashoffset',L).transition().duration(900).attr('stroke-dashoffset',0);}
+  });
+  // etiquetas finales sin choque
+  const lab=['Ciudad Real',sel].map(p=>({p,yy:y(S[p][30])}));
+  if(Math.abs(lab[0].yy-lab[1].yy)<30){const mid=(lab[0].yy+lab[1].yy)/2, up=S['Ciudad Real'][30]>S[sel][30]==(vista=='eur');lab[0].yy=mid+(up?-15:15);lab[1].yy=mid+(up?15:-15);}
+  lab.forEach(l=>{
+    svg.append('circle').attr('cx',x(2025)).attr('cy',y(S[l.p][30])).attr('r',5).attr('fill',col(l.p)).attr('stroke','#FAF7F2').attr('stroke-width',2);
+    const t=svg.append('text').attr('x',x(2025)+10).attr('y',l.yy).attr('font-size',12.5).attr('font-weight',700).attr('fill','#1f2a36');
+    t.append('tspan').attr('x',x(2025)+10).attr('dy','-.15em').text(l.p);
+    t.append('tspan').attr('x',x(2025)+10).attr('dy','1.2em').attr('font-weight',500).attr('fill','#6b7b8a').text(vista=='eur'?f0(R[l.p][30])+' M€':K[l.p][30]+'.ª');
+  });
+  const cur=svg.append('line').attr('y1',m.t).attr('y2',H-m.b).attr('stroke','#9FB3C4').attr('opacity',0);
+  svg.append('rect').attr('x',m.l).attr('y',0).attr('width',W-m.l-m.r).attr('height',H).attr('fill','transparent')
+   .on('mousemove touchmove',ev=>{
+     const sx=svg.node().getBoundingClientRect().width/W;
+     const [mx]=d3.pointer(ev.touches?ev.touches[0]:ev,svg.node()); const yr=Math.max(1995,Math.min(2025,Math.round(x.invert(mx/sx*sx))));
+     const i=yr-1995; cur.attr('x1',x(yr)).attr('x2',x(yr)).attr('opacity',1);
+     const top=Object.keys(R).sort((a,b)=>R[b][i]-R[a][i]);
+     tip.innerHTML=`<div class="t">${yr}</div>`+top.map(p=>`<div style="${p=='Ciudad Real'?'color:#004688;font-weight:700':p==sel?'color:#c96a10;font-weight:700':'color:#6b7b8a'}">${K[p][i]}.ª ${p} · ${f0(R[p][i])} M€</div>`).join('');
+     const px=x(yr)*sx; tip.style.left=(px>cont.clientWidth*.55?px-tip.offsetWidth-14:px+14)+'px'; tip.style.top='10px'; tip.style.opacity=1;
+   }).on('mouseleave',()=>{tip.style.opacity=0;cur.attr('opacity',0);});
+}
+</script></body></html>

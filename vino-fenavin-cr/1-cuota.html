@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El peso de Ciudad Real en el vino que exporta España</title>
+<link rel="stylesheet" href="estilo.css?v=1">
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+</head><body><div class="pieza">
+<div class="antetitulo">25 años de Fenavin</div>
+<h1>Uno de cada seis euros del vino que vende España fuera sale de <em>Ciudad Real</em></h1>
+<div class="cifras">
+  <div class="cifra"><b>×5</b><span>exportaciones de vino de 2000 a 2025</span></div>
+  <div class="cifra"><b class="n">7,3% → 15,7%</b><span>peso en el vino exportado por España</span></div>
+  <div class="cifra"><b>5.ª → 2.ª</b><span>puesto entre las provincias</span></div>
+</div>
+<div class="controles">
+  <button class="btn on" data-m="sh">Peso en España</button>
+  <button class="btn" data-m="eur">Millones de euros</button>
+</div>
+<div class="lienzo" id="c"><div class="tip" id="tip"></div></div>
+<div class="leyenda"><span><i style="background:var(--naranja)"></i>Año con Fenavin</span><span><i style="background:var(--azul)"></i>Ciudad Real</span></div>
+<div class="pie"><span>Fuente: <b>DataComex</b></span><span><b>La Tribuna</b></span></div>
+</div>
+<script>
+const FER={2001:'I',2003:'II',2005:'III',2007:'IV',2009:'V',2011:'VI',2013:'VII',2015:'VIII',2017:'IX',2019:'X',2022:'XI',2023:'XII',2025:'XIII'};
+const fmt=d3.formatLocale({decimal:',',thousands:'.',grouping:[3]});
+const f1=fmt.format(',.1f'), f0=fmt.format(',.0f');
+let modo='sh', D;
+fetch('datos.json?v=1').then(r=>r.json()).then(d=>{D=d.cuota;dibuja();});
+document.querySelectorAll('.btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');modo=b.dataset.m;dibuja();});
+addEventListener('resize',()=>D&&dibuja());
+function dibuja(){
+  const cont=document.getElementById('c'), tip=document.getElementById('tip');
+  d3.select(cont).select('svg').remove();
+  const W=cont.clientWidth, H=Math.max(300,Math.min(420,W*.55)), m={t:26,r:16,b:30,l:modo=='sh'?38:44};
+  const data=modo=='sh'?D:D.filter(d=>!d.parcial);
+  const val=d=>modo=='sh'?d.sh:d.eur;
+  const x=d3.scaleLinear().domain([1995,2026]).range([m.l,W-m.r]);
+  const y=d3.scaleLinear().domain([0,modo=='sh'?18:500]).range([H-m.b,m.t]);
+  const svg=d3.select(cont).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H);
+  const df=svg.append('defs').append('linearGradient').attr('id','g').attr('x1',0).attr('y1',0).attr('x2',0).attr('y2',1);
+  df.append('stop').attr('offset','0%').attr('stop-color','#004688').attr('stop-opacity',.28);
+  df.append('stop').attr('offset','100%').attr('stop-color','#004688').attr('stop-opacity',.02);
+  svg.append('g').attr('class','eje').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickValues(W<520?[1995,2001,2010,2019,2025]:[1995,2001,2005,2010,2015,2020,2025]).tickFormat(d=>d).tickSize(0).tickPadding(10));
+  svg.append('g').attr('class','eje').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W-m.l-m.r)).tickFormat(v=>modo=='sh'?v+'%':f0(v))).selectAll('line').attr('stroke-dasharray','2 3');
+  // franja antes de Fenavin
+  svg.append('rect').attr('x',x(1995)).attr('y',m.t).attr('width',x(2000.5)-x(1995)).attr('height',H-m.b-m.t).attr('fill','#E8F0F6').attr('opacity',.55);
+  svg.append('text').attr('x',(x(1995)+x(2000.5))/2).attr('y',m.t-8).attr('text-anchor','middle').attr('font-size',11).attr('font-weight',600).attr('fill','#6b7b8a').text('Antes de Fenavin');
+  const area=d3.area().x(d=>x(d.y)).y0(y(0)).y1(d=>y(val(d))).curve(d3.curveMonotoneX);
+  const line=d3.line().x(d=>x(d.y)).y(d=>y(val(d))).curve(d3.curveMonotoneX);
+  svg.append('path').datum(data).attr('d',area).attr('fill','url(#g)');
+  const pth=svg.append('path').datum(data).attr('d',line).attr('fill','none').attr('stroke','#004688').attr('stroke-width',2.5);
+  const L=pth.node().getTotalLength(); pth.attr('stroke-dasharray',L).attr('stroke-dashoffset',L).transition().duration(1100).ease(d3.easeCubicOut).attr('stroke-dashoffset',0);
+  const fe=data.filter(d=>FER[d.y]);
+  svg.selectAll('.fer').data(fe).join('circle').attr('cx',d=>x(d.y)).attr('cy',d=>y(val(d))).attr('r',0).attr('fill','#F28C28').attr('stroke','#FAF7F2').attr('stroke-width',2)
+    .transition().delay((d,i)=>500+i*50).attr('r',5.5);
+  const ult=data[data.length-1];
+  svg.append('text').attr('x',x(ult.y)).attr('y',y(val(ult))-12).attr('text-anchor','end').attr('font-family','Fraunces,serif').attr('font-weight',800).attr('font-size',18).attr('fill','#004688')
+    .text(modo=='sh'?f1(ult.sh)+'% en 2026':f0(ult.eur)+' M€ en 2025');
+  const cur=svg.append('line').attr('y1',m.t).attr('y2',H-m.b).attr('stroke','#9FB3C4').attr('opacity',0);
+  const pt=svg.append('circle').attr('r',6).attr('fill','#fff').attr('stroke','#004688').attr('stroke-width',2.5).attr('opacity',0);
+  svg.append('rect').attr('x',m.l).attr('y',0).attr('width',W-m.l-m.r).attr('height',H).attr('fill','transparent')
+   .on('mousemove touchmove',ev=>{
+     const [mx]=d3.pointer(ev.touches?ev.touches[0]:ev,svg.node()); const yr=Math.round(x.invert(mx));
+     const d=data.find(e=>e.y==yr); if(!d) return;
+     cur.attr('x1',x(d.y)).attr('x2',x(d.y)).attr('opacity',1); pt.attr('cx',x(d.y)).attr('cy',y(val(d))).attr('opacity',1);
+     tip.innerHTML=`<div class="t">${d.y}${d.parcial?' (ene-sep)':''}</div>${FER[d.y]?`<div style="color:#F28C28;font-weight:700">${FER[d.y]} edición de Fenavin</div>`:''}
+       <div><b>${f1(d.eur)} M€</b> <span class="k">exportados</span></div><div><b>${f1(d.sh)}%</b> <span class="k">del total de España</span></div><div><b>${d.rk}.ª</b> <span class="k">provincia</span></div>`;
+     const sx=svg.node().getBoundingClientRect().width/W, px=x(d.y)*sx;
+     tip.style.left=(px>cont.clientWidth*.6?px-tip.offsetWidth-14:px+14)+'px'; tip.style.top=(y(val(d))*sx-20)+'px'; tip.style.opacity=1;
+   }).on('mouseleave',()=>{tip.style.opacity=0;cur.attr('opacity',0);pt.attr('opacity',0);});
+}
+</script></body></html>

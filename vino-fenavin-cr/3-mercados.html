@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Los mercados del vino de Ciudad Real</title>
+<link rel="stylesheet" href="estilo.css?v=1">
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<style>
+.fila{display:grid;grid-template-columns:118px 1fr 64px;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #eee7dd;cursor:default}
+.fila:hover{background:#fff}
+.pais{font-weight:600;font-size:14px}
+.valor{font-family:Fraunces,serif;font-weight:800;font-size:17px;color:var(--azul);text-align:right}
+.barra{position:relative;height:22px}
+.barra .eje0{position:absolute;inset:10px 0 auto 0;height:2px;background:#ece5da;border-radius:2px}
+.barra .tramo{position:absolute;top:9px;height:4px;background:linear-gradient(90deg,#C9D6E2,#004688);border-radius:2px;transition:all .8s cubic-bezier(.2,.8,.2,1)}
+.barra .p{position:absolute;top:3px;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:2.5px solid var(--fondo);transition:left .8s cubic-bezier(.2,.8,.2,1)}
+.p.a{background:#9FB3C4}.p.b{background:var(--azul)}
+.cab{display:grid;grid-template-columns:118px 1fr 64px;gap:10px;font-size:11.5px;color:var(--gris);font-weight:600;padding-bottom:4px}
+.escala{position:relative;height:14px}.escala span{position:absolute;transform:translateX(-50%)}.escala span:first-child{transform:none}
+@media(max-width:520px){.fila,.cab{grid-template-columns:92px 1fr 52px}.pais{font-size:13px}}
+</style>
+</head><body><div class="pieza">
+<div class="antetitulo">Mercados</div>
+<h1>Más de un tercio del vino español que compran Alemania y Francia sale de <em>Ciudad Real</em></h1>
+<div class="controles">
+  <button class="btn on" data-m="s">Peso en el vino español del país</button>
+  <button class="btn" data-m="e">Millones de euros</button>
+</div>
+<div class="leyenda" style="margin:0 0 10px"><span><i style="background:#9FB3C4"></i>2000</span><span><i style="background:var(--azul)"></i>2025</span></div>
+<div class="cab"><span></span><div class="escala" id="esc"></div><span style="text-align:right">2025</span></div>
+<div id="filas" style="position:relative"><div class="tip" id="tip"></div></div>
+<div class="pie"><span>Fuente: <b>DataComex</b></span><span><b>La Tribuna</b></span></div>
+</div>
+<script>
+const fmt=d3.formatLocale({decimal:',',thousands:'.',grouping:[3]}); const f1=fmt.format(',.1f');
+let M,modo='s';
+fetch('datos.json?v=1').then(r=>r.json()).then(d=>{M=d.mer;pinta();});
+document.querySelectorAll('.btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');modo=b.dataset.m;pinta();});
+function pinta(){
+  const C=document.getElementById('filas'), tip=document.getElementById('tip');
+  const a=modo=='s'?'s0':'cr0', b=modo=='s'?'s1':'cr1', mx=modo=='s'?40:130;
+  const datos=[...M].sort((p,q)=>q[b]-p[b]);
+  document.getElementById('esc').innerHTML=(modo=='s'?[0,10,20,30,40].map(v=>v+'%'):[0,30,60,90,120].map(v=>v)).map((v,i)=>`<span style="left:${i*25}%">${v}</span>`).join('');
+  const sc=v=>Math.min(100,v/mx*100);
+  let fs=C.querySelectorAll('.fila');
+  if(!fs.length){datos.forEach(d=>{const f=document.createElement('div');f.className='fila';f.dataset.p=d.p;f.innerHTML=`<span class="pais">${d.p}</span><div class="barra"><div class="eje0"></div><div class="tramo"></div><div class="p a" style="left:0"></div><div class="p b" style="left:0"></div></div><span class="valor"></span>`;C.appendChild(f);
+    f.onmousemove=ev=>{const r=C.getBoundingClientRect();tip.innerHTML=`<div class="t">${d.p}</div><div><b>${f1(d.cr0)} → ${f1(d.cr1)} M€</b> <span class="k">desde Ciudad Real</span></div><div><b>${f1(d.s0)}% → ${f1(d.s1)}%</b> <span class="k">del vino español que compra</span></div><div class="k">España vende allí ${f1(d.es1)} M€ (2025)</div>`;tip.style.left=Math.min(ev.clientX-r.left+12,r.width-tip.offsetWidth-4)+'px';tip.style.top=(ev.clientY-r.top+14)+'px';tip.style.opacity=1;};
+    f.onmouseleave=()=>tip.style.opacity=0;});fs=C.querySelectorAll('.fila');}
+  // reordenar
+  datos.forEach(d=>C.appendChild(C.querySelector(`.fila[data-p="${d.p}"]`)));
+  datos.forEach(d=>{const f=C.querySelector(`.fila[data-p="${d.p}"]`);const x0=sc(d[a]),x1=sc(d[b]);
+    f.querySelector('.p.a').style.left=x0+'%';f.querySelector('.p.b').style.left=x1+'%';
+    const t=f.querySelector('.tramo');t.style.left=Math.min(x0,x1)+'%';t.style.width=Math.abs(x1-x0)+'%';
+    f.querySelector('.valor').textContent=modo=='s'?f1(d[b])+'%':f1(d[b]);});
+}
+</script></body></html>
