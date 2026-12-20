@@ -53,6 +53,12 @@ svg{display:block;width:100%;height:100%}
 .tip b{font-family:'Instrument Serif';font-size:22px;font-weight:400;color:var(--n);display:block;line-height:1}
 .tip.cr{border-top:4px solid var(--r)}
 .tip .t{font-weight:800;color:var(--r);font-size:12px;margin:2px 0}
+.bl{transform-box:fill-box;transform-origin:center;animation:drop .9s cubic-bezier(.3,1.4,.5,1) both}
+.bl.p2{animation-delay:.45s}
+@keyframes drop{0%{opacity:0;transform:translateY(-140px) rotate(-240deg)}100%{opacity:1;transform:none}}
+.bnum{font-family:Inter;font-weight:800;fill:#3a2408;letter-spacing:.5px}
+.bcap{font-family:Inter;font-weight:700;font-size:10.5px;fill:var(--m);letter-spacing:1.2px}
+.wire{stroke:#9a8a6a;stroke-width:1.5}
 @media(max-width:860px){
  .step{align-items:flex-end;padding:0 12px calc(var(--vh)*0.04)}
  .card{max-width:none;width:100%;padding:15px 17px;opacity:0}
@@ -65,21 +71,18 @@ svg{display:block;width:100%;height:100%}
 <div class="story" id="story">
  <div class="stage" id="stage"><svg id="sv"></svg><div class="tip" id="tip"></div></div>
  <div class="steps" id="steps">
-  <section class="step intro" data-s="0"><div class="card"><h1>Las cuentas <em>del Gordo</em></h1><p>Cada punto es un primer premio del Sorteo de Navidad desde 1812: <b>216 Gordos</b>, colocados según el año y el número que salió del bombo. Los <span class="r">seis rojos</span> son los que pararon en la provincia de Ciudad Real. Toca cualquiera para ver su historia.</p></div></section>
-  <section class="step" data-s="1"><div class="card"><div class="n">65 de 216</div><h2>Los números bajos parecen tener imán</h2><p>Casi uno de cada tres Gordos ha caído <b>por debajo del 10.000</b>, una franja que hoy reúne solo una de cada diez bolas. En ella están <span class="r">tres de los seis de la provincia</span>: el 00.675, el 03.347 y el 05.490.</p></div></section>
-  <section class="step" data-s="2"><div class="card"><div class="n">55.000</div><h2>La trampa está en el bombo</h2><p>Durante décadas no existieron los 100.000 números de hoy. Cuando el Gordo llegó por primera vez a Ciudad Real, en <span class="r">1962</span>, jugaban 55.000. En los años treinta, entre 35.000 y 40.000. Todo lo que queda <b>por encima de la línea</b> no estaba en el bombo. El dossier oficial da la emisión desde 1926.</p></div></section>
-  <section class="step" data-s="3"><div class="card"><div class="n">88.008</div><h2>Los números altos son recién llegados</h2><p>El primer Gordo por encima del 60.000 salió en <b>1980</b> y el primero por encima del 70.000, en <b>2009</b>. Del 80.000 en adelante solo hay dos, y uno tiene acento manchego: el <span class="r">88.008</span> que en 2023 dejó un décimo en Alcázar de San Juan, el Gordo más alto de la historia.</p></div></section>
-  <section class="step" data-s="4"><div class="card"><div class="n">8 de 17</div><h2>La racha del siete</h2><p>Con el bombo ya crecido, casi la mitad de los Gordos desde 2009 han empezado por 7, incluidos los dos últimos: el <span class="g">72.480</span> y el <span class="g">79.432</span>. Pura casualidad, pero llamativa.</p></div></section>
-  <section class="step" data-s="5"><div class="card"><div class="n">32 contra 8</div><h2>El 5 manda en el reintegro</h2><p>Apilados por su última cifra, el <span class="g">5</span> gana con 32 Gordos y el 1 se queda en ocho. Uno de esos ocho escasos es el <span class="r">19.381</span> que hizo millonaria a Calzada de Calatrava.</p></div></section>
-  <section class="step" data-s="6"><div class="card"><div class="n">85</div><h2>La terminación reina</h2><p>El <span class="g">85</span> suma siete Gordos y quince terminaciones no han salido nunca. Las de la provincia tienen su gracia: el <span class="r">75</span> de 1962 y el <span class="r">90</span> de 2022 están entre las más repetidas, con cinco cada una, y el <span class="r">83</span> de Socuéllamos es la única vez que el Gordo ha acabado así.</p></div></section>
-  <section class="step" data-s="7"><div class="card"><div class="n">2 veces</div><h2>Números con bis</h2><p>Solo dos números han repetido Gordo: el <span class="g">15.640</span>, en 1956 y 1978, y el <span class="g">20.297</span>, en 1903 y 2006, con más de un siglo de por medio.</p></div></section>
-  <section class="step crs" data-s="8" data-y="1962"><div class="card"><span class="cnt">1 de 6</span><div class="k">Ciudad Real · 1962</div><div class="n">00.675</div><p>Ciento cincuenta años después del primer sorteo, el Gordo se estrena en la provincia. <b>Treinta millones de pesetas</b> para los trabajadores de Dragados, en participaciones de 10 a 75 pesetas. Desde entonces no ha salido otro Gordo tan bajo.</p></div></section>
-  <section class="step crs" data-s="9" data-y="1970"><div class="card"><span class="cnt">2 de 6</span><div class="k">Calzada de Calatrava · 1970</div><div class="n">19.381</div><p>Una serie completa, <b>75 millones de pesetas</b>, y el mismo día un sexto premio para el pueblo. Acaba en 1, la última cifra más rara de toda la historia del Gordo.</p></div></section>
-  <section class="step crs" data-s="10" data-y="1988"><div class="card"><span class="cnt">3 de 6</span><div class="k">Socuéllamos · 1988</div><div class="n">21.583</div><p>La administración número 1 troceó una serie en participaciones casi siempre de una en una: <b>250 millones de pesetas</b> y más de cien vecinos con dos millones cada uno. Después llegaron treinta años sin Gordo.</p></div></section>
-  <section class="step crs" data-s="11" data-y="2018"><div class="card"><span class="cnt">4 de 6</span><div class="k">Ciudad Real · 2018</div><div class="n">03.347</div><p>El regreso, casi de puntillas: la máquina del quiosco de prensa de la Plaza del Pilar selló <b>un solo décimo</b>. 400.000 euros.</p></div></section>
-  <section class="step crs" data-s="12" data-y="2022"><div class="card"><span class="cnt">5 de 6</span><div class="k">Ciudad Real · 2022</div><div class="n">05.490</div><p>Loterías Carmona, en la calle Alarcos, vendió <b>un décimo</b> que había llegado por un intercambio con otra administración. Fue uno de los Gordos más repartidos: setenta administraciones de toda España.</p></div></section>
-  <section class="step crs" data-s="13" data-y="2023"><div class="card"><span class="cnt">6 de 6</span><div class="k">Alcázar de San Juan · 2023</div><div class="n">88.008</div><p>La administración de la Plaza del Arenal validó <b>un décimo</b> del número más alto que ha ganado nunca. Tres Gordos en seis años, después de tres en dos siglos.</p></div></section>
-  <section class="step xp" data-s="14"><div class="card"><div class="n">Tu turno</div><h2>Explora los 216 Gordos</h2><p>Escribe una terminación de dos cifras o resalta los de la provincia. Toca cualquier punto para ver el número.</p>
+  <section class="step intro" data-s="0"><div class="card"><h1>Seis Gordos <em>con acento manchego</em></h1><p>Cada punto es un primer premio del Sorteo de Navidad desde 1812: <b>216 Gordos</b>, según el año y el número que salió del bombo. Solo <span class="r">seis</span> pararon en la provincia de Ciudad Real. Así salieron sus bolas.</p></div></section>
+  <section class="step crs" data-s="1" data-y="1962"><div class="card"><span class="cnt">1 de 6</span><div class="k">Ciudad Real · 1962</div><h2>Ciento cincuenta años de espera</h2><p>El 22 de diciembre de 1962 el Gordo se estrenó en la provincia. <b>Treinta millones de pesetas</b> se quedaron en la capital y fueron a parar a los trabajadores de la delegación de Dragados, que lo llevaban en participaciones de entre 10 y 75 pesetas. No ha vuelto a salir un Gordo tan bajo: para encontrar uno por debajo hay que irse a 1866.</p></div></section>
+  <section class="step crs" data-s="2" data-y="1970"><div class="card"><span class="cnt">2 de 6</span><div class="k">Calzada de Calatrava · 1970</div><h2>Una serie entera para el pueblo</h2><p>Ocho años más tarde la fiesta se mudó a Calzada de Calatrava. El 19.381 llevó al pueblo <b>una serie completa, 75 millones de pesetas</b>, y esa misma mañana cayó allí también un sexto premio, el 11.297, con otro medio millón. Fueron días de fiesta en las calles calzeñas.</p></div></section>
+  <section class="step crs" data-s="3" data-y="1988"><div class="card"><span class="cnt">3 de 6</span><div class="k">Socuéllamos · 1988</div><h2>Cien millonarios de golpe</h2><p>La administración número 1, de Eliodoro Delgado, había vendido una serie del 21.583 troceada en participaciones, casi todas de una en una. Fueron <b>250 millones de pesetas</b>, y más de cien vecinos se encontraron con dos millones cada uno. El cruce de calles junto a la administración quedó colapsado.</p></div></section>
+  <section class="step crs" data-s="4" data-y="2018"><div class="card"><span class="cnt">4 de 6</span><div class="k">Ciudad Real · 2018</div><h2>El regreso, de puntillas</h2><p>Tras treinta años sin Gordo, la máquina del quiosco de prensa de la Plaza del Pilar, en la capital, selló <b>un décimo</b> del 03.347. Un solo boleto y 400.000 euros para su dueño.</p></div></section>
+  <section class="step crs" data-s="5" data-y="2022"><div class="card"><span class="cnt">5 de 6</span><div class="k">Ciudad Real · 2022</div><h2>Un décimo de intercambio</h2><p>Cuatro años después repitió la capital con el 05.490, uno de los Gordos más repartidos que se recuerdan, vendido por setenta administraciones de toda España. Una fue Loterías Carmona, en la calle Alarcos, que <b>consiguió ese décimo</b> en un intercambio con otra administración.</p></div></section>
+  <section class="step crs" data-s="6" data-y="2023"><div class="card"><span class="cnt">6 de 6</span><div class="k">Alcázar de San Juan · 2023</div><h2>El número más alto de la historia</h2><p>Al año siguiente le tocó a Alcázar de San Juan con el 88.008, el número más alto que ha ganado nunca. La administración de la Plaza del Arenal, que lleva la tercera generación de una familia de loteros, validó <b>un décimo</b>.</p></div></section>
+  <section class="step" data-s="7"><div class="card"><div class="n">150, 8, 18, 30...</div><h2>De esperar siglo y medio a tres en seis años</h2><p>El primer Gordo tardó 150 años en llegar, y luego hubo que esperar 8, 18 y 30 años. Desde 2018 han caído tres en seis años, aunque ya como <b>décimos sueltos</b> de 400.000 euros, lejos de las series enteras que repartieron millones de pesetas por Calzada y Socuéllamos.</p></div></section>
+  <section class="step" data-s="8"><div class="card"><div class="n">32 contra 8</div><h2>El 5 manda en el reintegro</h2><p>Apilados por su última cifra, el <span class="g">5</span> gana con 32 Gordos y el 1 se queda en ocho. Uno de esos ocho escasos es el <span class="r">19.381</span> de Calzada de Calatrava.</p></div></section>
+  <section class="step" data-s="9"><div class="card"><div class="n">85</div><h2>La terminación reina</h2><p>El <span class="g">85</span> suma siete Gordos y quince terminaciones no han salido nunca. Las de la provincia tienen su gracia: el <span class="r">75</span> de 1962 y el <span class="r">90</span> de 2022 están entre las más repetidas, con cinco cada una, y el <span class="r">83</span> de Socuéllamos es la única vez que el Gordo ha acabado así.</p></div></section>
+  <section class="step" data-s="10"><div class="card"><div class="n">2 veces</div><h2>Números con bis</h2><p>Solo dos números han repetido Gordo: el <span class="g">15.640</span>, en 1956 y 1978, y el <span class="g">20.297</span>, en 1903 y 2006, con más de un siglo de por medio.</p></div></section>
+  <section class="step xp" data-s="11"><div class="card"><div class="n">Tu turno</div><h2>Explora los 216 Gordos</h2><p>Escribe una terminación de dos cifras o resalta los de la provincia. Toca cualquier punto para ver el número.</p>
    <div class="row"><input id="ter" inputmode="numeric" maxlength="2" placeholder="85" aria-label="Terminación"><button class="c on" id="bcr">Ciudad Real</button><button id="ball">Ver todos</button></div>
    <div class="res" id="xres"></div>
    <p style="margin-top:10px">Con 100.000 bolas en el bombo, <b>todos los números tienen la misma probabilidad</b>: una entre 100.000.</p></div></section>
@@ -90,6 +93,7 @@ const D=[[1812,"03604"],[1813,"08553"],[1814,"23892"],[1815,"33466"],[1816,"3450
 ;
 const EM=[[1926,60000],[1927,60000],[1928,62000],[1929,65000],[1930,35000],[1931,40000],[1932,35000],[1933,35000],[1934,35000],[1935,35000],[1936,36000],[1937,35000],[1938,40000],[1939,35000],[1940,60000],[1941,65000],[1942,45000],[1943,50000],[1944,45000],[1945,50000],[1946,50000],[1947,50000],[1948,55000],[1949,56000],[1950,58000],[1951,60000],[1952,55000],[1953,55000],[1954,58000],[1955,58000],[1956,60000],[1957,55000],[1958,60000],[1959,60000],[1960,60000],[1961,60000],[1962,55000],[1963,55000],[1964,57000],[1965,60000],[1966,62000],[1967,65000],[1968,62000],[1969,60000],[1970,56000],[1971,58000],[1972,60000],[1973,65000],[1974,65000],[1975,65000],[1976,65000],[1977,65000],[1978,65000],[1979,65000],[1980,65000],[1981,70000],[1982,66000],[1983,66000],[1984,66000],[1985,66000],[1986,66000],[1987,66000],[1988,66000],[1989,66000],[1990,66000],[1991,66000],[1992,66000],[1993,66000],[1994,66000],[1995,66000],[1996,66000],[1997,66000],[1998,66000],[1999,66000],[2000,66000],[2001,66000],[2002,66000],[2003,66000],[2004,66000],[2005,85000],[2006,85000],[2007,85000],[2008,85000],[2009,85000],[2010,85000],[2011,100000],[2012,100000],[2013,100000],[2014,100000],[2015,100000],[2016,100000],[2017,100000],[2018,100000],[2019,100000],[2020,100000],[2021,100000],[2022,100000],[2023,100000],[2024,100000],[2025,100000]];
 const CR={1962:'Ciudad Real',1970:'Calzada de Calatrava',1988:'Socuéllamos',2018:'Ciudad Real',2022:'Ciudad Real',2023:'Alcázar de San Juan'};
+const PZ={1962:['PRIMER','PREMIO'],1970:['75.000.000','PESETAS'],1988:['250.000.000','PESETAS'],2018:['4.000.000','EUROS'],2022:['4.000.000','EUROS'],2023:['4.000.000','EUROS']};
 const CRT={1962:'30 millones de pesetas para los trabajadores de Dragados.',1970:'Una serie completa: 75 millones de pesetas.',1988:'250 millones de pesetas en participaciones.',2018:'Un décimo de máquina en el quiosco de la Plaza del Pilar.',2022:'Un décimo en Loterías Carmona, calle Alarcos.',2023:'Un décimo en la Plaza del Arenal. El Gordo más alto de la historia.'};
 const fmt=n=>{n=String(n).padStart(5,'0');return n.slice(0,2)+'.'+n.slice(2)};
 const sv=document.getElementById('sv'),NS='http://www.w3.org/2000/svg',story=document.getElementById('story'),stage=document.getElementById('stage'),tip=document.getElementById('tip');
@@ -130,6 +134,13 @@ function layout(){
  const gs=Math.min(pw,ph)/10,gx=P.l+(pw-gs*10)/2,gy=P.t+(ph-gs*10)/2;
  const cnt2={};DT.forEach(o=>{const k=o.n%100;cnt2[k]=(cnt2[k]||0)+1});
  for(let k=0;k<100;k++){const cx=gx+(k%10)*gs,cy=gy+Math.floor(k/10)*gs;el('rect',{x:cx+1,y:cy+1,width:gs-2,height:gs-2,rx:3,fill:cnt2[k]?'#fff':'none',stroke:cnt2[k]?'#1e35501a':'var(--r)','stroke-dasharray':cnt2[k]?'':'3 3'},gd);txt(gd,cx+4,cy+11,String(k).padStart(2,'0'),'lbl').setAttribute('font-size',Math.max(8,gs/5.5))}
+ const df=el('defs',{});const rg=el('radialGradient',{id:'boj',cx:'35%',cy:'30%',r:'75%'},df);[['0%','#fff6dd'],['45%','#e8cf9a'],['100%','#b58b45']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},rg));
+ const tl=ov.tl=el('g',{class:'ov'});const crd=DT.filter(o=>o.cr),by=H-P.b-6;
+ el('line',{x1:X(1812),x2:X(2025),y1:by,y2:by,stroke:'var(--n)','stroke-width':1.5,opacity:.3},tl);
+ el('circle',{cx:X(1812),cy:by,r:4,fill:'var(--n)'},tl);txt(tl,X(1812),by+18,'1812','tag','middle');
+ [[1812,1962,'150 años'],[1962,1970,'8'],[1970,1988,'18'],[1988,2018,'30'],[2018,2022,'4'],[2022,2023,'1']].forEach(([a,b,l],i)=>{const x1=X(a),x2=X(b),h=Math.min(ph*0.5,(x2-x1)*0.55+18);el('path',{d:`M${x1},${by} Q${(x1+x2)/2},${by-h*1.6} ${x2},${by}`,fill:'none',stroke:'var(--r)','stroke-width':2},tl);if(b-a>=8||!mob||i<4)txt(tl,(x1+x2)/2,by-h*0.8-6,l,'tag r','middle').setAttribute('font-size',b-a>=8?16:12)});
+ crd.forEach(o=>{el('circle',{cx:X(o.y),cy:by,r:6,fill:'var(--r)',stroke:'#fff','stroke-width':1.5},tl)});
+ txt(tl,X(2025),by+18,'2023','tag r','end');
  const byd={},byt={};
  DT.forEach(o=>{
   o.sc=[X(o.y),Y(o.n)];
@@ -155,25 +166,29 @@ function cls(f){DT.forEach(o=>{const c=f(o)||'';o.el.classList.toggle('dim',c===
 function mode(m){DT.forEach(o=>{const p=m==1?o.st:m==2?o.gr:o.sc;o.el.style.transform=`translate(${p[0]}px,${p[1]}px)`;o.el.setAttribute('r',o.rad[m])})}
 function focus(y){const fo=ov.fo;fo.innerHTML='';if(!y)return;const o=DT.find(d=>d.y==y);const[x,yy]=o.sc;
  el('circle',{cx:x,cy:yy,r:12,class:'ring'},fo);el('circle',{cx:x,cy:yy,r:12,fill:'none',stroke:'var(--r)','stroke-width':1.5},fo);
- const right=x<P.l+(W-P.l-P.r)*0.55,ax=right?x+20:x-20,an=right?'start':'end',ty=Math.max(P.t+36,Math.min(yy-6,H-P.b-26));
+ const right=x<P.l+(W-P.l-P.r)*0.5,ax=right?x+20:x-20,an=right?'start':'end',ty=yy<P.t+(mob?110:170)?yy+(mob?72:40):Math.max(P.t+(x<P.l+(W-P.l-P.r)*0.45?(mob?120:200):36),Math.min(yy-6,H-P.b-26));
  txt(fo,ax,ty,fmt(o.n),'callN',an);txt(fo,ax,ty+19,(CR[y]+' · '+y).toUpperCase(),'callT',an);o.el.setAttribute('r',mob?8:10)}
+function balls(y){const fo=ov.fo;const R=mob?34:58,R2=mob?30:50,cx=P.l+(mob?R+6:R+30),cy=P.t+(mob?R+8:R+40),gx=R+R2+(mob?18:26);
+ const n=fmt(DT.find(d=>d.y==y).n),pz=PZ[y];
+ el('line',{x1:cx-R-14,x2:cx+gx+R2+14,y1:cy+R+12,y2:cy+R+12,class:'wire'},fo);
+ const g1=el('g',{class:'bl'},fo);el('circle',{cx,cy,r:R,fill:'url(#boj)',stroke:'#8a6324','stroke-width':1},g1);const t1=txt(g1,cx,cy+R*0.2,n,'bnum','middle');t1.setAttribute('font-size',R*0.5);
+ const g2=el('g',{class:'bl p2'},fo);const c2=cx+gx;el('circle',{cx:c2,cy,r:R2,fill:'url(#boj)',stroke:'#8a6324','stroke-width':1},g2);
+ const fs=pz[0].length>9?R2*0.27:pz[0].length>6?R2*0.34:R2*0.36;const t2=txt(g2,c2,cy-1,pz[0],'bnum','middle');t2.setAttribute('font-size',fs);const t3=txt(g2,c2,cy+R2*0.32,pz[1],'bnum','middle');t3.setAttribute('font-size',R2*0.2);
+ txt(fo,cx,cy+R+28,'NÚMERO','bcap','middle');txt(fo,c2,cy+R+28,'PREMIO','bcap','middle')}
 function xpApply(){const t=xp.ter;const hits=[];
  cls(o=>{const h=t.length===2&&String(o.n%100).padStart(2,'0')===t;if(h)hits.push(o);if(t.length===2)return h?'hi':(xp.cr&&o.cr?'':'dim');return xp.cr?(o.cr?'':'dim'):''});
  const r=document.getElementById('xres');
  if(t.length===2)r.innerHTML=hits.length?`El Gordo ha acabado en <b>${t}</b> ${hits.length===1?'una vez':hits.length+' veces'}: ${hits.map(o=>o.y).join(', ')}.`:`Ningún Gordo ha terminado en <b>${t}</b>.`;else r.innerHTML=''}
 function go(s,force){
  if(s===state&&!force)return;state=s;tip.style.opacity=0;
- mode(s===5?1:s===6?2:0);focus(null);
+ mode(s===8?1:s===9?2:0);focus(null);
  if(s===0){show('ax');cls(()=>'')}
- if(s===1){show('ax','tr');cls(()=>'')}
- if(s===2){show('ax','em');cls(o=>o.y>=1926?'':'dim')}
- if(s===3){show('ax','em','al');cls(o=>o.n>=60000?'hi':'dim')}
- if(s===4){show('ax','r7');cls(o=>o.y>=2009?(o.n>=70000&&o.n<80000?'hi':''):'dim')}
- if(s===5){show('sk');cls(o=>o.n%10===5?'hi':o.n%10===1?'':'dim')}
- if(s===6){show('gd');cls(o=>o.n%100===85?'hi':o.cr?'':'dim')}
- if(s===7){show('ax','rp');cls(o=>o.n===15640||o.n===20297?'hi':'dim')}
- if(s>=8&&s<=13){const y=+steps.find(e=>+e.dataset.s===s).dataset.y;show('ax','fo');cls(o=>o.cr?(o.y===y?'':'dim'):'dim');focus(y)}
- if(s===14){show('ax','cr');xpApply()}
+ if(s>=1&&s<=6){const y=+steps.find(e=>+e.dataset.s===s).dataset.y;show('ax','fo');cls(o=>o.cr?(o.y===y?'':'dim'):'dim');focus(y);balls(y)}
+ if(s===7){show('tl');cls(()=>'dim');DT.forEach(o=>o.el.style.opacity=0)}else DT.forEach(o=>o.el.style.opacity='')
+ if(s===8){show('sk');cls(o=>o.n%10===5?'hi':o.n%10===1?'':'dim')}
+ if(s===9){show('gd');cls(o=>o.n%100===85?'hi':o.cr?'':'dim')}
+ if(s===10){show('ax','rp');cls(o=>o.n===15640||o.n===20297?'hi':'dim')}
+ if(s===11){show('ax','cr');xpApply()}
 }
 const ter=document.getElementById('ter');
 ter.addEventListener('input',()=>{ter.value=ter.value.replace(/\D/g,'').slice(0,2);xp.ter=ter.value;xpApply()});
