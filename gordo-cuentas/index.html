@@ -8,26 +8,33 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--cr);color:var(--n);font-family:Inter,sans-serif}
 .story{position:relative}
-.stage{position:absolute;left:0;top:0;width:100%;height:var(--vh);overflow:hidden;will-change:transform}
+.stage{position:absolute;left:0;top:0;width:100%;height:var(--vh);overflow:hidden;will-change:transform;z-index:1}
 svg{display:block;width:100%;height:100%}
-.dot{transition:transform 1s cubic-bezier(.6,.05,.25,1),fill .5s,opacity .5s;fill:var(--n);opacity:.8}
+.dot{transition:transform 1s cubic-bezier(.6,.05,.25,1),fill .5s,opacity .5s;fill:var(--n);opacity:.8;cursor:pointer}
 .dot.dim{opacity:.13}
 .dot.hi{fill:var(--g);opacity:1}
-.dot.red{fill:var(--r);opacity:1}
-.ov{opacity:0;transition:opacity .6s}
+.dot.red{fill:var(--r);opacity:1;stroke:#fff;stroke-width:1.5}
+.dot.red.dim{opacity:.55}
+.ring{fill:none;stroke:var(--r);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2.2)}}
+.ov{opacity:0;transition:opacity .6s;pointer-events:none}
 .ov.on{opacity:1}
 .ax text,.lbl{font-family:Inter;font-size:11px;fill:var(--m)}
 .ax line{stroke:#1e355014}
 .big{font-family:'Instrument Serif';fill:var(--n)}
 .tag{font-family:Inter;font-weight:800;font-size:12px;fill:var(--n);paint-order:stroke;stroke:var(--cr);stroke-width:4px}
 .tag.r{fill:var(--r)}.tag.g{fill:var(--g)}
+.callN{font-family:'Instrument Serif';font-size:34px;fill:var(--r);paint-order:stroke;stroke:var(--cr);stroke-width:6px}
+.callT{font-family:Inter;font-weight:800;font-size:13px;fill:var(--n);paint-order:stroke;stroke:var(--cr);stroke-width:5px;letter-spacing:.3px}
 .steps{position:relative;z-index:2;pointer-events:none}
 .step{min-height:calc(var(--vh)*0.95);display:flex;align-items:center;padding:0 24px}
 .step:first-child{min-height:calc(var(--vh)*0.85)}
 .step:last-child{min-height:var(--vh)}
-.card{pointer-events:auto;max-width:330px;background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 10px 30px rgba(30,53,80,.13);border-top:5px solid var(--n);opacity:.35;transition:opacity .4s,transform .4s;transform:translateY(12px)}
+.card{pointer-events:auto;max-width:340px;background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 10px 30px rgba(30,53,80,.13);border-top:5px solid var(--n);opacity:.35;transition:opacity .4s,transform .4s;transform:translateY(12px)}
 .step.act .card{opacity:1;transform:none}
+.step.crs .card{border-top-color:var(--r)}
 .card .n{font-family:'Instrument Serif';font-size:46px;line-height:.95;color:var(--r);margin-bottom:8px}
+.card .k{font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--r);margin-bottom:4px}
 .card h2{font-size:19px;line-height:1.2;font-weight:800;margin-bottom:8px}
 .card p{font-size:15px;line-height:1.5;color:#33465c}
 .card b{color:var(--n)}
@@ -35,84 +42,94 @@ svg{display:block;width:100%;height:100%}
 .intro .card{border-top-color:var(--r)}
 .intro h1{font-family:'Instrument Serif';font-weight:400;font-size:40px;line-height:1;margin-bottom:10px}
 .intro h1 em{color:var(--r)}
+.cnt{display:inline-block;background:var(--r);color:#fff;font-weight:800;font-size:11px;border-radius:10px;padding:2px 8px;margin-bottom:8px}
+.xp .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.xp button{font-family:inherit;font-weight:700;font-size:13px;border:1.5px solid var(--n);background:#fff;color:var(--n);border-radius:20px;padding:5px 11px;cursor:pointer}
+.xp button.c{border-color:var(--r);color:var(--r)}
+.xp button.c.on{background:var(--r);color:#fff}
+.xp input{font-family:'Instrument Serif';font-size:24px;width:62px;text-align:center;border:1.5px solid var(--g);border-radius:10px;padding:2px 4px;color:var(--n);background:#fffaf0}
+.xp .res{font-size:14px;margin-top:8px;min-height:20px;color:#33465c}
+.tip{position:absolute;pointer-events:none;background:#fff;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.35;box-shadow:0 6px 18px rgba(30,53,80,.25);opacity:0;transition:opacity .15s;max-width:240px;z-index:5;color:#33465c}
+.tip b{font-family:'Instrument Serif';font-size:22px;font-weight:400;color:var(--n);display:block;line-height:1}
+.tip.cr{border-top:4px solid var(--r)}
+.tip .t{font-weight:800;color:var(--r);font-size:12px;margin:2px 0}
 @media(max-width:860px){
  .step{align-items:flex-end;padding:0 12px calc(var(--vh)*0.04)}
  .card{max-width:none;width:100%;padding:15px 17px;opacity:0}
  .step.act .card{opacity:.97}
  .card .n{font-size:36px}.card h2{font-size:17px}.card p{font-size:14px}
  .intro h1{font-size:32px}
+ .callN{font-size:26px}
 }
 </style></head><body>
 <div class="story" id="story">
- <div class="stage" id="stage"><svg id="sv"></svg></div>
+ <div class="stage" id="stage"><svg id="sv"></svg><div class="tip" id="tip"></div></div>
  <div class="steps" id="steps">
-  <section class="step intro" data-s="0"><div class="card"><h1>Las cuentas <em>del Gordo</em></h1><p>Cada punto es un primer premio del Sorteo de Navidad desde 1812: <b>216 Gordos</b>, colocados según el año y el número que salió del bombo.</p></div></section>
-  <section class="step" data-s="1"><div class="card"><div class="n">65 de 216</div><h2>Los números bajos parecen tener imán</h2><p>Casi uno de cada tres Gordos ha caído <b>por debajo del 10.000</b>, una franja que hoy reúne solo una de cada diez bolas. Entre el 10.001 y el 30.000 hay 74, y en todo lo que va del 30.001 al 99.999, apenas 77.</p></div></section>
-  <section class="step" data-s="2"><div class="card"><div class="n">35.000</div><h2>La trampa está en el bombo</h2><p>Durante décadas no existieron los 100.000 números de hoy. En los años treinta jugaban entre 35.000 y 40.000; en 1962, 55.000; de 1982 a 2004, 66.000. Todo lo que queda <b>por encima de la línea</b> no estaba en el bombo. El dossier oficial da la emisión desde 1926.</p></div></section>
-  <section class="step" data-s="3"><div class="card"><div class="n">2009</div><h2>Los números altos son recién llegados</h2><p>El primer Gordo por encima del 60.000 salió en <b>1980</b> y el primero por encima del 70.000 no llegó hasta <b>2009</b>. Del 80.000 en adelante solo hay dos: el <span class="g">86.148</span> de 2021 y el <span class="g">88.008</span> de 2023, el más alto de la historia.</p></div></section>
+  <section class="step intro" data-s="0"><div class="card"><h1>Las cuentas <em>del Gordo</em></h1><p>Cada punto es un primer premio del Sorteo de Navidad desde 1812: <b>216 Gordos</b>, colocados según el año y el número que salió del bombo. Los <span class="r">seis rojos</span> son los que pararon en la provincia de Ciudad Real. Toca cualquiera para ver su historia.</p></div></section>
+  <section class="step" data-s="1"><div class="card"><div class="n">65 de 216</div><h2>Los números bajos parecen tener imán</h2><p>Casi uno de cada tres Gordos ha caído <b>por debajo del 10.000</b>, una franja que hoy reúne solo una de cada diez bolas. En ella están <span class="r">tres de los seis de la provincia</span>: el 00.675, el 03.347 y el 05.490.</p></div></section>
+  <section class="step" data-s="2"><div class="card"><div class="n">55.000</div><h2>La trampa está en el bombo</h2><p>Durante décadas no existieron los 100.000 números de hoy. Cuando el Gordo llegó por primera vez a Ciudad Real, en <span class="r">1962</span>, jugaban 55.000. En los años treinta, entre 35.000 y 40.000. Todo lo que queda <b>por encima de la línea</b> no estaba en el bombo. El dossier oficial da la emisión desde 1926.</p></div></section>
+  <section class="step" data-s="3"><div class="card"><div class="n">88.008</div><h2>Los números altos son recién llegados</h2><p>El primer Gordo por encima del 60.000 salió en <b>1980</b> y el primero por encima del 70.000, en <b>2009</b>. Del 80.000 en adelante solo hay dos, y uno tiene acento manchego: el <span class="r">88.008</span> que en 2023 dejó un décimo en Alcázar de San Juan, el Gordo más alto de la historia.</p></div></section>
   <section class="step" data-s="4"><div class="card"><div class="n">8 de 17</div><h2>La racha del siete</h2><p>Con el bombo ya crecido, casi la mitad de los Gordos desde 2009 han empezado por 7, incluidos los dos últimos: el <span class="g">72.480</span> y el <span class="g">79.432</span>. Pura casualidad, pero llamativa.</p></div></section>
-  <section class="step" data-s="5"><div class="card"><div class="n">32 contra 8</div><h2>El 5 manda en el reintegro</h2><p>Si se apilan los Gordos según su última cifra, el <span class="g">5</span> gana con 32 primeros premios. El <b>1</b> es el farolillo rojo, con solo ocho, cuatro veces menos.</p></div></section>
-  <section class="step" data-s="6"><div class="card"><div class="n">85</div><h2>La terminación reina</h2><p>Repartidos por sus dos últimas cifras, el <span class="g">85</span> suma siete Gordos, el último en 2005. Y hay <b>quince terminaciones</b> que nunca han dado el primer premio, entre ellas el 25, pese a que el 5 es la cifra final más repetida.</p></div></section>
+  <section class="step" data-s="5"><div class="card"><div class="n">32 contra 8</div><h2>El 5 manda en el reintegro</h2><p>Apilados por su última cifra, el <span class="g">5</span> gana con 32 Gordos y el 1 se queda en ocho. Uno de esos ocho escasos es el <span class="r">19.381</span> que hizo millonaria a Calzada de Calatrava.</p></div></section>
+  <section class="step" data-s="6"><div class="card"><div class="n">85</div><h2>La terminación reina</h2><p>El <span class="g">85</span> suma siete Gordos y quince terminaciones no han salido nunca. Las de la provincia tienen su gracia: el <span class="r">75</span> de 1962 y el <span class="r">90</span> de 2022 están entre las más repetidas, con cinco cada una, y el <span class="r">83</span> de Socuéllamos es la única vez que el Gordo ha acabado así.</p></div></section>
   <section class="step" data-s="7"><div class="card"><div class="n">2 veces</div><h2>Números con bis</h2><p>Solo dos números han repetido Gordo: el <span class="g">15.640</span>, en 1956 y 1978, y el <span class="g">20.297</span>, en 1903 y 2006, con más de un siglo de por medio.</p></div></section>
-  <section class="step" data-s="8"><div class="card"><div class="n">6 Gordos</div><h2>Los que pararon en la provincia</h2><p>Ciudad Real en <span class="r">1962</span>, Calzada de Calatrava en <span class="r">1970</span>, Socuéllamos en <span class="r">1988</span>, otra vez la capital en <span class="r">2018</span> y <span class="r">2022</span>, y Alcázar de San Juan en <span class="r">2023</span>. Entre ellos están el Gordo más bajo de los últimos 160 años y el más alto de siempre.</p></div></section>
-  <section class="step" data-s="9"><div class="card"><div class="n">1 entre 100.000</div><h2>Y el martes, vuelta a empezar</h2><p>Nada de esto cambia las cuentas: con 100.000 bolas en el bombo, <b>todos los números tienen la misma probabilidad</b> de ser el Gordo, hayan salido antes o no.</p></div></section>
+  <section class="step crs" data-s="8" data-y="1962"><div class="card"><span class="cnt">1 de 6</span><div class="k">Ciudad Real · 1962</div><div class="n">00.675</div><p>Ciento cincuenta años después del primer sorteo, el Gordo se estrena en la provincia. <b>Treinta millones de pesetas</b> para los trabajadores de Dragados, en participaciones de 10 a 75 pesetas. Desde entonces no ha salido otro Gordo tan bajo.</p></div></section>
+  <section class="step crs" data-s="9" data-y="1970"><div class="card"><span class="cnt">2 de 6</span><div class="k">Calzada de Calatrava · 1970</div><div class="n">19.381</div><p>Una serie completa, <b>75 millones de pesetas</b>, y el mismo día un sexto premio para el pueblo. Acaba en 1, la última cifra más rara de toda la historia del Gordo.</p></div></section>
+  <section class="step crs" data-s="10" data-y="1988"><div class="card"><span class="cnt">3 de 6</span><div class="k">Socuéllamos · 1988</div><div class="n">21.583</div><p>La administración número 1 troceó una serie en participaciones casi siempre de una en una: <b>250 millones de pesetas</b> y más de cien vecinos con dos millones cada uno. Después llegaron treinta años sin Gordo.</p></div></section>
+  <section class="step crs" data-s="11" data-y="2018"><div class="card"><span class="cnt">4 de 6</span><div class="k">Ciudad Real · 2018</div><div class="n">03.347</div><p>El regreso, casi de puntillas: la máquina del quiosco de prensa de la Plaza del Pilar selló <b>un solo décimo</b>. 400.000 euros.</p></div></section>
+  <section class="step crs" data-s="12" data-y="2022"><div class="card"><span class="cnt">5 de 6</span><div class="k">Ciudad Real · 2022</div><div class="n">05.490</div><p>Loterías Carmona, en la calle Alarcos, vendió <b>un décimo</b> que había llegado por un intercambio con otra administración. Fue uno de los Gordos más repartidos: setenta administraciones de toda España.</p></div></section>
+  <section class="step crs" data-s="13" data-y="2023"><div class="card"><span class="cnt">6 de 6</span><div class="k">Alcázar de San Juan · 2023</div><div class="n">88.008</div><p>La administración de la Plaza del Arenal validó <b>un décimo</b> del número más alto que ha ganado nunca. Tres Gordos en seis años, después de tres en dos siglos.</p></div></section>
+  <section class="step xp" data-s="14"><div class="card"><div class="n">Tu turno</div><h2>Explora los 216 Gordos</h2><p>Escribe una terminación de dos cifras o resalta los de la provincia. Toca cualquier punto para ver el número.</p>
+   <div class="row"><input id="ter" inputmode="numeric" maxlength="2" placeholder="85" aria-label="Terminación"><button class="c on" id="bcr">Ciudad Real</button><button id="ball">Ver todos</button></div>
+   <div class="res" id="xres"></div>
+   <p style="margin-top:10px">Con 100.000 bolas en el bombo, <b>todos los números tienen la misma probabilidad</b>: una entre 100.000.</p></div></section>
  </div>
 </div>
 <script>
 const D=[[1812,"03604"],[1813,"08553"],[1814,"23892"],[1815,"33466"],[1816,"34503"],[1817,"32026"],[1818,"08705"],[1819,"15389"],[1820,"02457"],[1821,"08364"],[1822,"09311"],[1823,"01879"],[1824,"02124"],[1825,"09275"],[1826,"14544"],[1827,"06835"],[1828,"00523"],[1829,"02127"],[1830,"02652"],[1831,"01490"],[1832,"08318"],[1833,"07589"],[1834,"09703"],[1835,"07175"],[1836,"07102"],[1837,"03616"],[1837,"10998"],[1838,"06094"],[1839,"01833"],[1840,"01660"],[1841,"06585"],[1842,"05228"],[1843,"09975"],[1844,"07312"],[1845,"13046"],[1846,"04457"],[1847,"13656"],[1848,"01474"],[1849,"12724"],[1850,"12223"],[1851,"12105"],[1852,"11528"],[1853,"16673"],[1854,"14938"],[1855,"15406"],[1856,"13094"],[1857,"02147"],[1858,"12085"],[1859,"18400"],[1860,"20563"],[1861,"23033"],[1862,"04036"],[1863,"03224"],[1864,"18968"],[1865,"01603"],[1866,"00615"],[1867,"14985"],[1868,"04385"],[1869,"18875"],[1870,"09914"],[1871,"09457"],[1872,"16374"],[1873,"10014"],[1874,"09452"],[1875,"07932"],[1876,"21690"],[1877,"12797"],[1878,"06157"],[1879,"25018"],[1880,"35999"],[1881,"17057"],[1882,"06679"],[1883,"38608"],[1884,"14292"],[1885,"45488"],[1886,"06695"],[1887,"24566"],[1888,"04211"],[1889,"45400"],[1890,"15020"],[1891,"33558"],[1892,"40297"],[1893,"31892"],[1894,"08653"],[1895,"25444"],[1896,"08669"],[1897,"13515"],[1898,"52761"],[1899,"12515"],[1900,"26285"],[1901,"30565"],[1902,"28038"],[1903,"20297"],[1904,"15162"],[1905,"32865"],[1906,"34746"],[1907,"02048"],[1908,"35819"],[1909,"24056"],[1910,"22101"],[1911,"03884"],[1912,"10644"],[1913,"18073"],[1914,"50047"],[1915,"48685"],[1916,"19158"],[1917,"02091"],[1918,"05605"],[1919,"53452"],[1920,"09053"],[1921,"28876"],[1922,"46460"],[1923,"18398"],[1924,"15770"],[1925,"11519"],[1926,"17229"],[1927,"10123"],[1928,"06692"],[1929,"53453"],[1930,"24630"],[1931,"24717"],[1932,"29757"],[1933,"07139"],[1934,"02686"],[1935,"25888"],[1936,"05287"],[1937,"01165"],[1938,"22655"],[1938,"36758"],[1939,"13093"],[1940,"43944"],[1941,"58856"],[1942,"09029"],[1943,"34545"],[1944,"33037"],[1945,"42587"],[1946,"45590"],[1947,"35920"],[1948,"26664"],[1949,"55666"],[1950,"45749"],[1951,"02704"],[1952,"25766"],[1953,"03270"],[1954,"53584"],[1955,"50580"],[1956,"15640"],[1957,"53414"],[1958,"33704"],[1959,"36600"],[1960,"02365"],[1961,"24964"],[1962,"00675"],[1963,"19936"],[1964,"20426"],[1965,"49873"],[1966,"48677"],[1967,"43758"],[1968,"57150"],[1969,"59536"],[1970,"19381"],[1971,"23238"],[1972,"42435"],[1973,"34739"],[1974,"12176"],[1975,"47107"],[1976,"49764"],[1977,"34571"],[1978,"15640"],[1979,"40286"],[1980,"60076"],[1981,"23786"],[1982,"21515"],[1983,"53288"],[1984,"50076"],[1985,"63369"],[1986,"03772"],[1987,"20064"],[1988,"21583"],[1989,"61714"],[1990,"32522"],[1991,"47996"],[1992,"31466"],[1993,"47884"],[1994,"49595"],[1995,"45495"],[1996,"56169"],[1997,"43728"],[1998,"21856"],[1999,"65379"],[2000,"49740"],[2001,"18795"],[2002,"08103"],[2003,"42473"],[2004,"54600"],[2005,"20085"],[2006,"20297"],[2007,"06381"],[2008,"32365"],[2009,"78294"],[2010,"79250"],[2011,"58268"],[2012,"76058"],[2013,"62246"],[2014,"13437"],[2015,"79140"],[2016,"66513"],[2017,"71198"],[2018,"03347"],[2019,"26590"],[2020,"72897"],[2021,"86148"],[2022,"05490"],[2023,"88008"],[2024,"72480"],[2025,"79432"]]
 ;
 const EM=[[1926,60000],[1927,60000],[1928,62000],[1929,65000],[1930,35000],[1931,40000],[1932,35000],[1933,35000],[1934,35000],[1935,35000],[1936,36000],[1937,35000],[1938,40000],[1939,35000],[1940,60000],[1941,65000],[1942,45000],[1943,50000],[1944,45000],[1945,50000],[1946,50000],[1947,50000],[1948,55000],[1949,56000],[1950,58000],[1951,60000],[1952,55000],[1953,55000],[1954,58000],[1955,58000],[1956,60000],[1957,55000],[1958,60000],[1959,60000],[1960,60000],[1961,60000],[1962,55000],[1963,55000],[1964,57000],[1965,60000],[1966,62000],[1967,65000],[1968,62000],[1969,60000],[1970,56000],[1971,58000],[1972,60000],[1973,65000],[1974,65000],[1975,65000],[1976,65000],[1977,65000],[1978,65000],[1979,65000],[1980,65000],[1981,70000],[1982,66000],[1983,66000],[1984,66000],[1985,66000],[1986,66000],[1987,66000],[1988,66000],[1989,66000],[1990,66000],[1991,66000],[1992,66000],[1993,66000],[1994,66000],[1995,66000],[1996,66000],[1997,66000],[1998,66000],[1999,66000],[2000,66000],[2001,66000],[2002,66000],[2003,66000],[2004,66000],[2005,85000],[2006,85000],[2007,85000],[2008,85000],[2009,85000],[2010,85000],[2011,100000],[2012,100000],[2013,100000],[2014,100000],[2015,100000],[2016,100000],[2017,100000],[2018,100000],[2019,100000],[2020,100000],[2021,100000],[2022,100000],[2023,100000],[2024,100000],[2025,100000]];
-const CR={1962:'Ciudad Real',1970:'Calzada',1988:'Socuéllamos',2018:'Ciudad Real',2022:'Ciudad Real',2023:'Alcázar'};
+const CR={1962:'Ciudad Real',1970:'Calzada de Calatrava',1988:'Socuéllamos',2018:'Ciudad Real',2022:'Ciudad Real',2023:'Alcázar de San Juan'};
+const CRT={1962:'30 millones de pesetas para los trabajadores de Dragados.',1970:'Una serie completa: 75 millones de pesetas.',1988:'250 millones de pesetas en participaciones.',2018:'Un décimo de máquina en el quiosco de la Plaza del Pilar.',2022:'Un décimo en Loterías Carmona, calle Alarcos.',2023:'Un décimo en la Plaza del Arenal. El Gordo más alto de la historia.'};
 const fmt=n=>{n=String(n).padStart(5,'0');return n.slice(0,2)+'.'+n.slice(2)};
-const sv=document.getElementById('sv'),NS='http://www.w3.org/2000/svg',story=document.getElementById('story'),stage=document.getElementById('stage');
+const sv=document.getElementById('sv'),NS='http://www.w3.org/2000/svg',story=document.getElementById('story'),stage=document.getElementById('stage'),tip=document.getElementById('tip');
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||sv).appendChild(e);return e};
 const txt=(p,x,y,s,c,a)=>{const t=el('text',{x,y,class:c||'lbl','text-anchor':a||'start'},p);t.textContent=s;return t};
-let W,H,P,VH=innerHeight,ext=false,state=-1,dots=[],ov={},mob;
-const DT=D.map(([y,n],i)=>({y,n:+n,s:n,i,cr:!!CR[y]}));
+let W,H,P,VH=innerHeight,ext=false,state=-1,mob,X,Y,ov={},xp={cr:true,ter:''};
+const DT=D.map(([y,n],i)=>({y,n:+n,i,cr:!!CR[y]}));
+const steps=[...document.querySelectorAll('.step')];
 function layout(){
  W=stage.clientWidth;H=VH;mob=W<860;
- P=mob?{l:46,r:14,t:22,b:Math.round(H*0.42)}:{l:Math.max(400,W*0.42),r:30,t:40,b:46};
+ P=mob?{l:46,r:14,t:22,b:Math.round(H*0.42)}:{l:Math.max(410,W*0.42),r:30,t:40,b:46};
  sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.innerHTML='';ov={};
  const pw=W-P.l-P.r,ph=H-P.t-P.b;
- const X=y=>P.l+(y-1810)/(2027-1810)*pw,Y=v=>P.t+(1-v/100000)*ph;
- // axes
+ X=y=>P.l+(y-1810)/(2027-1810)*pw;Y=v=>P.t+(1-v/100000)*ph;
  const ax=ov.ax=el('g',{class:'ax ov'});
  [0,25000,50000,75000,100000].forEach(v=>{el('line',{x1:P.l,x2:W-P.r,y1:Y(v),y2:Y(v)},ax);txt(ax,P.l-6,Y(v)+4,v?(v/1000)+'.000':'0','lbl','end')});
  (mob?[1812,1900,2025]:[1812,1850,1900,1950,2000,2025]).forEach(y=>txt(ax,X(y),H-P.b+18,y,'lbl','middle'));
- // tramos
  const tr=ov.tr=el('g',{class:'ov'});
  [[0,10000,'#e1131833','65'],[10000,30000,'#d9961a33','74'],[30000,100000,'#1e355018','77']].forEach(([a,b,c,l])=>{el('rect',{x:P.l,y:Y(b),width:pw,height:Y(a)-Y(b),fill:c},tr);txt(tr,W-P.r-6,(Y(a)+Y(b))/2+12,l,'big','end').setAttribute('font-size',mob?30:44)});
- // emisión
  const em=ov.em=el('g',{class:'ov'});
- let d='',top=`M${X(1925.5)},${Y(100000)}`;
- EM.forEach(([y,v],i)=>{const x0=X(y-.5),x1=X(y+.5);d+=(i?'L':'M')+x0+','+Y(v)+'L'+x1+','+Y(v)});
- const area=`M${X(1925.5)},${Y(100000)}`+d.replace(/^M/,'L')+`L${X(2026.5)},${Y(100000)}Z`;
- el('path',{d:area,fill:'#1e355012'},em);el('path',{d,fill:'none',stroke:'var(--r)','stroke-width':2.5},em);
- txt(em,X(1935),Y(37000)-8,'35.000','tag r','middle');txt(em,X(1993),Y(66000)-8,'66.000','tag r','middle');txt(em,X(2018),Y(100000)+16,'100.000','tag r','middle');
- // altos
+ let d='';EM.forEach(([y,v],i)=>{d+=(i?'L':'M')+X(y-.5)+','+Y(v)+'L'+X(y+.5)+','+Y(v)});
+ el('path',{d:`M${X(1925.5)},${Y(100000)}`+d.replace(/^M/,'L')+`L${X(2025.5)},${Y(100000)}Z`,fill:'#1e355012'},em);el('path',{d,fill:'none',stroke:'var(--n)','stroke-width':2.2},em);
+ txt(em,X(1935),Y(40000)-8,'35.000','tag','middle');txt(em,X(1962),Y(55000)-10,'55.000','tag r','middle');txt(em,X(1993),Y(66000)-8,'66.000','tag','middle');txt(em,X(2018),Y(100000)+16,'100.000','tag','middle');
  const al=ov.al=el('g',{class:'ov'});
- [[1980,60076,'1980',4],[2009,78294,'2009',4],[2021,86148,'86.148',14],[2023,88008,'88.008',-8]].forEach(([y,v,l,dy])=>txt(al,X(y)-8,Y(v)+dy,l,'tag g','end'));
- // racha 7
+ [[1980,60076,'1980',4,'g'],[2009,78294,'2009',4,'g'],[2021,86148,'86.148',14,'g'],[2023,88008,mob?'88.008':'88.008 Alcázar',-10,'r']].forEach(([y,v,l,dy,c])=>txt(al,X(y)-9,Y(v)+dy,l,'tag '+c,'end'));
  const r7=ov.r7=el('g',{class:'ov'});
  el('rect',{x:X(2008.5),y:Y(80000),width:X(2025.5)-X(2008.5),height:Y(70000)-Y(80000),fill:'#d9961a2e',rx:4},r7);
  txt(r7,X(2008.5)-6,Y(75000)+4,'70.000-79.999','tag g','end');
- // CR
  const cr=ov.cr=el('g',{class:'ov'});
- const lab={1962:[-9,4,'end'],1970:[-9,4,'end'],1988:[9,-4,'start'],2018:[-9,14,'end'],2022:[-9,-8,'end'],2023:[-9,4,'end']};
- DT.filter(o=>o.cr).forEach(o=>{const[dx,dy,a]=lab[o.y];txt(cr,X(o.y)+dx,Y(o.n)+dy,(mob?'':CR[o.y]+' ')+o.y,'tag r',a)});
- // repes
+ const lab={1962:[-10,4,'end'],1970:[-10,4,'end'],1988:[10,-4,'start'],2018:[-10,14,'end'],2022:[-10,-8,'end'],2023:[-10,4,'end']};
+ DT.filter(o=>o.cr).forEach(o=>{const[dx,dy,a]=lab[o.y];txt(cr,X(o.y)+dx,Y(o.n)+dy,mob?String(o.y):(CR[o.y].replace('Calzada de Calatrava','Calzada').replace('Alcázar de San Juan','Alcázar')+' '+o.y),'tag r',a)});
  const rp=ov.rp=el('g',{class:'ov'});
  [[1956,1978,15640],[1903,2006,20297]].forEach(([a,b,v])=>{el('path',{d:`M${X(a)},${Y(v)} Q${(X(a)+X(b))/2},${Y(v)-60} ${X(b)},${Y(v)}`,fill:'none',stroke:'var(--g)','stroke-width':2,'stroke-dasharray':'4 4'},rp);txt(rp,(X(a)+X(b))/2,Y(v)-38,fmt(v),'tag g','middle')});
- // stacks by last digit
  const sk=ov.sk=el('g',{class:'ov'});
  const cw=pw/10,r=Math.max(2.2,Math.min(cw/9,ph/34/2.1)),gap=r*2.15,per=Math.max(1,Math.floor((cw*.8)/gap));
  for(let k=0;k<10;k++)txt(sk,P.l+cw*k+cw/2,H-P.b+20,k,'tag'+(k==5?' g':''),'middle').setAttribute('font-size',16);
- // grid 00-99
  const gd=ov.gd=el('g',{class:'ov'});
  const gs=Math.min(pw,ph)/10,gx=P.l+(pw-gs*10)/2,gy=P.t+(ph-gs*10)/2;
  const cnt2={};DT.forEach(o=>{const k=o.n%100;cnt2[k]=(cnt2[k]||0)+1});
  for(let k=0;k<100;k++){const cx=gx+(k%10)*gs,cy=gy+Math.floor(k/10)*gs;el('rect',{x:cx+1,y:cy+1,width:gs-2,height:gs-2,rx:3,fill:cnt2[k]?'#fff':'none',stroke:cnt2[k]?'#1e35501a':'var(--r)','stroke-dasharray':cnt2[k]?'':'3 3'},gd);txt(gd,cx+4,cy+11,String(k).padStart(2,'0'),'lbl').setAttribute('font-size',Math.max(8,gs/5.5))}
- // positions
  const byd={},byt={};
  DT.forEach(o=>{
   o.sc=[X(o.y),Y(o.n)];
@@ -120,33 +137,48 @@ function layout(){
   o.st=[P.l+cw*k+cw/2+(col-(per-1)/2)*gap,H-P.b-r-row*gap];
   const t=o.n%100,m=byt[t]=(byt[t]||0)+1;const gr=Math.min(gs/9,4.2);
   o.gr=[gx+(t%10)*gs+gs/2+((m-1)%3-1)*gr*2.3,gy+Math.floor(t/10)*gs+gs*0.62+(Math.floor((m-1)/3)-0.5)*gr*2.3];
-  o.rr=[o.cr?6:3.4,r,gr];
+  o.rad=[o.cr?(mob?5.5:7):(mob?3:3.6),o.cr?r*1.25:r,o.cr?gr*1.3:gr];
  });
- dots=DT.map(o=>{const c=el('circle',{class:'dot',cx:0,cy:0,r:o.rr[0]});o.el=c;return c});
+ DT.forEach(o=>{o.el=el('circle',{class:'dot'+(o.cr?' red':''),cx:0,cy:0,r:o.rad[0]});o.el.addEventListener('pointerenter',()=>tipShow(o));o.el.addEventListener('click',e=>{e.stopPropagation();tipShow(o)});o.el.addEventListener('pointerleave',()=>tip.style.opacity=0)});
  DT.filter(o=>o.cr).forEach(o=>sv.appendChild(o.el));
+ ov.fo=el('g',{class:'ov'});
  ['cr','al','rp'].forEach(k=>sv.appendChild(ov[k]));
  const s=state;state=-1;go(s<0?0:s,true);
 }
-function pos(o,p,ri){o.el.style.transform=`translate(${p[0]}px,${p[1]}px)`;o.el.setAttribute('r',o.rr[ri])}
+function tipShow(o){if(o.el.classList.contains('dim')&&!o.cr)return;
+ tip.className='tip'+(o.cr?' cr':'');tip.innerHTML=`<b>${fmt(o.n)}</b>${o.y}${o.cr?`<div class="t">${CR[o.y]}</div>${CRT[o.y]}`:''}`;
+ const sr=stage.getBoundingClientRect(),br=o.el.getBoundingClientRect();const x=br.left-sr.left+br.width/2,y=br.top-sr.top;
+ tip.style.opacity=1;const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.min(Math.max(x-tw/2,6),W-tw-6)+'px';tip.style.top=(y-th-10<6?y+br.height+10:y-th-10)+'px'}
+sv.addEventListener('click',()=>tip.style.opacity=0);
 function show(...k){for(const n in ov)ov[n].classList.toggle('on',k.includes(n))}
-function cls(f){DT.forEach(o=>{const c=f(o)||'';o.el.classList.toggle('dim',c==='dim');o.el.classList.toggle('hi',c==='hi');o.el.classList.toggle('red',c==='red')})}
+function cls(f){DT.forEach(o=>{const c=f(o)||'';o.el.classList.toggle('dim',c==='dim');o.el.classList.toggle('hi',c==='hi'&&!o.cr)})}
+function mode(m){DT.forEach(o=>{const p=m==1?o.st:m==2?o.gr:o.sc;o.el.style.transform=`translate(${p[0]}px,${p[1]}px)`;o.el.setAttribute('r',o.rad[m])})}
+function focus(y){const fo=ov.fo;fo.innerHTML='';if(!y)return;const o=DT.find(d=>d.y==y);const[x,yy]=o.sc;
+ el('circle',{cx:x,cy:yy,r:12,class:'ring'},fo);el('circle',{cx:x,cy:yy,r:12,fill:'none',stroke:'var(--r)','stroke-width':1.5},fo);
+ const right=x<P.l+(W-P.l-P.r)*0.55,ax=right?x+20:x-20,an=right?'start':'end',ty=Math.max(P.t+36,Math.min(yy-6,H-P.b-26));
+ txt(fo,ax,ty,fmt(o.n),'callN',an);txt(fo,ax,ty+19,(CR[y]+' · '+y).toUpperCase(),'callT',an);o.el.setAttribute('r',mob?8:10)}
+function xpApply(){const t=xp.ter;const hits=[];
+ cls(o=>{const h=t.length===2&&String(o.n%100).padStart(2,'0')===t;if(h)hits.push(o);if(t.length===2)return h?'hi':(xp.cr&&o.cr?'':'dim');return xp.cr?(o.cr?'':'dim'):''});
+ const r=document.getElementById('xres');
+ if(t.length===2)r.innerHTML=hits.length?`El Gordo ha acabado en <b>${t}</b> ${hits.length===1?'una vez':hits.length+' veces'}: ${hits.map(o=>o.y).join(', ')}.`:`Ningún Gordo ha terminado en <b>${t}</b>.`;else r.innerHTML=''}
 function go(s,force){
- if(s===state&&!force)return;state=s;
- const sc=s<=4||s>=7;
- DT.forEach(o=>pos(o,s===5?o.st:s===6?o.gr:o.sc,s===5?1:s===6?2:o.cr&&s===8?0:0));
- DT.forEach(o=>{if(sc)o.el.setAttribute('r',o.cr&&s===8?6:3.4)});
+ if(s===state&&!force)return;state=s;tip.style.opacity=0;
+ mode(s===5?1:s===6?2:0);focus(null);
  if(s===0){show('ax');cls(()=>'')}
  if(s===1){show('ax','tr');cls(()=>'')}
  if(s===2){show('ax','em');cls(o=>o.y>=1926?'':'dim')}
  if(s===3){show('ax','em','al');cls(o=>o.n>=60000?'hi':'dim')}
  if(s===4){show('ax','r7');cls(o=>o.y>=2009?(o.n>=70000&&o.n<80000?'hi':''):'dim')}
- if(s===5){show('sk');cls(o=>o.n%10===5?'hi':o.n%10===1?'red':'')}
- if(s===6){show('gd');cls(o=>o.n%100===85?'hi':'')}
+ if(s===5){show('sk');cls(o=>o.n%10===5?'hi':o.n%10===1?'':'dim')}
+ if(s===6){show('gd');cls(o=>o.n%100===85?'hi':o.cr?'':'dim')}
  if(s===7){show('ax','rp');cls(o=>o.n===15640||o.n===20297?'hi':'dim')}
- if(s===8){show('ax','cr');cls(o=>o.cr?'red':'dim')}
- if(s===9){show();cls(()=>'')}
+ if(s>=8&&s<=13){const y=+steps.find(e=>+e.dataset.s===s).dataset.y;show('ax','fo');cls(o=>o.cr?(o.y===y?'':'dim'):'dim');focus(y)}
+ if(s===14){show('ax','cr');xpApply()}
 }
-const steps=[...document.querySelectorAll('.step')];
+const ter=document.getElementById('ter');
+ter.addEventListener('input',()=>{ter.value=ter.value.replace(/\D/g,'').slice(0,2);xp.ter=ter.value;xpApply()});
+document.getElementById('bcr').onclick=e=>{xp.cr=!xp.cr;e.target.classList.toggle('on',xp.cr);xpApply()};
+document.getElementById('ball').onclick=()=>{xp.cr=false;xp.ter='';ter.value='';document.getElementById('bcr').classList.remove('on');xpApply()};
 function upd(top,vh){
  if(Math.abs(vh-VH)>40){VH=vh;document.documentElement.style.setProperty('--vh',VH+'px');layout()}
  const max=story.offsetHeight-VH;stage.style.transform=`translateY(${Math.max(0,Math.min(top,max))}px)`;
