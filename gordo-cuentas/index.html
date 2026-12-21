@@ -2,15 +2,15 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Las cuentas del Gordo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--n:#1e3550;--r:#e11318;--g:#d9961a;--cr:#f7f2e7;--m:#8090a3;--vh:700px}
+:root{--n:#1f3a57;--b:#46698e;--r:#d3121a;--g:#d9961a;--cr:#ffffff;--m:#8a96a3;--vh:700px}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--cr);color:var(--n);font-family:Inter,sans-serif}
 .story{position:relative}
 .stage{position:absolute;left:0;top:0;width:100%;height:var(--vh);overflow:hidden;will-change:transform;z-index:1}
 svg{display:block;width:100%;height:100%}
-.dot{transition:transform 1s cubic-bezier(.6,.05,.25,1),fill .5s,opacity .5s;fill:var(--n);opacity:.8;cursor:pointer}
+.dot{transition:transform 1s cubic-bezier(.6,.05,.25,1),fill .5s,opacity .5s;fill:var(--b);opacity:.75;cursor:pointer}
 .dot.dim{opacity:.13}
 .dot.hi{fill:var(--g);opacity:1}
 .dot.red{fill:var(--r);opacity:1;stroke:#fff;stroke-width:1.5}
@@ -20,42 +20,45 @@ svg{display:block;width:100%;height:100%}
 .ov{opacity:0;transition:opacity .6s;pointer-events:none}
 .ov.on{opacity:1}
 .ax text,.lbl{font-family:Inter;font-size:11px;fill:var(--m)}
-.ax line{stroke:#1e355014}
-.big{font-family:'Instrument Serif';fill:var(--n)}
+.ax line{stroke:#46698e1f}
+.big{font-family:'Source Serif 4';fill:var(--n)}
 .tag{font-family:Inter;font-weight:800;font-size:12px;fill:var(--n);paint-order:stroke;stroke:var(--cr);stroke-width:4px}
 .tag.r{fill:var(--r)}.tag.g{fill:var(--g)}
-.callN{font-family:'Instrument Serif';font-size:34px;fill:var(--r);paint-order:stroke;stroke:var(--cr);stroke-width:6px}
+.callN{font-family:'Source Serif 4';font-size:34px;fill:var(--r);paint-order:stroke;stroke:var(--cr);stroke-width:6px}
 .callT{font-family:Inter;font-weight:800;font-size:13px;fill:var(--n);paint-order:stroke;stroke:var(--cr);stroke-width:5px;letter-spacing:.3px}
 .steps{position:relative;z-index:2;pointer-events:none}
 .step{min-height:calc(var(--vh)*0.95);display:flex;align-items:center;padding:0 24px}
 .step:first-child{min-height:calc(var(--vh)*0.85)}
 .step:last-child{min-height:var(--vh)}
-.card{pointer-events:auto;max-width:340px;background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 10px 30px rgba(30,53,80,.13);border-top:5px solid var(--n);opacity:.35;transition:opacity .4s,transform .4s;transform:translateY(12px)}
+.card{pointer-events:auto;max-width:340px;background:#fff;border-radius:4px;padding:18px 20px 20px;box-shadow:0 6px 24px rgba(31,58,87,.12);border:1px solid #e3e6ea;border-top:4px solid var(--b);opacity:.35;transition:opacity .4s,transform .4s;transform:translateY(12px)}
 .step.act .card{opacity:1;transform:none}
 .step.crs .card{border-top-color:var(--r)}
-.card .n{font-family:'Instrument Serif';font-size:46px;line-height:.95;color:var(--r);margin-bottom:8px}
-.card .k{font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--r);margin-bottom:4px}
-.card h2{font-size:19px;line-height:1.2;font-weight:800;margin-bottom:8px}
-.card p{font-size:15px;line-height:1.5;color:#33465c}
+.card .n{font-family:'Source Serif 4';font-weight:700;font-size:42px;line-height:1;color:var(--b);margin-bottom:8px}
+.step.crs .card .n{color:var(--r)}
+.card .k{font-size:13px;font-weight:500;letter-spacing:.3px;text-transform:uppercase;color:var(--b);margin-bottom:4px}
+.card h2{font-family:'Source Serif 4';font-size:24px;line-height:1.15;font-weight:600;color:#111;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #e3e6ea}
+.card p{font-family:'Source Serif 4';font-size:16px;line-height:1.55;color:#222}
 .card b{color:var(--n)}
 .card .r{color:var(--r);font-weight:700}.card .g{color:var(--g);font-weight:700}
-.intro .card{border-top-color:var(--r)}
-.intro h1{font-family:'Instrument Serif';font-weight:400;font-size:40px;line-height:1;margin-bottom:10px}
-.intro h1 em{color:var(--r)}
-.cnt{display:inline-block;background:var(--r);color:#fff;font-weight:800;font-size:11px;border-radius:10px;padding:2px 8px;margin-bottom:8px}
+.intro .card{border-top-color:var(--b)}
+.sec{display:block;font-size:13px;font-weight:500;letter-spacing:.3px;text-transform:uppercase;color:var(--b);margin-bottom:6px}
+.brand{background:var(--b);color:#fff;font-weight:700;font-size:13px;letter-spacing:.2px;margin:-18px -20px 14px;padding:9px 20px}
+.intro h1{font-family:'Source Serif 4';font-weight:600;font-size:36px;line-height:1.08;color:#111;margin-bottom:10px}
+.intro h1 em{color:var(--b);font-style:normal}
+.cnt{display:inline-block;background:var(--r);color:#fff;font-weight:700;font-size:11px;border-radius:3px;padding:2px 8px;margin-bottom:8px}
 .xp .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
 .xp button{font-family:inherit;font-weight:700;font-size:13px;border:1.5px solid var(--n);background:#fff;color:var(--n);border-radius:20px;padding:5px 11px;cursor:pointer}
 .xp button.c{border-color:var(--r);color:var(--r)}
 .xp button.c.on{background:var(--r);color:#fff}
-.xp input{font-family:'Instrument Serif';font-size:34px;width:150px;letter-spacing:4px;text-align:center;border:1.5px solid var(--g);border-radius:10px;padding:2px 4px;color:var(--n);background:#fffaf0}
+.xp input{font-family:'Source Serif 4';font-weight:600;font-size:32px;width:160px;letter-spacing:4px;text-align:center;border:2px solid var(--b);border-radius:4px;padding:2px 4px;color:#111;background:#f5f8fb}
 .xp .res{font-size:14px;margin-top:10px;color:#33465c}
 .xr{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid #1e355014}
-.xr i{flex:0 0 26px;height:26px;border-radius:50%;background:var(--n);color:#fff;font-style:normal;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.xr i{flex:0 0 26px;height:26px;border-radius:50%;background:var(--b);color:#fff;font-style:normal;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
 .xr i.y{background:var(--g)}.xr i.r{background:var(--r)}
-.xr div{line-height:1.4}.xr b{display:block;color:var(--n)}
+.xr div{line-height:1.4;font-size:14px}.xr b{display:block;color:var(--n)}
 .yl{stroke:var(--g);stroke-width:2;stroke-dasharray:5 4}
 .tip{position:absolute;pointer-events:none;background:#fff;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.35;box-shadow:0 6px 18px rgba(30,53,80,.25);opacity:0;transition:opacity .15s;max-width:240px;z-index:5;color:#33465c}
-.tip b{font-family:'Instrument Serif';font-size:22px;font-weight:400;color:var(--n);display:block;line-height:1}
+.tip b{font-family:'Source Serif 4';font-size:22px;font-weight:400;color:var(--n);display:block;line-height:1}
 .tip.cr{border-top:4px solid var(--r)}
 .tip .t{font-weight:800;color:var(--r);font-size:12px;margin:2px 0}
 .bl{transform-box:fill-box;transform-origin:center;animation:drop .9s cubic-bezier(.3,1.4,.5,1) both}
@@ -79,7 +82,7 @@ svg{display:block;width:100%;height:100%}
 <div class="story" id="story">
  <div class="stage" id="stage"><svg id="sv"></svg><div class="tip" id="tip"></div></div>
  <div class="steps" id="steps">
-  <section class="step intro" data-s="0"><div class="card"><h1>Seis Gordos <em>con acento manchego</em></h1><p>Cada punto es un primer premio del Sorteo de Navidad desde 1812: <b>216 Gordos</b>, según el año y el número que salió del bombo. Solo <span class="r">seis</span> pararon en la provincia de Ciudad Real. Así salieron sus bolas.</p></div></section>
+  <section class="step intro" data-s="0"><div class="card"><div class="brand">La Tribuna de Ciudad Real</div><span class="sec">Lotería de Navidad</span><h1>Seis Gordos <em>con acento manchego</em></h1><p>Cada punto es un primer premio del Sorteo de Navidad desde 1812: <b>216 Gordos</b>, según el año y el número que salió del bombo. Solo <span class="r">seis</span> pararon en la provincia de Ciudad Real. Así salieron sus bolas.</p></div></section>
   <section class="step crs" data-s="1" data-y="1962"><div class="card"><span class="cnt">1 de 6</span><div class="k">Ciudad Real · 1962</div><h2>Ciento cincuenta años de espera</h2><p>El 22 de diciembre de 1962 el Gordo se estrenó en la provincia. <b>Treinta millones de pesetas</b> se quedaron en la capital y fueron a parar a los trabajadores de la delegación de Dragados, que lo llevaban en participaciones de entre 10 y 75 pesetas. No ha vuelto a salir un Gordo tan bajo: para encontrar uno por debajo hay que irse a 1866.</p></div></section>
   <section class="step crs" data-s="2" data-y="1970"><div class="card"><span class="cnt">2 de 6</span><div class="k">Calzada de Calatrava · 1970</div><h2>Una serie entera para el pueblo</h2><p>Ocho años más tarde la fiesta se mudó a Calzada de Calatrava. El 19.381 llevó al pueblo <b>una serie completa, 75 millones de pesetas</b>, y esa misma mañana cayó allí también un sexto premio, el 11.297, con otro medio millón. Fueron días de fiesta en las calles calzeñas.</p></div></section>
   <section class="step crs" data-s="3" data-y="1988"><div class="card"><span class="cnt">3 de 6</span><div class="k">Socuéllamos · 1988</div><h2>Cien millonarios de golpe</h2><p>La administración número 1, de Eliodoro Delgado, había vendido una serie del 21.583 troceada en participaciones, casi todas de una en una. Fueron <b>250 millones de pesetas</b>, y más de cien vecinos se encontraron con dos millones cada uno. El cruce de calles junto a la administración quedó colapsado.</p></div></section>
@@ -149,7 +152,7 @@ function layout(){
  const df=el('defs',{});const rg=el('radialGradient',{id:'boj',cx:'35%',cy:'30%',r:'75%'},df);[['0%','#fff6dd'],['45%','#e8cf9a'],['100%','#b58b45']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},rg));
  const mg=ov.mp=el('g',{class:'ov'});const sc=Math.min(pw/800,ph/620),mx=P.l+(pw-800*sc)/2,my=P.t+(ph-620*sc)/2;
  const mi=el('g',{transform:`translate(${mx},${my}) scale(${sc})`},mg);
- const col=v=>v<50?'#ece5d3':v<75?'#c9d3dd':v<100?'#93a7bc':v<125?'#55718f':'#1e3550';
+ const col=v=>v<50?'#eef2f6':v<75?'#c6d3e1':v<100?'#8ea6c0':v<125?'#46698e':'#22374d';
  MP.p.forEach(p=>{const e=el('path',{d:p.d,fill:col(p.v),stroke:p.id==='13'?'var(--r)':'#fff','stroke-width':(p.id==='13'?2.6:0.6)/sc*sc,'vector-effect':'non-scaling-stroke',style:'pointer-events:auto;cursor:pointer'},mi);p.el=e;e.addEventListener('pointerenter',()=>mapTip(p,e));e.addEventListener('click',ev=>{ev.stopPropagation();mapTip(p,e)});e.addEventListener('pointerleave',()=>tip.style.opacity=0)});
  const crp=MP.p.find(p=>p.id==='13');mi.appendChild(crp.el);
  el('path',{d:MP.b,fill:'none',stroke:'#1e355055','stroke-width':1,'vector-effect':'non-scaling-stroke'},mi);
