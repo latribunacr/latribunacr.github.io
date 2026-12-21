@@ -151,9 +151,9 @@ function run(v){
  h+=card('','El Gordo más cercano',fmt(best[1]),`Salió en ${best[0]}${CR[best[0]]&&best[0]!==1938?', en '+CR[best[0]]:''}, a ${bd===1?'un solo número':nf(bd)+' números'} del tuyo.`);
  const crs=Object.keys(CR).map(y=>[+y,D.find(d=>d[0]==y)[1]]);
  const ct=crs.filter(c=>c[1].slice(-2)===e2);
- if(ct.length) h+=card('cr','Con acento manchego','¡Terminación provincial!',`Tu número acaba igual que el Gordo de ${ct.map(c=>CR[c[0]]+' en '+c[0]+' ('+fmt(c[1])+')').join(' y ')}.`);
+ if(ct.length) h+=card('cr','Con acento ciudadrealeño','¡Terminación provincial!',`Tu número acaba igual que el Gordo de ${ct.map(c=>CR[c[0]]+' en '+c[0]+' ('+fmt(c[1])+')').join(' y ')}.`);
  else{let cb=crs[0],cd=1e9;crs.forEach(c=>{const x=Math.abs(+c[1]-n);if(x<cd){cd=x;cb=c}});
-  h+=card('cr','Con acento manchego',fmt(cb[1]),`De los seis Gordos de la provincia, el más parecido al tuyo es el de ${CR[cb[0]]} en ${cb[0]}, a ${cd===0?'cero números':cd===1?'un solo número':nf(cd)+' números'}.`)}
+  h+=card('cr','Con acento ciudadrealeño',fmt(cb[1]),`De los seis Gordos de la provincia, el más parecido al tuyo es el de ${CR[cb[0]]} en ${cb[0]}, a ${cd===0?'cero números':cd===1?'un solo número':nf(cd)+' números'}.`)}
  res.innerHTML=h;alto();
 }
 function alto(){try{parent.postMessage({tribunaAlto:Math.ceil(document.body.getBoundingClientRect().height)+24,id:'gordotunumero'},'*')}catch(e){}}
