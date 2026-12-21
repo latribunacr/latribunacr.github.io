@@ -1,0 +1,57 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>Los indultos de Castilla-La Mancha, provincia a provincia</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap');
+:root{color-scheme:light only}*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff!important;color:#2f2f2f;font-family:'Source Sans 3',system-ui,sans-serif}
+#p{max-width:780px;margin:0 auto;padding:14px 12px 10px;position:relative}
+h1{font:800 clamp(25px,5vw,36px)/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#004688}h1 b{color:#d96a00}
+.bar{display:flex;align-items:center;gap:12px;margin:14px 0 10px}
+#play{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:#004688;cursor:pointer;display:grid;place-items:center}
+#play svg{width:20px;height:20px;fill:#fff}
+#y{flex:none;font:800 46px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#004688;width:88px;font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;min-width:60px;height:28px;accent-color:#d96a00;cursor:pointer}
+.ch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.ch button{font:700 16px 'Barlow Condensed',Arial Narrow,sans-serif;border:1.5px solid #b9cbdc;background:#fff;color:#004688;border-radius:999px;padding:6px 13px;cursor:pointer}
+.ch button[aria-pressed=true]{background:#004688;border-color:#004688;color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid #f28c28;outline-offset:2px}
+#g{display:block;width:100%;touch-action:manipulation}
+.n{font:800 40px 'Barlow Condensed',Arial Narrow,sans-serif;fill:#3b6a92}.n.R{fill:#d96a00}
+.l{font:700 17px 'Barlow Condensed',Arial Narrow,sans-serif;fill:#3b6a92}.l.R{fill:#d96a00}
+.c{transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.c.h{opacity:0;transform:translateY(-26px)}.c.f{opacity:.13}
+#t{position:absolute;pointer-events:none;background:#12304d;color:#fff;border-radius:8px;padding:9px 12px;font-size:15px;line-height:1.3;width:215px;opacity:0;transition:opacity .12s;z-index:3}
+#t b{display:block;font:800 21px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;color:#ffc182}
+.s{font-size:13px;color:#5b6f86;margin-top:10px}.s a{color:inherit}
+@media(max-width:480px){.n{font-size:32px}.l{font-size:clamp(11.5px,3.4vw,14.5px)}#y{font-size:38px;width:72px}.ch button{font-size:15px;padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){.c{transition:none}}
+</style></head><body><div id="p"><h1>Ciudad Real, <b>168 de los 363</b> indultos de la región</h1>
+<div class="bar"><button id="play" aria-label="Reproducir"></button><div id="y">2025</div><input id="r" type="range" min="0" max="29" value="29" aria-label="Año"></div>
+<div class="ch" id="ch"></div><svg id="g" role="img" aria-label="Indultos de 1996 a 2025 por provincia del tribunal: Ciudad Real 168, Albacete 84, Toledo 52, Cuenca 32 y Guadalajara 27"></svg><div id="t"></div>
+<p class="s">Fuente: <a href="https://civio.es/justicia/buscador-de-indultos/" target="_blank" rel="noopener">Civio</a>, con datos del BOE. 1996-2025</p></div>
+<script>
+const S="T0Rp8A0Em8R0Di4C0Dp6R0Rm6R0Lp3T0Om4T0Ei4A0Oi3A0LmcA0Om5A1Om4A1Om2T1Om3R1Om6T1Rp4C1EidC1EpdR1Ri7C1Rp4C1Lp4A1Em6C1Lp5T1RieR2Lp5G2Oi8T2Rm3R2Rm7C2Lp4R2Lr6R2Lr6R2Op5A2Oi3T2Ri4A2Em7A2Ep8C2Lp3T2Di3A3Ri5A3Ri5C3Dp3T3Om4T3Dp5R3Dp7A3Em5A3Lp5R3Li5R3Lm5R3OmaR3Dp6C3Ri5C3Ei4C3Dp3T3Dp5R3Ri6R3EpaT3LiaR3Dp1A3Di4C3Oi3T3Ei7A3Di1R3Dp6R3Dp4R3Rp5A3Di2A3Ei4R3Rp6R3Dp5A4RifR4Ri5R4Rp7R4Rp5R4Rm6G4Lp2R4Ri2R4Di5R4Oi6R4Ri2R4Ri6R4Ri3R4Rp2R4Rp4R4Lp6T4Dp3R4Ri8A4Dr4C4Lp5R4Om6A4Ri4A4OiaR4Lp3G4Rx4R4Oi8C4Ri2R4Ri8R4Li8A4Oi2G4Li4A4Oi3R4Li5A4Oi2A4Oi2A4Oi4C4Oi1R4Ri5A4Oi2A4Ei7A4Oi2R4Oi5R4Ri6A4Ri2A4Oi3R4OiaR4Rr2T4Rr7T4Dr4G4Li2A4Li5R4Ri9R4Oi7R4Ri2C4Oi2A4Oi3T4Li2A4Oi3A4Oi1R4Rr7T4Dr4R4Dr3R4Rr6T4Lr4A4LinG4Ox8R4Rr6C4Or5C4Or5T4Di3T4EraC4Oi7C4Or5R4OrbC4Or5T4Rr3R5EiaR5Ri3A5Om2A5Om2R5Ri8A5Om2A5Op8R5Ep6T5Om3R5Ri8R5Ei5C5Om2R5Ri9R5Dp5R5Lp8R5Ep5G5Lp5R5DmaC5Lp6R5Lp3A5Om1R6DiaC6Ep3T6Em5R6Dm8R6Dm8A6Dp5A6Ep6R6Ep7R6Dp5R6Rp3R6Op7R6Rp3A6Om1R6Rm6R6DpaR6DpaA7Om1A7Em2A7Dp4R7Lp4T7Er7A7Dp6R7Ep8R7Dp2T7Rp7R7Rm6A8Om2R8Ep8R8Lp5R8Lp5R8Rp6T8Dp3T8Om4R8Dp5A8Rm8T8Lp7R8Om3R8Rp7G8Lp4R8Lp7R8Op1A8Dp4R8Lp1R8Lp1A8Dp8G8Rm7T8Lm7R8RmaT9RmaR9Rm6A9Dp8G9Dp4R9EpgA9Di3R9LmcR9Ep8G9Ri5R9Rp7R9Rr7R9EmfR9Om9R9EmfR9EmfR9Rm8R9Lm7RaRmaTaDp3GaRm6RaDp9RaRmaRaLp9RaDp8GaLp3TaOi8TaOi8TaOi8RaEm8RaEp5RaLp9AaOp1RaEpcRaEpfRaRm2AaEp5CaEp3RaLm4RaLm7TaDp3AaOi8GbLp6GbLp6CbDp5CbDp5TbDp3RbRifAbDp7AbDr5RbRrfGbLp5AbLm6RbLpaRbEm6CbDp2RbRp6RbRp4RcEm9RcEm7RcRr5RcRi8RcDr5TcDp7TcDp7RcRr9AcDp3TcLp5AdEm6AdOi2RdEp7RdOr7TdLp7RdRibRdLmcAdLp3GdOp2AdEp7AdLp2AdEp5RdDrbRdRmaGdDp5ReEm9ReEm9ReDr3ReRr7ReOm4AeDp3ReOm4TeOr8ReLp6ReEmaAeRi7CeDp4AeOt3ReRr8ReDp5GfEtbTfDp6TfDp6GfLr7AfOp8AfOt4TfDi6AfOp7AfOt3RfLr5RfRr5AfOt3GfRpbGfRpbRfDp7RgLr8GgRp9AgEt7RgLm6AgEp6RgLr5TgOp7TgLm9AgLp6RgDr7RgEpdGgRi8RgEpeAgRm2TgRr4RgLtbRhEi9RhLi6ChRp6ThDm9ThRr8RiDp7GiRm8RiOt6AjEp8RjDpdGjDp4AjLp7RjDp5AkEp9RlDpaRnLpbAnRiaRoRm8CoEtaRpEmgGrRt7TrEi4",D=[];for(let i=0;i<S.length;i+=5)D.push({p:S[i],y:parseInt(S[i+1],36),d:S[i+2],f:S[i+3],a:parseInt(S[i+4],36)});
+const P=[['R','Ciudad Real'],['A','Albacete'],['T','Toledo'],['C','Cuenca'],['G','Guadalajara']];
+const DL={T:'Todos',R:'Robo y hurto',L:'Lesiones y contra la vida',D:'Drogas',E:'Estafas y fraudes',O:'Otros'};
+const FL={p:'Pena rebajada a otra menor de prisión',m:'Pena cambiada por una multa',t:'Pena cambiada por trabajos para la comunidad',r:'Perdonada una parte de la pena',i:'Perdonada la pena pendiente',x:'Pena cambiada por inhabilitación'};
+const $=i=>document.getElementById(i),g=$('g'),NS='http://www.w3.org/2000/svg';let Y=29,F='T',tm=null,els=[],num={};
+const mk=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+function draw(){const W=g.clientWidth||340,cw=W/5,pr=6,st=Math.min(17,(cw-8)/pr),s=st*.84,H=28*st+66;g.setAttribute('viewBox',`0 0 ${W} ${H}`);g.style.height=H+'px';g.innerHTML='';els=[];
+ P.forEach(([k,n],c)=>{const x0=c*cw+(cw-pr*st)/2,base=H-26;mk('line',{x1:x0-2,x2:x0+pr*st,y1:base+2,y2:base+2,stroke:k=='R'?'#d96a00':'#3b6a92','stroke-width':2},g);
+  const l=mk('text',{x:c*cw+cw/2,y:H-6,'text-anchor':'middle',class:'l '+k},g);l.textContent=n;
+  D.filter(d=>d.p==k).forEach((d,i)=>{const x=x0+(i%pr)*st,y=base-(Math.floor(i/pr)+1)*st,col=k=='R'?'#f28c28':'#7fa3c4',q=mk('g',{class:'c'},g);
+   mk('rect',{x,y,width:s,height:s,rx:1.5,fill:col},q);for(const b of[.3,.5,.7])mk('line',{x1:x+s*b,x2:x+s*b,y1:y+s*.18,y2:y+s*.82,stroke:'#fff','stroke-width':Math.max(.8,s*.09)},q);
+   mk('rect',{x,y,width:st,height:st,fill:'transparent'},q);els.push({q,d,k,x,y});q.addEventListener('pointerenter',()=>tip(d,x,y,n));q.addEventListener('pointerdown',()=>tip(d,x,y,n))});
+  num[k]={t:mk('text',{x:c*cw+cw/2,'text-anchor':'middle',class:'n '+k},g),base,st}});upd();high()}
+function upd(){const n={},h={};els.forEach(e=>{const v=e.d.y<=Y,m=F=='T'||e.d.d==F;e.q.setAttribute('class','c'+(v?(m?'':' f'):' h'));e.q.style.pointerEvents=v&&m?'auto':'none';if(v){h[e.k]=(h[e.k]||0)+1;if(m)n[e.k]=(n[e.k]||0)+1}});
+ for(const k in num){num[k].t.textContent=n[k]||0;num[k].t.setAttribute('y',num[k].base-Math.ceil((h[k]||0)/6)*num[k].st-7)}$('y').textContent=1996+Y;$('r').value=Y;$('t').style.opacity=0}
+function tip(d,x,y,n){const t=$('t');t.innerHTML=`<b>${n}, ${1996+d.y}</b>${DL[d.d]}<br>${FL[d.f]}${d.a?`<br>${d.a} ${d.a==1?'año':'años'} después de los hechos`:''}`;const gr=g.getBoundingClientRect(),pr0=$('p').getBoundingClientRect(),o=gr.top-pr0.top,l=gr.left-pr0.left;t.style.left=Math.max(4,Math.min($('p').clientWidth-219,l+x-100))+'px';t.style.top=(o+y-t.offsetHeight-8)+'px';t.style.opacity=1}
+g.addEventListener('pointerleave',()=>$('t').style.opacity=0);
+const ic=p=>{$('play').innerHTML=p?'<svg viewBox="0 0 20 20"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg>':'<svg viewBox="0 0 20 20"><path d="M5 2l13 8-13 8z"/></svg>';$('play').setAttribute('aria-label',p?'Pausar':'Reproducir')};
+function stop(){clearInterval(tm);tm=null;ic(0)}
+function go(){if(Y>=29)Y=-1;ic(1);const f=()=>{Y++;upd();if(Y>=29)stop()};tm=setInterval(f,330);f()}
+$('play').onclick=()=>tm?stop():go();$('r').oninput=e=>{stop();Y=+e.target.value;upd()};
+for(const k in DL){const b=document.createElement('button');b.textContent=DL[k];b.setAttribute('aria-pressed',k==F);b.onclick=()=>{F=k;[...$('ch').children].forEach(z=>z.setAttribute('aria-pressed',z==b));upd()};$('ch').appendChild(b)}
+function high(){parent.postMessage({indultosAltura:Math.ceil($('p').offsetHeight)},'*')}
+ic(0);draw();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!=w){w=innerWidth;draw()}});document.fonts&&document.fonts.ready.then(high);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver'in window){const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){o.disconnect();if(!tm&&Y==29)go()}},{threshold:.4});o.observe(g)}
+</script></body></html>
