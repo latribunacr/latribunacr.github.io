@@ -47,8 +47,13 @@ svg{display:block;width:100%;height:100%}
 .xp button{font-family:inherit;font-weight:700;font-size:13px;border:1.5px solid var(--n);background:#fff;color:var(--n);border-radius:20px;padding:5px 11px;cursor:pointer}
 .xp button.c{border-color:var(--r);color:var(--r)}
 .xp button.c.on{background:var(--r);color:#fff}
-.xp input{font-family:'Instrument Serif';font-size:24px;width:62px;text-align:center;border:1.5px solid var(--g);border-radius:10px;padding:2px 4px;color:var(--n);background:#fffaf0}
-.xp .res{font-size:14px;margin-top:8px;min-height:20px;color:#33465c}
+.xp input{font-family:'Instrument Serif';font-size:34px;width:150px;letter-spacing:4px;text-align:center;border:1.5px solid var(--g);border-radius:10px;padding:2px 4px;color:var(--n);background:#fffaf0}
+.xp .res{font-size:14px;margin-top:10px;color:#33465c}
+.xr{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid #1e355014}
+.xr i{flex:0 0 26px;height:26px;border-radius:50%;background:var(--n);color:#fff;font-style:normal;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.xr i.y{background:var(--g)}.xr i.r{background:var(--r)}
+.xr div{line-height:1.4}.xr b{display:block;color:var(--n)}
+.yl{stroke:var(--g);stroke-width:2;stroke-dasharray:5 4}
 .tip{position:absolute;pointer-events:none;background:#fff;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.35;box-shadow:0 6px 18px rgba(30,53,80,.25);opacity:0;transition:opacity .15s;max-width:240px;z-index:5;color:#33465c}
 .tip b{font-family:'Instrument Serif';font-size:22px;font-weight:400;color:var(--n);display:block;line-height:1}
 .tip.cr{border-top:4px solid var(--r)}
@@ -68,6 +73,7 @@ svg{display:block;width:100%;height:100%}
  .card .n{font-size:36px}.card h2{font-size:17px}.card p{font-size:14px}
  .intro h1{font-size:32px}
  .callN{font-size:26px}
+ .xp.has .pi,.xp.has .n{display:none}
 }
 </style></head><body>
 <div class="story" id="story">
@@ -88,10 +94,9 @@ svg{display:block;width:100%;height:100%}
   <section class="step" data-s="12"><div class="card"><div class="n">0 capicúas</div><h2>Rarezas de cifras</h2><p>En 216 sorteos ningún Gordo ha sido capicúa. Y el <span class="r">88.008</span> de Alcázar es una rareza: se escribe con solo dos cifras distintas, algo que solo había pasado con el <span class="g">55.666</span> de 1949.</p></div></section>
   <section class="step map" data-s="13"><div class="card"><div class="n">100,42 €</div><h2>Más de cien euros por cabeza</h2><p>Para este sorteo hay a la venta en la provincia décimos por <b>49,6 millones de euros</b>, 100,42 por habitante, por encima de los 100 por primera vez en la serie. Deja a Ciudad Real en el puesto <span class="r">17 de 52</span>, por encima de la media española, de 76,49 euros. Toca una provincia para ver su cifra.</p></div></section>
   <section class="step map" data-s="14"><div class="card"><div class="n">287,67 €</div><h2>Soria juega como nadie</h2><p>Los sorianos tienen <b>287,67 euros</b> en décimos por habitante, casi cuatro veces la media. En Castilla-La Mancha solo <span class="g">Cuenca</span>, con 127,60, supera a Ciudad Real. Cierran la lista Las Palmas, Ceuta y Melilla, esta última con 16,75 euros.</p></div></section>
-  <section class="step xp" data-s="15"><div class="card"><div class="n">Tu turno</div><h2>Explora los 216 Gordos</h2><p>Escribe una terminación de dos cifras o resalta los de la provincia. Toca cualquier punto para ver el número.</p>
-   <div class="row"><input id="ter" inputmode="numeric" maxlength="2" placeholder="85" aria-label="Terminación"><button class="c on" id="bcr">Ciudad Real</button><button id="ball">Ver todos</button></div>
-   <div class="res" id="xres"></div>
-   <p style="margin-top:10px">Con 100.000 bolas en el bombo, <b>todos los números tienen la misma probabilidad</b>: una entre 100.000.</p></div></section>
+  <section class="step xp" data-s="15"><div class="card"><div class="n">¿Y el tuyo?</div><h2>Comprueba tu número</h2><p class="pi">Escribe las cinco cifras de tu décimo y mira si alguna vez fue Gordo, si su terminación ha salido y cuánto se le ha acercado el primer premio.</p>
+   <div class="row"><input id="num" inputmode="numeric" maxlength="5" placeholder="00000" aria-label="Tu número"></div>
+   <div class="res" id="xres"></div></div></section>
  </div>
 </div>
 <script>
@@ -193,10 +198,18 @@ function balls(y){const fo=ov.fo;const R=mob?34:58,R2=mob?30:50,cx=P.l+(mob?R+6:
  const g2=el('g',{class:'bl p2'},fo);const c2=cx+gx;el('circle',{cx:c2,cy,r:R2,fill:'url(#boj)',stroke:'#8a6324','stroke-width':1},g2);
  const fs=pz[0].length>9?R2*0.27:pz[0].length>6?R2*0.34:R2*0.36;const t2=txt(g2,c2,cy-1,pz[0],'bnum','middle');t2.setAttribute('font-size',fs);const t3=txt(g2,c2,cy+R2*0.32,pz[1],'bnum','middle');t3.setAttribute('font-size',R2*0.2);
  txt(fo,cx,cy+R+28,'NÚMERO','bcap','middle');txt(fo,c2,cy+R+28,'PREMIO','bcap','middle')}
-function xpApply(){const t=xp.ter;const hits=[];
- cls(o=>{const h=t.length===2&&String(o.n%100).padStart(2,'0')===t;if(h)hits.push(o);if(t.length===2)return h?'hi':(xp.cr&&o.cr?'':'dim');return xp.cr?(o.cr?'':'dim'):''});
- const r=document.getElementById('xres');
- if(t.length===2)r.innerHTML=hits.length?`El Gordo ha acabado en <b>${t}</b> ${hits.length===1?'una vez':hits.length+' veces'}: ${hits.map(o=>o.y).join(', ')}.`:`Ningún Gordo ha terminado en <b>${t}</b>.`;else r.innerHTML=''}
+function xpApply(){const fo=ov.fo;fo.innerHTML='';const r=document.getElementById('xres');
+ if(!cur){cls(o=>o.cr?'':'dim');show('ax','cr');r.innerHTML='';return}
+ const n=+cur,e2=cur.slice(-2);const same=DT.filter(o=>o.n===n),te=DT.filter(o=>String(o.n%100).padStart(2,'0')===e2);
+ let best=null,bd=1e9;DT.forEach(o=>{const d=Math.abs(o.n-n);if(d>0&&d<bd){bd=d;best=o}});
+ cls(o=>o.n===n?'hi':te.includes(o)?'hi':o===best?'':(o.cr?'':'dim'));show('ax','fo');
+ el('line',{x1:P.l,x2:W-P.r,y1:Y(n),y2:Y(n),class:'yl'},fo);txt(fo,W-P.r,Y(n)+(n>90000?16:-6),fmt(cur),'tag g','end');
+ const[bx,by]=best.sc;el('circle',{cx:bx,cy:by,r:11,class:'ring'},fo);el('circle',{cx:bx,cy:by,r:11,fill:'none',stroke:'var(--r)','stroke-width':1.5},fo);
+ const ve=k=>k===1?'una vez':k+' veces';
+ r.innerHTML=`<div class="xr"><i class="${same.length?'y':''}">${same.length?'✓':'✗'}</i><div><b>${same.length?'¡Ya fue Gordo!':'Nunca ha sido Gordo'}</b>${same.length?'Salió en '+same.map(o=>o.y).join(' y ')+(same.some(o=>o.cr)?', y se vendió en la provincia':'')+'.':'Solo dos números han repetido primer premio en la historia.'}</div></div>`+
+ `<div class="xr"><i class="${te.length?'y':''}">${e2}</i><div><b>${te.length?'Tu terminación ha dado '+ve(te.length)+' el Gordo':'Tu terminación nunca ha dado el Gordo'}</b>${te.length?(te.length===1?'En ':'La última, en ')+te[te.length-1].y+(te.some(o=>o.cr)?'. Una de ellas, en la provincia':'')+'.':'Es una de las quince que no han salido jamás.'}</div></div>`+
+ `<div class="xr"><i class="r">±</i><div><b>Lo más cerca: el ${fmt(best.n)} de ${best.y}</b>${bd===1?'A un solo número del tuyo':'A '+bd.toLocaleString('es-ES').replace(/^(\d)(\d{3})$/,'$1.$2')+' números del tuyo'}${best.cr?', y se vendió en '+CR[best.y]:''}.</div></div>`;
+}
 const T3=['297','515','457'],TE=[35999,25444,25888,55666],COR=[13094,13093,53452,53453];
 function go(s,force){
  if(s===state&&!force)return;state=s;tip.style.opacity=0;
@@ -212,12 +225,10 @@ function go(s,force){
  if(s===12){show('ax','cp');cls(o=>o.n===55666?'hi':o.n===88008?'':'dim')}
  if(s===13){show('mp','ml')}
  if(s===14){show('mp','ml2')}
- if(s===15){show('ax','cr');xpApply()}
+ if(s===15){xpApply()}
 }
-const ter=document.getElementById('ter');
-ter.addEventListener('input',()=>{ter.value=ter.value.replace(/\D/g,'').slice(0,2);xp.ter=ter.value;xpApply()});
-document.getElementById('bcr').onclick=e=>{xp.cr=!xp.cr;e.target.classList.toggle('on',xp.cr);xpApply()};
-document.getElementById('ball').onclick=()=>{xp.cr=false;xp.ter='';ter.value='';document.getElementById('bcr').classList.remove('on');xpApply()};
+const num=document.getElementById('num');let cur='';
+num.addEventListener('input',()=>{num.value=num.value.replace(/\D/g,'').slice(0,5);cur=num.value.length===5?num.value:'';num.closest('.step').classList.toggle('has',!!cur);xpApply()});
 function upd(top,vh){
  if(Math.abs(vh-VH)>40){VH=vh;document.documentElement.style.setProperty('--vh',VH+'px');layout()}
  const max=story.offsetHeight-VH;stage.style.transform=`translateY(${Math.max(0,Math.min(top,max))}px)`;
