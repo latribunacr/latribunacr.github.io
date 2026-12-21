@@ -2,19 +2,19 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tu número en la historia del Gordo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
-:root{--n:#1e3550;--n2:#14263b;--r:#e11318;--g:#e3a52b;--g2:#f6d58a;--boj:#e9d2a3;--boj2:#c9a464;--t:#26303b;--m:#7a8899;--l:#e4e9ef;--bg:#f5f2ea}
+:root{--b:#46698e;--n:#1f3a57;--n2:#14263b;--r:#e11318;--g:#e3a52b;--g2:#f6d58a;--boj:#e9d2a3;--boj2:#c9a464;--t:#26303b;--m:#7a8899;--l:#e4e9ef;--bg:#f5f2ea}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Archivo,sans-serif;color:var(--t);background:#fff}
 .w{max-width:860px;margin:0 auto;padding:10px}
-.card{background:var(--n);border-radius:18px;overflow:hidden;position:relative}
-.card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% -10%,rgba(227,165,43,.28),transparent 45%),radial-gradient(circle at 0% 110%,rgba(225,19,24,.22),transparent 40%);pointer-events:none}
-.hd{position:relative;padding:20px 20px 6px;color:#fff;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-.hd h1{font-family:'Archivo Black';font-size:clamp(20px,4.2vw,28px);line-height:1.05;letter-spacing:-.3px;max-width:330px}
-.hd h1 em{font-style:normal;color:var(--g)}
-.dec{background:var(--bg);border-radius:12px;padding:10px 12px 12px;position:relative;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.dec:before,.dec:after{content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--n);transform:translateY(-50%)}
+.card{background:#fff;border:1px solid #e3e6ea;border-top:4px solid var(--b);border-radius:4px;overflow:hidden;position:relative}
+.card:before{display:none}
+.hd{position:relative;padding:20px 20px 6px;color:#111;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.hd h1{font-family:'Source Serif 4',serif;font-weight:700;font-size:clamp(22px,4.4vw,30px);line-height:1.1;max-width:330px}
+.hd h1 em{font-style:normal;color:var(--b)}
+.dec{background:#f3f6f9;border:1px solid #e3e6ea;border-radius:6px;padding:10px 12px 12px;position:relative;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.dec:before,.dec:after{display:none;content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--n);transform:translateY(-50%)}
 .dec:before{left:-8px}.dec:after{right:-8px}
 .dec .lb{font-size:10.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--r);text-align:center;margin-bottom:7px}
 .balls{display:flex;gap:7px;justify-content:center;cursor:text}
@@ -26,35 +26,35 @@ body{font-family:Archivo,sans-serif;color:var(--t);background:#fff}
 #inp{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
 .acts{display:flex;gap:8px;justify-content:center;margin-top:9px}
 .acts button{font-family:inherit;font-weight:700;font-size:12px;border:0;border-radius:20px;padding:6px 12px;cursor:pointer}
-.b1{background:var(--n);color:#fff}.b2{background:transparent;color:var(--n);border:1.5px solid var(--n)!important}
+.b1{background:var(--b);color:#fff}.b2{background:transparent;color:var(--b);border:1.5px solid var(--b)!important}
 .ch{position:relative;padding:4px 8px 10px}
 svg{display:block;width:100%;height:auto}
-.ax text{fill:#9fb2c8;font-size:11px;font-family:Archivo}
-.ax line{stroke:rgba(255,255,255,.09)}
-.dot{fill:#6f8fb3;opacity:.75;transition:opacity .3s,r .3s,fill .3s}
+.ax text{fill:#8a96a3;font-size:11px;font-family:Archivo}
+.ax line{stroke:#46698e1f}
+.dot{fill:#46698e;opacity:.7;transition:opacity .3s,r .3s,fill .3s}
 .dot.dim{opacity:.18}
 .dot.hit{fill:var(--g);opacity:1}
 .dot.cr{fill:var(--r);opacity:1;stroke:#fff;stroke-width:1.6}
-.crl{fill:#fff;font-size:10.5px;font-weight:700;font-family:Archivo;paint-order:stroke;stroke:var(--n);stroke-width:3px}
+.crl{fill:var(--r);font-size:10.5px;font-weight:700;font-family:Archivo;paint-order:stroke;stroke:#fff;stroke-width:3px}
 .yl{stroke:var(--g);stroke-width:2;stroke-dasharray:5 4;opacity:0;transition:opacity .3s}
-.ylt{fill:var(--g);font-family:'Archivo Black';font-size:14px;opacity:0;transition:opacity .3s;paint-order:stroke;stroke:var(--n);stroke-width:4px}
-.lg{display:flex;flex-wrap:wrap;gap:14px;padding:0 18px 14px;position:relative;color:#c7d4e3;font-size:12px}
+.ylt{fill:var(--g);font-family:'Archivo Black';font-size:14px;opacity:0;transition:opacity .3s;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.lg{display:flex;flex-wrap:wrap;gap:14px;padding:0 18px 14px;position:relative;color:#5a6775;font-size:12px}
 .lg span{display:flex;align-items:center;gap:6px}
 .lg i{width:11px;height:11px;border-radius:50%;display:inline-block}
-.tip{position:absolute;pointer-events:none;background:#fff;color:var(--n);border-radius:8px;padding:6px 9px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.3);opacity:0;transition:opacity .15s;white-space:nowrap;z-index:3}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #e3e6ea;color:var(--n);border-radius:8px;padding:6px 9px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.3);opacity:0;transition:opacity .15s;white-space:nowrap;z-index:3}
 .tip b{font-family:'Archivo Black';font-size:15px;display:block}
 .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}
 .it{border-radius:14px;padding:14px 15px;background:#f3f5f8;border-left:5px solid var(--n);opacity:0;transform:translateY(10px);animation:up .5s forwards}
-.it.big{grid-column:1/-1;background:var(--n);color:#fff;border-left-color:var(--g)}
+.it.big{grid-column:1/-1;background:#eef2f6;color:#111;border-left-color:var(--b)}
 .it.cr{background:#fdecec;border-left-color:var(--r)}
 .it.gold{background:#fff6e2;border-left-color:var(--g)}
 .it .k{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--m);margin-bottom:4px}
-.it.big .k{color:var(--g2)}
+.it.big .k{color:var(--b)}
 .it .v{font-family:'Archivo Black';font-size:26px;line-height:1.05;color:var(--n)}
-.it.big .v{color:#fff;font-size:30px}
+.it.big .v{color:var(--b);font-size:30px}
 .it.cr .v{color:var(--r)}
 .it .s{font-size:14px;line-height:1.4;margin-top:5px}
-.it.big .s{color:#d6e0ec}
+.it.big .s{color:#333}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
 .chips span{font-size:12px;font-weight:700;background:#fff;color:var(--n);border-radius:12px;padding:2px 8px;border:1px solid var(--l)}
 @keyframes up{to{opacity:1;transform:none}}
@@ -71,7 +71,7 @@ svg{display:block;width:100%;height:auto}
   </div>
  </div>
  <div class="ch"><svg id="sv" viewBox="0 0 840 400"></svg><div class="tip" id="tip"></div></div>
- <div class="lg"><span><i style="background:#6f8fb3"></i>Gordos de Navidad desde 1812</span><span><i style="background:var(--r);border:1.5px solid #fff"></i>Gordos de la provincia de Ciudad Real</span><span id="lgy" style="display:none"><i style="background:var(--g)"></i>Misma terminación que tu número</span></div>
+ <div class="lg"><span><i style="background:#46698e"></i>Gordos de Navidad desde 1812</span><span><i style="background:var(--r)"></i>Gordos de la provincia de Ciudad Real</span><span id="lgy" style="display:none"><i style="background:var(--g)"></i>Misma terminación que tu número</span></div>
 </div>
 <div class="res" id="res"></div>
 </div>
