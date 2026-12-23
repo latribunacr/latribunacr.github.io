@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A la mesa a las 21:20: así cena la región una noche de fiesta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Source+Sans+3:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#00719B;--marino:#004688;--nav:#3B6A92;--tinta:#2F2F2F;--mute:#6b7785;--linea:#e3e8ee;--claro:#eef5f9;--oro:#f0a92e;--ella:#e2683c;--el:#00719B;--noche:#062b4f}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--tinta);-webkit-font-smoothing:antialiased}
+header{background:radial-gradient(ellipse at 70% 0%,#0d4f86 0%,var(--noche) 60%,#031a33 100%);color:#fff;padding:34px 18px 30px;position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 8% 20%,#fff9 50%,transparent 51%),radial-gradient(1.2px 1.2px at 22% 70%,#fff6 50%,transparent 51%),radial-gradient(1.8px 1.8px at 64% 18%,#fffa 50%,transparent 51%),radial-gradient(1px 1px at 80% 60%,#fff7 50%,transparent 51%),radial-gradient(1.4px 1.4px at 92% 28%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 44% 40%,#fff5 50%,transparent 51%),radial-gradient(1.2px 1.2px at 36% 12%,#fff6 50%,transparent 51%)}
+.hin{max-width:700px;margin:0 auto;position:relative}
+.kick{font:800 12px/1 "Source Sans 3",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--oro);margin:0 0 14px}
+h1{font:800 clamp(28px,6.4vw,46px)/1.06 "Playfair Display",serif;margin:0 0 14px;letter-spacing:-.01em}
+.sub{font:400 clamp(17px,3.6vw,20px)/1.45 "Source Serif 4",serif;color:#d7e6f2;margin:0}
+main{max-width:700px;margin:0 auto;padding:22px 18px 10px}
+main p{font:400 19px/1.62 "Source Serif 4",Georgia,serif;margin:0 0 20px}
+.fig{margin:30px -4px 34px;padding:16px 14px 12px;border-radius:14px;background:var(--claro)}
+.fig.dark{background:var(--noche);color:#fff}
+.ft{font:800 17px/1.25 "Source Sans 3",sans-serif;color:var(--marino);margin:0 0 4px}
+.fig.dark .ft{color:#fff}
+.fs{font:600 13px/1.3 "Source Sans 3",sans-serif;color:var(--mute);margin:0 0 10px}
+.fig.dark .fs{color:#a9c3da}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font:700 13px/1 "Source Sans 3";margin:0 0 8px}
+.leg i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.leg i.d{border-top-style:dashed}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.ax{font:600 11.5px "Source Sans 3";fill:var(--mute)}
+.fig.dark .ax{fill:#a9c3da}
+.gl{stroke:#d6e0ea;stroke-width:1}
+.fig.dark .gl{stroke:#1f4870}
+.ro{font:700 13.5px/1.3 "Source Sans 3";min-height:20px;margin:6px 0 0}
+.ro b{font-weight:800}
+.src{font:600 11.5px/1.3 "Source Sans 3";color:var(--mute);margin:8px 0 0}
+.fig.dark .src{color:#89a8c4}
+/* comparativa 20:30 */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs .card{background:#fff;border-radius:12px;padding:12px}
+.vs h4{font:800 13px/1 "Source Sans 3";letter-spacing:.06em;text-transform:uppercase;color:var(--nav);margin:0 0 10px}
+.row{display:grid;grid-template-columns:70px 1fr 40px;gap:8px;align-items:center;font:700 13px "Source Sans 3";margin:8px 0}
+.track{height:16px;background:var(--claro);border-radius:8px;overflow:hidden}
+.track b{display:block;height:100%;border-radius:8px;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.row .n{font:800 18px "Playfair Display";text-align:right}
+@media(max-width:520px){.vs{grid-template-columns:1fr}}
+/* con quién */
+.hb{display:grid;gap:9px}
+.hb .r{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;font:700 14px "Source Sans 3"}
+.hb .r.hi{color:#9a5b00}
+.hb .n{font:800 18px "Playfair Display";text-align:right}
+@media(max-width:520px){.hb .r{grid-template-columns:118px 1fr 40px;font-size:13px}}
+/* dónde */
+.st{margin:10px 0 14px}
+.st .lb{font:800 14px "Source Sans 3";margin:0 0 5px;display:flex;justify-content:space-between}
+.st .bar{display:flex;height:34px;border-radius:9px;overflow:hidden;background:#fff}
+.st .bar span{display:flex;align-items:center;justify-content:center;color:#fff;font:800 13px "Source Sans 3";width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1);white-space:nowrap;overflow:hidden}
+.keys{display:flex;gap:12px;flex-wrap:wrap;font:700 12.5px "Source Sans 3";color:var(--tinta)}
+.keys i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.big2 div{background:#fff;border-radius:12px;padding:12px 14px}
+.big2 .n{font:800 40px/1 "Playfair Display";color:var(--marino)}
+.big2 .n.cl{color:var(--oro)}
+.big2 .l{font:700 13px/1.3 "Source Sans 3";color:var(--mute);margin-top:4px}
+footer{max-width:700px;margin:0 auto;padding:4px 18px 18px;font:600 12px/1.4 "Source Sans 3";color:var(--mute);border-top:1px solid var(--linea)}
+</style>
+</head>
+<body>
+<header><div class="hin">
+<p class="kick">Nochebuena · Encuesta de Empleo del Tiempo</p>
+<h1>A la mesa a las 21:20: así cena la región una noche de fiesta</h1>
+<p class="sub">La región cena antes y se acuesta más temprano que hace quince años, pero los sábados sale a cenar fuera y trasnocha más que la media española, según la Encuesta de Empleo del Tiempo del INE</p>
+</div></header>
+<main>
+<p>Esta noche las mesas se alargarán, habrá más sillas que de costumbre y el reloj de muchas casas se saltará sus horarios. Pero un fin de semana cualquiera, la cena en Castilla-La Mancha tiene una hora casi fija. A las nueve y veinte se alcanza el momento de más gente a la mesa: más de un tercio de los castellano-manchegos está cenando a esa hora, tanto un sábado como un domingo.</p>
+
+<div class="fig" id="g1">
+<p class="ft">Personas a la mesa en un fin de semana, hora a hora</p>
+<p class="fs">Castilla-La Mancha. Porcentaje de la población</p>
+<div class="leg"><span><i style="border-color:var(--oro)"></i>2024-2025</span><span><i class="d" style="border-color:var(--nav)"></i>2009-2010</span></div>
+<div class="ch"></div><p class="ro"></p>
+<p class="src">Fuente: INE, Encuesta de Empleo del Tiempo</p>
+</div>
+
+<p>Lo dibuja la Encuesta de Empleo del Tiempo 2024-2025 del INE, en la que los participantes anotan en tramos de diez minutos qué hacen, dónde y con quién. La encuesta no permite aislar los días de fiesta, así que los fines de semana son la referencia más cercana a una noche como la de hoy. Las cifras se refieren a la población de diez años en adelante.</p>
+<p>La cuenta atrás empieza en la cocina, y no por igual. A las ocho y media de la tarde de un fin de semana, una de cada diez mujeres de la región está preparando la cena. Entre los hombres, la proporción baja a uno de cada veinte. A esa misma hora, más de uno de cada cinco hombres está delante de la tele, frente a una de cada seis mujeres.</p>
+
+<div class="fig" id="g2">
+<p class="ft">A las 20:30 de un fin de semana</p>
+<p class="fs">Castilla-La Mancha. Porcentaje de mujeres y de hombres</p>
+<div class="vs">
+ <div class="card"><h4>En la cocina</h4>
+  <div class="row"><span style="color:var(--ella)">Mujeres</span><div class="track"><b data-w="10" style="background:var(--ella)"></b></div><span class="n" style="color:var(--ella)">10%</span></div>
+  <div class="row"><span style="color:var(--el)">Hombres</span><div class="track"><b data-w="5" style="background:var(--el)"></b></div><span class="n" style="color:var(--el)">5%</span></div></div>
+ <div class="card"><h4>Delante de la tele</h4>
+  <div class="row"><span style="color:var(--ella)">Mujeres</span><div class="track"><b data-w="16" style="background:var(--ella)"></b></div><span class="n" style="color:var(--ella)">16%</span></div>
+  <div class="row"><span style="color:var(--el)">Hombres</span><div class="track"><b data-w="22" style="background:var(--el)"></b></div><span class="n" style="color:var(--el)">22%</span></div></div>
+</div>
+<p class="src">Fuente: INE, Encuesta de Empleo del Tiempo 2024-2025</p>
+</div>
+
+<p>Las primeras cenas arrancan hacia las ocho de la tarde y la mesa se vacía rápido a partir de las diez. A las diez y media apenas uno de cada diez vecinos sigue cenando. Quien se sienta a cenar tarda de media unos tres cuartos de hora en levantarse.</p>
+<p>Hace quince años se cenaba algo más tarde. En la edición de 2009-2010 de la misma encuesta, las cenas de fin de semana se repartían entre las ocho y media y las once. A las diez y media seguía a la mesa uno de cada cinco castellano-manchegos, el doble que ahora, y a las once quedaba todavía uno de cada diez.</p>
+<p>La mitad de las cenas de fin de semana se comparten con la pareja. Algo más de una de cada cinco se hace con hijos menores y otra proporción parecida con amigos. Solo el 8% de los castellano-manchegos que cenan lo hace con familiares que viven en otra casa, la gran excepción de una noche como la de hoy. Uno de cada ocho cena solo. Y en más de cuatro de cada diez minutos de cena hay un móvil, una tableta o un ordenador en uso.</p>
+
+<div class="fig" id="g3">
+<p class="ft">Con quién se cena un fin de semana</p>
+<p class="fs">Castilla-La Mancha. Porcentaje del tiempo de cena</p>
+<div class="hb"></div>
+<p class="src">Fuente: INE, Encuesta de Empleo del Tiempo 2024-2025. Una misma cena puede compartirse con varios grupos</p>
+</div>
+
+<p>La Nochebuena es también una cena casera, cuando el sábado de la región suele salir de casa. Un sábado por la noche, casi uno de cada tres castellano-manchegos que cenan lo hace en un bar o un restaurante, bastante más que en el conjunto de España, donde son uno de cada cinco. Y la noche se estira: a medianoche de un sábado, uno de cada ocho vecinos de la región sigue de reunión con familia o amigos, frente a uno de cada veinte en España.</p>
+
+<div class="fig" id="g4">
+<p class="ft">Dónde se cena un sábado</p>
+<p class="fs">Porcentaje del tiempo de cena</p>
+<div class="st" data-v="54,30,3,13"><div class="lb"><span>Castilla-La Mancha</span></div><div class="bar"></div></div>
+<div class="st" data-v="65,19,8,8"><div class="lb"><span>España</span></div><div class="bar"></div></div>
+<div class="keys"><span><i style="background:var(--marino)"></i>En casa</span><span><i style="background:var(--oro)"></i>Bar o restaurante</span><span><i style="background:#7fc6dd"></i>Casa de otras personas</span><span><i style="background:#b8c4d0"></i>Otros lugares</span></div>
+<div class="big2"><div><div class="n cl">13%</div><div class="l">de reunión con familia o amigos a medianoche de un sábado en Castilla-La Mancha</div></div><div><div class="n">5%</div><div class="l">en el conjunto de España</div></div></div>
+<p class="src">Fuente: INE, Encuesta de Empleo del Tiempo 2024-2025</p>
+</div>
+
+<p>Después de cenar, el sofá. A las diez y media de la noche de un fin de semana, casi cuatro de cada diez castellano-manchegos están delante de la tele. A medianoche, dos de cada tres ya duermen, cuando en 2009 lo hacía la mitad. A las dos de la madrugada solo uno de cada veinte sigue despierto.</p>
+
+<div class="fig dark" id="g5">
+<p class="ft">Personas durmiendo en la noche de un fin de semana</p>
+<p class="fs">Castilla-La Mancha. Porcentaje de la población</p>
+<div class="leg"><span><i style="border-color:var(--oro)"></i>2024-2025</span><span><i class="d" style="border-color:#8fb6d6"></i>2009-2010</span></div>
+<div class="ch"></div><p class="ro"></p>
+<p class="src">Fuente: INE, Encuesta de Empleo del Tiempo</p>
+</div>
+
+<p>Esta noche, entre villancicos, sobremesas y la misa del gallo para quien vaya, esas cifras se quedarán cortas en muchas casas.</p>
+</main>
+<footer>Datos: INE, Encuesta de Empleo del Tiempo 2009-2010 y 2024-2025. Población de 10 años y más. Elaboración: La Tribuna de Ciudad Real.</footer>
+<script>
+const D={"mesa09":[6.4,7.5,7.4,7.1,6.3,5.7,5.6,6.3,7.1,7.4,6.7,6.0,6.4,7.9,10.5,13.4,16.6,22.9,29.2,35.1,35.9,34.5,31.6,28.8,26.8,26.2,23.5,20.8,17.1,14.6,12.1,9.5,7.5,5.8,4.5,3.2,2.2,1.3,1.1,0.7,0.6,0.6,0.6,0.5,0.6,0.6,0.4,0.3,0.2,0.3,0.2,0.1,0.0,0.0],"mesa25":[5.2,4.6,4.5,4.1,3.7,3.6,3.8,4.2,4.7,5.1,5.1,7.0,9.5,12.6,14.9,17.2,19.8,24.6,29.5,34.7,33.9,32.3,28.9,26.3,24.0,21.8,17.7,13.2,9.0,7.3,6.2,5.7,5.3,4.7,3.8,3.2,2.5,2.1,2.1,2.1,2.0,1.7,1.4,1.3,1.1,0.9,0.7,0.6,0.5,0.5,0.4,0.4,0.3,0.3],"sue09":[3.8,2.1,2.0,1.9,1.9,1.9,1.6,1.0,0.5,0.2,0.0,0.0,0.0,0.0,0.0,0.1,0.1,0.3,0.5,0.6,0.6,0.7,1.0,1.9,3.2,4.4,5.5,6.4,7.7,10.4,13.7,17.3,21.9,27.2,33.1,40.6,48.6,56.5,62.2,66.4,69.8,73.5,77.1,80.7,83.2,85.5,87.9,90.4,92.7,94.7,95.7,96.5,97.2,97.1],"sue25":[4.4,3.2,2.6,2.0,1.4,1.1,0.9,0.8,0.7,0.7,0.6,0.6,0.6,0.6,0.6,0.7,0.8,1.2,1.7,2.7,3.3,4.1,4.7,7.1,10.0,13.0,15.7,18.3,20.9,25.3,29.6,34.7,39.5,44.6,50.1,56.8,64.1,70.9,75.3,78.8,81.8,83.9,85.7,87.8,88.9,90.4,91.4,92.8,93.5,94.3,94.7,95.0,95.3,95.7]};
+const NS='http://www.w3.org/2000/svg';
+const el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const hm=n=>{const m=(18*60+n*10)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+function lineChart(box,{a,b,i0,i1,ymax,step,ca,cb,area,unit,lab,dark}){
+  const host=box.querySelector('.ch'),ro=box.querySelector('.ro');
+  function draw(){
+    host.innerHTML='';const W=Math.max(300,host.clientWidth),H=W<520?230:280,ml=34,mr=10,mt=10,mb=26,iw=W-ml-mr,ih=H-mt-mb;
+    const svg=el('svg',{viewBox:`0 0 ${W} ${H}`},host);
+    const n=i1-i0,x=i=>ml+(i-i0)/n*iw,y=v=>mt+ih-v/ymax*ih;
+    for(let v=0;v<=ymax;v+=step){el('line',{class:'gl',x1:ml,x2:W-mr,y1:y(v),y2:y(v)},svg);el('text',{class:'ax',x:ml-6,y:y(v)+4,'text-anchor':'end'},svg).textContent=v+'%'}
+    const ts=W<520?12:6;for(let i=i0;i<=i1;i+=ts){el('text',{class:'ax',x:x(i),y:H-6,'text-anchor':'middle'},svg).textContent=hm(i).replace(':00','')+' h'}
+    const P=arr=>arr.slice(i0,i1+1).map((v,k)=>(k?'L':'M')+x(i0+k).toFixed(1)+','+y(v).toFixed(1)).join('');
+    if(area){el('path',{d:P(a)+`L${x(i1)},${y(0)}L${x(i0)},${y(0)}Z`,fill:ca,opacity:.18},svg)}
+    el('path',{d:P(b),fill:'none',stroke:cb,'stroke-width':2.2,'stroke-dasharray':'5 4'},svg);
+    const pa=el('path',{d:P(a),fill:'none',stroke:ca,'stroke-width':3,'stroke-linejoin':'round'},svg);
+    const L=pa.getTotalLength();pa.style.strokeDasharray=L;pa.style.strokeDashoffset=L;
+    const go=()=>{pa.style.transition='stroke-dashoffset 1.6s ease';pa.style.strokeDashoffset=0};
+    box._go=go;if(box._seen)go();
+    const sl=el('line',{x1:0,x2:0,y1:mt,y2:mt+ih,stroke:dark?'#fff':'var(--marino)','stroke-dasharray':'2 3',opacity:0},svg);
+    const da=el('circle',{r:5,fill:ca,stroke:dark?'var(--noche)':'#fff','stroke-width':2,opacity:0},svg),db=el('circle',{r:4,fill:cb,stroke:dark?'var(--noche)':'#fff','stroke-width':2,opacity:0},svg);
+    function at(i){i=Math.max(i0,Math.min(i1,i));[sl,da,db].forEach(e=>e.setAttribute('opacity',1));sl.setAttribute('x1',x(i));sl.setAttribute('x2',x(i));da.setAttribute('cx',x(i));da.setAttribute('cy',y(a[i]));db.setAttribute('cx',x(i));db.setAttribute('cy',y(b[i]));
+      ro.innerHTML=`<b>${hm(i)}</b> · <span style="color:${dark?'#f0a92e':'#b97a10'}">2025: <b>${Math.round(a[i])}%</b></span> · <span style="color:${dark?'#a9c3da':'var(--nav)'}">2009: <b>${Math.round(b[i])}%</b></span>`}
+    const mv=e=>{const r=svg.getBoundingClientRect();const px=((e.touches?e.touches[0].clientX:e.clientX)-r.left)/r.width*W;at(Math.round(i0+(px-ml)/iw*n))};
+    svg.addEventListener('pointermove',mv);svg.addEventListener('pointerdown',mv);
+    at(lab);
+  }
+  draw();let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(draw,150)});
+}
+lineChart(document.getElementById('g1'),{a:D.mesa25,b:D.mesa09,i0:6,i1:42,ymax:40,step:10,ca:'#f0a92e',cb:'#3B6A92',area:true,lab:20});
+lineChart(document.getElementById('g5'),{a:D.sue25,b:D.sue09,i0:24,i1:53,ymax:100,step:25,ca:'#f0a92e',cb:'#8fb6d6',area:true,lab:36,dark:true});
+/* con quién */
+const Q=[['Con la pareja',50],['Con hijos menores',22],['Con amigos o conocidos',21],['Con sus padres',15],['Con otro adulto de la casa',14],['Solo',12],['Con familia de otra casa',8]];
+document.querySelector('#g3 .hb').innerHTML=Q.map(([t,v])=>`<div class="r${t.includes('otra casa')?' hi':''}"><span>${t}</span><div class="track"><b data-w="${v*2}" style="background:${t.includes('otra casa')?'var(--oro)':'var(--azul)'}"></b></div><span class="n">${v}%</span></div>`).join('');
+/* dónde */
+const CL=['var(--marino)','var(--oro)','#7fc6dd','#b8c4d0'];
+document.querySelectorAll('#g4 .st').forEach(s=>{const v=s.dataset.v.split(',').map(Number);s.querySelector('.bar').innerHTML=v.map((x,k)=>`<span data-w="${x}" style="background:${CL[k]};color:${k>1?'#2F2F2F':'#fff'}">${x>=8?x+'%':''}</span>`).join('')});
+/* animaciones al aparecer */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const f=e.target;f._seen=true;f._go&&f._go();f.querySelectorAll('[data-w]').forEach(b=>b.style.width=(f.id==='g2'?b.dataset.w*3.5:b.dataset.w)+'%');io.unobserve(f)}),{threshold:.25});
+document.querySelectorAll('.fig').forEach(f=>io.observe(f));
+const post=()=>parent.postMessage({type:'tcr-nochebuena-cena-height',h:document.documentElement.scrollHeight},'*');new ResizeObserver(post).observe(document.body);post();
+</script>
+</body>
+</html>
