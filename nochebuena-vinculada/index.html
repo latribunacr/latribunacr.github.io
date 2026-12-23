@@ -60,6 +60,7 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 .keys{display:flex;gap:14px;flex-wrap:wrap;font:600 13px "Work Sans";margin-top:12px}
 .keys i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 footer{max-width:720px;margin:0 auto;padding:6px 18px 18px;font:500 12px/1.4 "Work Sans";color:var(--mute);border-top:1px solid var(--linea)}
+body.solo header,body.solo footer,body.solo main>p{display:none}body.solo main{padding:0 2px}body.solo .fig{margin:0}body.solo .fig.off{display:none}
 </style>
 </head>
 <body>
@@ -117,6 +118,9 @@ footer{max-width:720px;margin:0 auto;padding:6px 18px 18px;font:500 12px/1.4 "Wo
 </main>
 <footer>Datos: INE, Encuesta de Empleo del Tiempo 2009-2010 y 2024-2025. Población de 10 años y más. Elaboración: La Tribuna de Ciudad Real.</footer>
 <script>
+(function(){const g=new URLSearchParams(location.search).get('g');if(!g)return;document.body.classList.add('solo');document.querySelectorAll('.fig').forEach(f=>{if(f.id!==g)f.classList.add('off')});})();
+</script>
+<script>
 const ACT={"plac":{"T":{"Aseo y cuidados":2.0,"Cocinar y fregar":1.0,"Comer":12.0,"Deporte y paseos":18.0,"Desplazamientos":4.0,"Dormir":12.0,"Estudios":2.0,"Limpiar y ropa":2.0,"Otras tareas de casa":10.0,"Otros":6.0,"Tele y lectura":11.0,"Trabajo":2.0,"Vida social":20.0},"M":{"Aseo y cuidados":3.0,"Cocinar y fregar":2.0,"Comer":12.0,"Deporte y paseos":14.0,"Desplazamientos":4.0,"Dormir":11.0,"Estudios":3.0,"Limpiar y ropa":3.0,"Otras tareas de casa":9.0,"Otros":6.0,"Tele y lectura":12.0,"Trabajo":1.0,"Vida social":21.0},"H":{"Aseo y cuidados":1.0,"Cocinar y fregar":0.0,"Comer":12.0,"Deporte y paseos":21.0,"Desplazamientos":3.0,"Dormir":14.0,"Estudios":1.0,"Limpiar y ropa":1.0,"Otras tareas de casa":11.0,"Otros":6.0,"Tele y lectura":10.0,"Trabajo":2.0,"Vida social":19.0}},"des":{"T":{"Aseo y cuidados":9.0,"Cocinar y fregar":11.0,"Comer":3.0,"Deporte y paseos":2.0,"Desplazamientos":14.0,"Dormir":5.0,"Estudios":8.0,"Limpiar y ropa":22.0,"Otras tareas de casa":8.0,"Otros":2.0,"Tele y lectura":3.0,"Trabajo":14.0,"Vida social":1.0},"M":{"Aseo y cuidados":7.0,"Cocinar y fregar":11.0,"Comer":3.0,"Deporte y paseos":2.0,"Desplazamientos":13.0,"Dormir":6.0,"Estudios":6.0,"Limpiar y ropa":29.0,"Otras tareas de casa":8.0,"Otros":2.0,"Tele y lectura":3.0,"Trabajo":10.0,"Vida social":1.0},"H":{"Aseo y cuidados":10.0,"Cocinar y fregar":10.0,"Comer":2.0,"Deporte y paseos":2.0,"Desplazamientos":15.0,"Dormir":4.0,"Estudios":11.0,"Limpiar y ropa":14.0,"Otras tareas de casa":7.0,"Otros":1.0,"Tele y lectura":2.0,"Trabajo":19.0,"Vida social":2.0}},"est":{"T":{"Aseo y cuidados":7.0,"Cocinar y fregar":8.0,"Comer":2.0,"Deporte y paseos":3.0,"Desplazamientos":14.0,"Dormir":4.0,"Estudios":11.0,"Limpiar y ropa":12.0,"Otras tareas de casa":12.0,"Otros":3.0,"Tele y lectura":1.0,"Trabajo":22.0,"Vida social":2.0},"M":{"Aseo y cuidados":7.0,"Cocinar y fregar":11.0,"Comer":3.0,"Deporte y paseos":2.0,"Desplazamientos":16.0,"Dormir":3.0,"Estudios":11.0,"Limpiar y ropa":13.0,"Otras tareas de casa":11.0,"Otros":3.0,"Tele y lectura":1.0,"Trabajo":16.0,"Vida social":2.0},"H":{"Aseo y cuidados":7.0,"Cocinar y fregar":6.0,"Comer":1.0,"Deporte y paseos":3.0,"Desplazamientos":11.0,"Dormir":4.0,"Estudios":10.0,"Limpiar y ropa":11.0,"Otras tareas de casa":12.0,"Otros":2.0,"Tele y lectura":2.0,"Trabajo":28.0,"Vida social":3.0}}};
 const NS='http://www.w3.org/2000/svg';
 const el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
@@ -154,7 +158,7 @@ function drawG4(){document.querySelectorAll('#g4 .stk').forEach(s=>{const [tv,pl
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;
   if(id==='g1')drawG1('T');if(id==='g2')drawG2(true);if(id==='g3')e.target.querySelectorAll('[data-go]').forEach(p=>{p.style.transition='stroke-dashoffset 1.2s ease';p.style.strokeDashoffset=0});if(id==='g4')drawG4();io.unobserve(e.target)}),{threshold:.25});
 document.querySelectorAll('.fig').forEach(f=>io.observe(f));
-const post=()=>parent.postMessage({type:'tcr-nochebuena-vinculada-height',h:document.documentElement.scrollHeight},'*');new ResizeObserver(post).observe(document.body);post();
+const post=()=>parent.postMessage({g:new URLSearchParams(location.search).get('g'),type:'tcr-nochebuena-vinculada-height',h:document.documentElement.scrollHeight},'*');new ResizeObserver(post).observe(document.body);post();
 </script>
 </body>
 </html>
