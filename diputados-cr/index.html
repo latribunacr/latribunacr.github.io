@@ -21,11 +21,11 @@ nav button[aria-pressed=true]{color:var(--marino);border-color:var(--marino)}
 .esc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 2px}
 .e{display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px 0;border-radius:8px;transition:opacity .2s}
 .e i,.av{font-style:normal;display:grid;place-items:center;border-radius:50%;background:var(--c);color:#fff;font-weight:700}
-.e i{width:42px;height:42px;font-size:14px}
+.e i{width:34px;height:34px;font-size:14px}
 .e span{font-size:11px;line-height:1.15;text-align:center;font-stretch:78%}.e b{display:block;font-weight:700}
 .sel .e{opacity:.28}.sel .e.on{opacity:1}.e.on i{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--marino)}.e.on span{font-weight:700}
 body{position:relative}.ficha{position:absolute;z-index:5;width:min(350px,calc(100% - 20px));background:#fff;border:1px solid var(--lin);border-top:5px solid var(--c);border-radius:10px;box-shadow:0 10px 34px rgba(0,40,80,.28);padding:14px;display:grid;grid-template-columns:auto 1fr auto;gap:9px 12px}.toca{font-size:14px;color:var(--gris);margin-top:6px}
-.av{width:52px;height:52px;font-size:18px;object-fit:cover}
+.av{width:30px;height:30px;margin-top:3px;font-size:18px;object-fit:cover}
 .ficha h2{font-size:18px;font-weight:800;font-stretch:85%;line-height:1.1;color:var(--marino)}
 .ficha .par{font-weight:700;color:var(--c);font-size:14px;margin-top:4px}
 .x{width:44px;height:44px;text-align:center;font-size:24px;color:var(--gris);margin:-8px -8px 0 0}
@@ -46,7 +46,7 @@ dt{font-size:12px;color:var(--gris)}
 .r .v{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .r .b{grid-column:1/-1;height:8px;background:var(--suave)}.r .b i{display:block;height:100%;min-width:2px;background:var(--c)}
 .pie{padding:12px 16px 0;font-size:12px;color:var(--gris)}
-@media(min-width:600px){.fila{grid-template-columns:110px 1fr;padding:12px 16px}.e i{width:52px;height:52px;font-size:17px}.e span{font-size:14px}.esc{gap:12px 8px}.leg b{font-size:23px}.leg span{font-size:13px}}
+@media(min-width:600px){.fila{grid-template-columns:110px 1fr;padding:12px 16px}.e i{width:42px;height:42px;font-size:17px}.e span{font-size:14px}.esc{gap:12px 8px}.leg b{font-size:23px}.leg span{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><h1>Los 37 diputados de Ciudad Real en el Congreso</h1><p class="toca">Toca un nombre para abrir su ficha</p></header>
@@ -62,7 +62,7 @@ const f=s=>s.split('-').reverse().map(Number).join('/');
 const t0=+new Date('1977-06-01'),t1=+new Date('2026-12-31'),pos=s=>(+new Date(s)-t0)/(t1-t0)*100;
 const uni=(n,a,b)=>n+' '+(n==1?a:b);
 function dura(d){const me=Math.round(d/30.4375);if(d<31)return uni(d,'día','días');const y=Math.floor(me/12),r=me%12;return [y?uni(y,'año','años'):'',r?uni(r,'mes','meses'):''].filter(Boolean).join(' y ')}
-const av=d=>d.foto?`<img class="av" src="${d.foto}" alt="${d.n}">`:`<div class="av" aria-hidden="true">${d.ini2}</div>`;
+const av=d=>d.foto?`<img class="av" src="${d.foto}" alt="${d.n}">`:`<div class="av" aria-hidden="true"></div>`;
 const SIG={CD:'AP-PDP',CP:'Coalición Popular'},sg=p=>SIG[p]||p;
 const col=p=>`--c:var(--${p})`;
 function ficha(d){const act=d.leg.includes(16);
@@ -73,7 +73,7 @@ return `<section class="ficha" id="ficha" style="${col(d.p[d.p.length-1])}">${av
 function pinta(){
  if(vista=='esc'){m.className=sel?'sel':'';
   m.innerHTML=LEG.map((l,i)=>{i=LEG.length-1-i;l=LEG[i];const g=D.filter(d=>d.leg.includes(i)).map(d=>[d,d.iv[d.leg.indexOf(i)]]).sort((a,b)=>a[1][3]-b[1][3]);
-  return `<div class="fila"><div class="leg"><b>${l[0]}</b><span>${l[1].replace(/-(19|20)/,'-')}</span></div><div class="esc">${g.map(([d,v])=>`<button class="e${sel==d.k?' on':''}" data-k="${d.k}" data-f="${i}" style="${col(v[0])}" aria-label="${d.n}, ${sg(v[0])}"><i>${d.ini2}</i><span>${d.corto[0]}<b>${d.corto[1]}</b></span></button>`).join('')}</div></div>`}).join('')}
+  return `<div class="fila"><div class="leg"><b>${l[0]}</b><span>${l[1].replace(/-(19|20)/,'-')}</span></div><div class="esc">${g.map(([d,v])=>`<button class="e${sel==d.k?' on':''}" data-k="${d.k}" data-f="${i}" style="${col(v[0])}" aria-label="${d.n}, ${sg(v[0])}"><i></i><span>${d.corto[0]}<b>${d.corto[1]}</b></span></button>`).join('')}</div></div>`}).join('')}
  else{m.className='';const mx=Math.max(...D.map(d=>d[orden]));const L=[...D].sort((a,b)=>orden=='edad'?a.edad-b.edad:b.dias-a.dias);
   m.innerHTML=`<div class="ord"><button data-o="dias" aria-pressed="${orden=='dias'}">Tiempo en el escaño</button><button data-o="edad" aria-pressed="${orden=='edad'}">Edad al tomar posesión</button></div>`+L.map(d=>`<button class="r" data-k="${d.k}" style="${col(d.p[d.p.length-1])}"><span class="n">${d.n}<small>${sg(d.p[d.p.length-1])}</small></span><span class="v">${orden=='edad'?d.edad+' años':d.dias<31?'Recién llegado':dura(d.dias)}</span><span class="b"><i style="width:${d[orden]/mx*100}%"></i></span></button>`).join('')}}
 let origen=null;
