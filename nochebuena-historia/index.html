@@ -102,6 +102,13 @@ html.emb .stage{position:relative;top:auto;will-change:transform}
 @media(max-width:899px){html.emb .scene{top:calc(var(--vh,1vh)*4 + 56px)}}
 @media(min-width:900px){html.emb .scene{inset:70px 14px 14px 14px}}
 html.emb,html.emb body{overflow:hidden}
+
+html.solo,html.solo body{height:100%;overflow:hidden;background:#fff}
+html.solo header,html.solo .steps,html.solo footer{display:none}
+html.solo .scrolly{display:block;max-width:none;height:100%}
+html.solo .stage{position:relative;top:0;height:100vh;padding:8px 12px;align-items:flex-start}
+html.solo .scene{inset:8px 12px;justify-content:flex-start;align-items:center}
+html.solo .scene .box{transform-origin:top center}
 </style>
 </head>
 <body>
@@ -236,6 +243,17 @@ addEventListener('message',e=>{const d=e.data;if(!d||d.type!=='tcr-scroll')retur
   if(Math.abs(d.vh-VH)>1||!document.documentElement.style.getPropertyValue('--vh')){VH=d.vh;document.documentElement.style.setProperty('--vh',(VH/100)+'px')}
   viewTop=-d.top;req();postH()});
 if(parent!==window)parent.postMessage({type:'tcr-historia-ready'},'*');
+
+// Modo solo gráfico: lo controla la noticia del periódico
+if(new URLSearchParams(location.search).get('modo')==='grafico'){
+  document.documentElement.classList.add('solo');
+  const fit=()=>{const sc=document.querySelector('.scene.on');if(!sc)return;const box=sc.querySelector('.box');box.style.transform='';const k=Math.min(1,(innerHeight-20)/box.scrollHeight);box.style.transform=k<1?`scale(${k})`:''};
+  removeEventListener('scroll',req);
+  addEventListener('message',e=>{const d=e.data;if(!d||d.type!=='tcr-step'||!MAP[d.s])return;activate(d.s);fit();setTimeout(fit,950)});
+  addEventListener('resize',fit);
+  activate('desT');fit();setTimeout(fit,950);
+  if(parent!==window)parent.postMessage({type:'tcr-grafico-ready'},'*');
+}
 </script>
 </body>
 </html>
