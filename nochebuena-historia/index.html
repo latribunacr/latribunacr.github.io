@@ -245,13 +245,13 @@ addEventListener('message',e=>{const d=e.data;if(!d||d.type!=='tcr-scroll')retur
 if(parent!==window)parent.postMessage({type:'tcr-historia-ready'},'*');
 
 // Modo solo gráfico: lo controla la noticia del periódico
-if(new URLSearchParams(location.search).get('modo')==='grafico'){
+if(window.TCR_GRAFICO||new URLSearchParams(location.search).get('modo')==='grafico'){
   document.documentElement.classList.add('solo');
-  const fit=()=>{const sc=document.querySelector('.scene.on');if(!sc)return;const box=sc.querySelector('.box');box.style.transform='';const k=Math.min(1,(innerHeight-20)/box.scrollHeight);box.style.transform=k<1?`scale(${k})`:''};
+  const fit=()=>{const sc=document.querySelector('.scene.on');if(!sc)return;const box=sc.querySelector('.box');box.style.transform='';const H=innerHeight,bh=box.scrollHeight;if(H<120||!bh)return;const k=Math.min(1,(H-20)/bh);box.style.transform=k<1?`scale(${Math.max(.45,k)})`:''};
   removeEventListener('scroll',req);
   addEventListener('message',e=>{const d=e.data;if(!d||d.type!=='tcr-step'||!MAP[d.s])return;activate(d.s);fit();setTimeout(fit,950)});
-  addEventListener('resize',fit);
-  activate('desT');fit();setTimeout(fit,950);
+  addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(document.documentElement);
+  activate('desT');fit();[300,950,2000,4000].forEach(t=>setTimeout(fit,t));
   if(parent!==window)parent.postMessage({type:'tcr-grafico-ready'},'*');
 }
 </script>
