@@ -29,8 +29,8 @@ body{position:relative}.ficha{position:absolute;z-index:5;width:min(350px,calc(1
 .ficha h2{font-size:18px;font-weight:800;font-stretch:85%;line-height:1.1;color:var(--marino)}
 .ficha .par{font-weight:700;color:var(--c);font-size:14px;margin-top:4px}
 .x{width:44px;height:44px;text-align:center;font-size:24px;color:var(--gris);margin:-8px -8px 0 0}
-.nums{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.15fr 1fr;justify-content:space-between;gap:10px}
-.nums b{display:block;font-size:16px;font-weight:800;font-stretch:80%;color:var(--marino)}
+.nums{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;justify-content:space-between;gap:10px}
+.nums>:first-child{grid-column:1/-1}.nums b{display:block;font-size:16px;font-weight:800;font-stretch:80%;color:var(--marino)}
 .nums span{font-size:12px;color:var(--gris)}
 dl{grid-column:1/-1;font-size:14px;line-height:1.35;display:grid;gap:6px}
 dt{font-size:12px;color:var(--gris)}
@@ -59,23 +59,29 @@ const LEG=[['Constituyente','1977-1979'],['I','1979-1982'],['II','1982-1986'],['
 const m=document.getElementById('m'),K=Object.fromEntries(D.map(d=>[d.k,d]));
 let vista='esc',orden='dias',sel=null;
 const f=s=>s.split('-').reverse().map(Number).join('/');
-const t0=+new Date('1977-06-01'),t1=+new Date('2026-12-31'),pos=s=>(+new Date(s)-t0)/(t1-t0)*100;
+const t0=+new Date('1977-06-01'),t1=Math.max(+new Date('2026-12-31'),Date.now()),pos=s=>(+new Date(s)-t0)/(t1-t0)*100;
 const uni=(n,a,b)=>n+' '+(n==1?a:b);
-function dura(d){const me=Math.round(d/30.4375);if(d<31)return uni(d,'día','días');const y=Math.floor(me/12),r=me%12;return [y?uni(y,'año','años'):'',r?uni(r,'mes','meses'):''].filter(Boolean).join(' y ')}
+const HOY=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const N=s=>s.split('-').map(Number),fin=i=>i[2]||HOY;
+function tramo(a,b){const [y,m,d]=N(a),[Y,M,Dd]=N(b);let n=(Y-y)*12+M-m;if(Dd<d)n--;const k=y*12+m-1+n,ay=Math.floor(k/12),am=k%12,ult=new Date(Date.UTC(ay,am+1,0)).getUTCDate();return [n,Math.round((Date.UTC(Y,M-1,Dd)-Date.UTC(ay,am,Math.min(d,ult)))/864e5)]}
+D.forEach(d=>{const s=d.iv.map(i=>[i[1],fin(i)]).sort((a,b)=>a[0]<b[0]?-1:1),u=[];s.forEach(([a,b])=>{const l=u[u.length-1];if(l&&a<=l[1]){if(b>l[1])l[1]=b}else u.push([a,b])});
+ let M=0,x=0;d.dias=0;u.forEach(([a,b])=>{const [p,q]=tramo(a,b);M+=p;x+=q;d.dias+=Math.round((Date.parse(b)-Date.parse(a))/864e5)});M+=Math.floor(x/30);x%=30;d.t=[Math.floor(M/12),M%12,x]});
+const une=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' y '+l[l.length-1];
+function dura(d,ex){const [y,me,x]=d.t,l=[];if(y)l.push(uni(y,'año','años'));if(me)l.push(uni(me,'mes','meses'));if(x&&(ex||!y))l.push(uni(x,'día','días'));return une(l)}
 const av=d=>d.foto?`<img class="av" src="${d.foto}" alt="${d.n}">`:`<div class="av" aria-hidden="true"></div>`;
 const SIG={CD:'AP-PDP',CP:'Coalición Popular'},sg=p=>SIG[p]||p;
 const col=p=>`--c:var(--${p})`;
 function ficha(d){const act=d.leg.includes(16);
 return `<section class="ficha" id="ficha" style="${col(d.p[d.p.length-1])}">${av(d)}<div><h2>${d.nf}</h2><p class="par">${d.p.map(sg).join(', ')}</p></div><button class="x" aria-label="Cerrar ficha">×</button>
-<div class="nums"><div><b>${d.dias<31?'Diciembre de 2026':dura(d.dias)}</b><span>${d.dias<31?'llegada al escaño':'de escaño'}</span></div><div><b>${d.edad} años</b><span>al tomar posesión por primera vez</span></div><div><b>${uni(d.leg.length,'legislatura','legislaturas')}</b><span>por Ciudad Real</span></div></div>
-<div class="linea"><div class="pista">${d.iv.map(i=>`<i style="${col(i[0])};left:${pos(i[1])}%;width:${pos(i[2]||'2026-12-23')-pos(i[1])}%"></i>`).join('')}</div><div class="ejes"><span>1977</span><span>2026</span></div></div>
+<div class="nums"><div><b>${d.dias<31?'Diciembre de 2026':dura(d,1)}</b><span>${d.dias<31?'llegada al escaño':act?'de escaño hasta hoy':'de escaño'}</span></div><div><b>${d.edad} años</b><span>al tomar posesión por primera vez</span></div><div><b>${uni(d.leg.length,'legislatura','legislaturas')}</b><span>por Ciudad Real</span></div></div>
+<div class="linea"><div class="pista">${d.iv.map(i=>`<i style="${col(i[0])};left:${pos(i[1])}%;width:${pos(fin(i))-pos(i[1])}%"></i>`).join('')}</div><div class="ejes"><span>1977</span><span>${new Date(t1).getFullYear()}</span></div></div>
 <dl><div><dt>Nacimiento</dt><dd>${f(d.nacI)}${d.lug?', '+d.lug:''}</dd></div>${[['Fallecimiento',d.mu],['Formación y profesión',d.form],['En el Congreso',d.cong],['Fuera del Congreso',d.tray]].filter(x=>x[1]).map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></section>`}
 function pinta(){
  if(vista=='esc'){m.className=sel?'sel':'';
   m.innerHTML=LEG.map((l,i)=>{i=LEG.length-1-i;l=LEG[i];const g=D.filter(d=>d.leg.includes(i)).map(d=>[d,d.iv[d.leg.indexOf(i)]]).sort((a,b)=>a[1][3]-b[1][3]);
   return `<div class="fila${i?'':' con'}"><div class="leg"><b>${l[0]}</b><span>${l[1].replace(/-(19|20)/,'-')}</span></div><div class="esc">${g.map(([d,v])=>`<button class="e${sel==d.k?' on':''}" data-k="${d.k}" data-f="${i}" style="${col(v[0])}" aria-label="${d.n}, ${sg(v[0])}"><i></i><span>${d.corto[0]}<b>${d.corto[1]}</b></span></button>`).join('')}</div></div>`}).join('')}
  else{m.className='';const mx=Math.max(...D.map(d=>d[orden]));const L=[...D].sort((a,b)=>orden=='edad'?a.edad-b.edad:b.dias-a.dias);
-  m.innerHTML=`<div class="ord"><button data-o="dias" aria-pressed="${orden=='dias'}">Tiempo en el escaño</button><button data-o="edad" aria-pressed="${orden=='edad'}">Edad al tomar posesión</button></div>`+L.map(d=>`<button class="r" data-k="${d.k}" style="${col(d.p[d.p.length-1])}"><span class="n">${d.n}<small>${sg(d.p[d.p.length-1])}</small></span><span class="v">${orden=='edad'?d.edad+' años':d.dias<31?'Recién llegado':dura(d.dias)}</span><span class="b"><i style="width:${d[orden]/mx*100}%"></i></span></button>`).join('')}}
+  m.innerHTML=`<div class="ord"><button data-o="dias" aria-pressed="${orden=='dias'}">Tiempo en el escaño</button><button data-o="edad" aria-pressed="${orden=='edad'}">Edad al tomar posesión</button></div>`+L.map(d=>`<button class="r" data-k="${d.k}" style="${col(d.p[d.p.length-1])}"><span class="n">${d.n}<small>${sg(d.p[d.p.length-1])}</small></span><span class="v">${orden=='edad'?d.edad+' años':d.dias<31?'Recién llegado':dura(d)}</span><span class="b"><i style="width:${d[orden]/mx*100}%"></i></span></button>`).join('')}}
 let origen=null;
 function cierra(foco){const x=document.getElementById('ficha');if(x)x.remove();sel=null;m.classList.remove('sel');m.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));if(foco&&origen)origen.focus({preventScroll:true})}
 function abre(b){cierra();origen=b;sel=b.dataset.k;document.body.insertAdjacentHTML('beforeend',ficha(K[sel]));
