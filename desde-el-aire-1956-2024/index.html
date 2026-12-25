@@ -171,7 +171,7 @@ L.control.zoom({position:"bottomleft"}).addTo(map);
 map.createPane("paneIzq"); map.getPane("paneIzq").style.zIndex = 250;
 map.createPane("paneDer"); map.getPane("paneDer").style.zIndex = 251;
 
-var ATRIB = 'Ortofotos: PNOA histórico &copy; <a href="https://www.ign.es" target="_blank" rel="noopener">IGN</a> / CNIG';
+var ATRIB = 'PNOA histórico <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a> <a href="https://www.scne.es" target="_blank" rel="noopener">scne.es</a>';
 function capa(v, pane){
   return L.tileLayer.wms(WMS,{
     layers:v.id, format:"image/jpeg", transparent:false, version:"1.3.0",
