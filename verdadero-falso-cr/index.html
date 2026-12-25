@@ -417,19 +417,23 @@ let vistas=[];try{vistas=JSON.parse(localStorage.getItem('vfcr')||'[]')}catch(e)
 const mez=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function baraja(){ // primero las que no han salido; nunca cuatro respuestas iguales seguidas si se puede evitar
  const pool=mez(P.map((_,i)=>i).filter(i=>P[i][0]==nivel)),nv=q=>vistas.indexOf(P[q][3].slice(0,99));
- pool.sort((a,b)=>nv(a)-nv(b));
+ if(pool.some(q=>nv(q)>=0))pool.sort((a,b)=>nv(a)-nv(b));
+ else{ // sin memoria en el navegador: orden fijo que avanza con el reloj, para que dos partidas seguidas no coincidan
+  let z=nivel*7919+5;pool.sort((a,b)=>a-b);
+  for(let i=pool.length-1;i>0;i--){z=(z*48271)%2147483647;const j=z%(i+1);[pool[i],pool[j]]=[pool[j],pool[i]]}
+  pool.push(...pool.splice(0,Math.floor(Date.now()/8000)%pool.length))}
  const a=mez(pool.slice(0,cuantas));
  for(let i=3;i<a.length;i++){const v=P[a[i]][4];if([1,2,3].every(k=>P[a[i-k]][4]==v)){const j=a.findIndex((q,x)=>x>i&&P[q][4]!=v);if(j>0)[a[i],a[j]]=[a[j],a[i]]}}
  return a}
 function empezar(){orden=baraja();tot=orden.length;n=0;resp={};ver('jue');pinta()}
 function pinta(){const p=P[orden[n]];lista=true;
+ const cl=p[3].slice(0,99);vistas=vistas.filter(x=>x!=cl);vistas.push(cl);try{localStorage.setItem('vfcr',JSON.stringify(vistas))}catch(e){}
  $('num').textContent=`${n+1} de ${tot}`;
  $('tir').innerHTML=orden.map((q,i)=>`<i class="${i<n?(resp[q]?'ok':'no'):i==n?'act':''}"></i>`).join('');
  $('mesa').innerHTML=`<article class="carta entra"><div class="lugar">${p[2]}</div><div class="dib">${dib(p[6])}</div><div class="fra">${p[3]}</div><div class="res"></div><span class="sello f pista" aria-hidden="true">Falso</span><span class="sello v pista" aria-hidden="true">Verdadero</span></article>`;
  carta=$('mesa').firstChild;carta.addEventListener('animationend',()=>carta.classList.remove('entra'),{once:true});arrastre(carta);
  $('bF').hidden=$('bV').hidden=false;$('sig').hidden=true}
 function contesta(v){if(!lista)return;lista=false;const q=orden[n],p=P[q],ok=v==p[4];resp[q]=ok;
- const cl=p[3].slice(0,99);vistas=vistas.filter(x=>x!=cl);vistas.push(cl);try{localStorage.setItem('vfcr',JSON.stringify(vistas))}catch(e){}
  carta.classList.remove('entra');carta.style.transition='transform .25s';carta.style.transform='';
  carta.querySelectorAll('.pista').forEach(e=>e.remove());
  carta.classList.add('hecha');
