@@ -257,9 +257,15 @@ contL.addEventListener("click",function(e){
 });
 
 
-/* Buscador (CartoCiudad, IGN) */
+/* Buscador: los 102 municipios van en la página; calles y pedanías, de CartoCiudad (IGN) */
+var PUEBLOS=[["Abenójar",38.88013,-4.35543,15],["Agudo",38.98344,-4.87122,15],["Alamillo",38.67711,-4.79042,15],["Albaladejo",38.61786,-2.80675,15],["Alcoba",39.25988,-4.47715,15],["Alcolea de Calatrava",38.9868,-4.11597,15],["Alcubillas",38.75312,-3.13407,15],["Alcázar de San Juan",39.39011,-3.20827,14],["Aldea del Rey",38.7383,-3.84017,15],["Alhambra",38.89925,-3.05333,15],["Almadenejos",38.73859,-4.71224,15],["Almadén",38.77541,-4.83156,15],["Almagro",38.88877,-3.71088,15],["Almedina",38.62453,-2.95382,15],["Almodóvar del Campo",38.70936,-4.17908,15],["Almuradiel",38.51325,-3.49776,15],["Anchuras",39.48059,-4.83381,15],["Arenales de San Gregorio",39.30852,-3.02513,15],["Arenas de San Juan",39.21861,-3.50211,15],["Argamasilla de Alba",39.12917,-3.09247,15],["Argamasilla de Calatrava",38.72985,-4.07627,15],["Arroba de los Montes",39.15345,-4.54409,15],["Ballesteros de Calatrava",38.8346,-3.9447,15],["Bolaños de Calatrava",38.9069,-3.66345,15],["Brazatortas",38.65869,-4.29368,15],["Cabezarados",38.84469,-4.2983,15],["Cabezarrubias del Puerto",38.61508,-4.18452,15],["Calzada de Calatrava",38.70339,-3.77561,15],["Campo de Criptana",39.40463,-3.12492,15],["Caracuel de Calatrava",38.8447,-4.06311,15],["Carrizosa",38.84204,-2.9925,15],["Carrión de Calatrava",39.01897,-3.81683,15],["Castellar de Santiago",38.53928,-3.27573,15],["Cañada de Calatrava",38.85429,-4.02103,15],["Chillón",38.79595,-4.86628,15],["Ciudad Real",38.98626,-3.92907,14],["Corral de Calatrava",38.85793,-4.0814,15],["Cózar",38.66219,-3.07205,15],["Daimiel",39.07004,-3.61498,15],["El Robledo",39.21898,-4.28099,15],["Fernán Caballero",39.12466,-3.90219,15],["Fontanarejo",39.22014,-4.51753,15],["Fuencaliente",38.40643,-4.30597,15],["Fuenllana",38.7559,-2.95814,15],["Fuente el Fresno",39.22839,-3.77487,15],["Granátula de Calatrava",38.7969,-3.74337,15],["Guadalmez",38.72652,-4.9721,15],["Herencia",39.36616,-3.35735,15],["Hinojosas de Calatrava",38.61446,-4.13979,15],["Horcajo de los Montes",39.32617,-4.65066,15],["La Solana",38.94422,-3.2381,15],["Las Labores",39.27459,-3.51872,15],["Llanos del Caudillo",39.11797,-3.3516,15],["Los Cortijos",39.31411,-4.0518,15],["Los Pozuelos de Calatrava",38.90035,-4.16937,15],["Luciana",38.98481,-4.29346,15],["Malagón",39.16668,-3.85419,15],["Manzanares",38.99915,-3.36991,15],["Membrilla",38.97198,-3.3433,15],["Mestanza",38.57616,-4.07096,15],["Miguelturra",38.96442,-3.89047,15],["Montiel",38.69802,-2.86441,15],["Moral de Calatrava",38.82989,-3.57813,15],["Navalpino",39.22573,-4.59133,15],["Navas de Estena",39.49481,-4.52155,15],["Pedro Muñoz",39.40285,-2.94664,15],["Picón",39.05074,-4.06084,15],["Piedrabuena",39.03536,-4.17512,15],["Poblete",38.9355,-3.98137,15],["Porzuna",39.14618,-4.15407,15],["Pozuelo de Calatrava",38.91221,-3.83671,15],["Puebla de Don Rodrigo",39.08564,-4.61966,15],["Puebla del Príncipe",38.56766,-2.92605,15],["Puerto Lápice",39.3236,-3.48148,15],["Puertollano",38.68712,-4.10734,14],["Retuerta del Bullaque",39.46184,-4.40947,15],["Ruidera",38.97775,-2.88321,15],["Saceruela",38.94382,-4.60768,15],["San Carlos del Valle",38.84399,-3.24148,15],["San Lorenzo de Calatrava",38.47681,-3.82605,15],["Santa Cruz de Mudela",38.64241,-3.4665,15],["Santa Cruz de los Cáñamos",38.63759,-2.86618,15],["Socuéllamos",39.28581,-2.79205,15],["Solana del Pino",38.46624,-4.07445,15],["Terrinches",38.61057,-2.84215,15],["Tomelloso",39.15759,-3.02156,14],["Torralba de Calatrava",39.01785,-3.75105,15],["Torre de Juan Abad",38.58417,-3.05994,15],["Torrenueva",38.6396,-3.36259,15],["Valdemanco del Esteras",38.93858,-4.8292,15],["Valdepeñas",38.76211,-3.38483,14],["Valenzuela de Calatrava",38.85254,-3.7721,15],["Villahermosa",38.75023,-2.87066,15],["Villamanrique",38.54636,-2.99729,15],["Villamayor de Calatrava",38.78763,-4.13774,15],["Villanueva de San Carlos",38.62173,-3.90903,15],["Villanueva de la Fuente",38.69463,-2.69637,15],["Villanueva de los Infantes",38.73669,-3.01219,15],["Villar del Pozo",38.8501,-3.96405,15],["Villarrubia de los Ojos",39.22085,-3.60802,15],["Villarta de San Juan",39.23785,-3.42333,15],["Viso del Marqués",38.52208,-3.56348,15]];
 var GEO="https://www.cartociudad.es/geocoder/api/geocoder/";
-var q=document.getElementById("q"), res=document.getElementById("res"), cands=[], act=-1, temp=null, nPet=0, pin=null;
+var FILTRO="&provincia_filter=Ciudad%20Real&no_process=municipio,toponimo,ngbe,expendeduria,punto_recarga_electrica";
+var q=document.getElementById("q"), res=document.getElementById("res"), cands=[], act=-1, temp=null, nPet=0, turno=0, pin=null;
+function norma(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim()}
+PUEBLOS.forEach(function(p){p.k=norma(p[0])});
+var VIAS=/^(calle|c|cl|avenida|avda|av|plaza|pza|pl|paseo|ronda|camino|carretera|ctra|travesia|callejon|pasaje|glorieta|barrio|urbanizacion|via)( (de|del|la|el|las|los))*( |$)/;
+function sinVia(k){return k.replace(VIAS,"").replace(/^((de|del|la|el|las|los) )+/,"")}
 function jsonp(url,cb){
   var nombre="_cc"+(++nPet)+"_"+Date.now(), sc=document.createElement("script"), hecho=false;
   window[nombre]=function(d){hecho=true;cb(d);limpia()};
@@ -269,31 +275,74 @@ function jsonp(url,cb){
   document.head.appendChild(sc);
 }
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-var TIPOS={poblacion:"Población",Municipio:"Municipio",callejero:"Calle",portal:"Dirección",carretera:"Carretera",toponimo:"Lugar",ngbe:"Lugar"};
-function muestra(){
-  if(!cands.length){res.innerHTML='<div class="nada">Sin resultados en la provincia de Ciudad Real</div>';res.classList.add("si");return}
+function titulo(t){
+  if(t!==t.toUpperCase())return t;
+  return t.toLowerCase().replace(/(^|[\s(\/.\-])([a-záéíóúüñ])/g,function(x,a,b){return a+b.toUpperCase()}).replace(/ (De|Del|La|Las|El|Los|Y)(?= )/g,function(x){return x.toLowerCase()}).replace(/ (Ii|Iii|Iv|Vi|Vii|Viii|Ix|Xi|Xii|Xiii)(?= |$)/g,function(x){return x.toUpperCase()});
+}
+function deCarto(c){
+  var m=c.muni||"", t=c.address||"";
+  if(c.type==="poblacion"){t=c.poblacion||t}
+  else{t=t.replace(/,[^,]*$/,"").replace(/\s*\([^)]*\)\s*$/,"")}
+  return {t:titulo(t),s:(c.type==="poblacion"?"Pedanía · ":"")+m,m:m,tipo:c.type,c:c};
+}
+function locales(k){
+  var r=[];
+  PUEBLOS.forEach(function(p){
+    var i=(" "+p.k).indexOf(" "+k); if(i<0)return;
+    r.push({t:p[0],s:"Municipio",m:p[0],tipo:"pueblo",p:p,o:(p.k===k?0:i===0?1:2)});
+  });
+  return r.sort(function(a,b){return a.o-b.o||a.t.localeCompare(b.t,"es")}).slice(0,6);
+}
+/* "calle ancha puertollano": separa la calle del municipio */
+function parte(k){
+  var mejor=null;
+  PUEBLOS.forEach(function(p){
+    if(k.length>p.k.length&&k.slice(-p.k.length-1)===" "+p.k&&(!mejor||p.k.length>mejor.k.length))mejor=p;
+  });
+  if(!mejor)return null;
+  var resto=k.slice(0,-mejor.k.length).replace(/( (en|de))? *$/,"").trim();
+  return sinVia(resto+" ").trim().length>1?{p:mejor,resto:resto}:null;
+}
+function ordena(lista,k,pt){
+  var b=sinVia(pt?pt.resto:k), entero=sinVia(k), vistos={};
+  return lista.map(function(x){
+    var n=sinVia(norma(x.t));
+    x.o=(n===b||n===entero)?0:n.indexOf(b)===0?1:(" "+n).indexOf(" "+b)>=0?2:3;
+    if(pt&&x.m!==pt.p[0]&&n!==entero)x.o+=4;
+    x.g=x.m==="Ciudad Real"?0:LUGARES.some(function(l){return l.n===x.m})?1:2;
+    return x;
+  }).sort(function(a,b){return a.o-b.o||a.g-b.g||a.m.localeCompare(b.m,"es")}).filter(function(x){
+    var id=norma(x.t)+"|"+x.m;
+    if(vistos[id]||(x.tipo==="poblacion"&&norma(x.t)===norma(x.m)))return false;
+    return vistos[id]=1;
+  });
+}
+function muestra(vacio){
+  if(!cands.length){res.innerHTML='<div class="nada">'+(vacio||"Sin resultados en la provincia de Ciudad Real")+'</div>';res.classList.add("si");return}
   res.innerHTML=cands.map(function(c,i){
-    var t=c.address||""; var m=c.muni||c.poblacion||"";
-    return '<button role="option" data-i="'+i+'"'+(i===act?' class="act"':'')+'>'+esc(t)+'<small>'+esc(TIPOS[c.type]||c.type||"")+(m?' · '+esc(m):'')+'</small></button>';
+    return '<button role="option" data-i="'+i+'"'+(i===act?' class="act"':'')+'>'+esc(c.t)+'<small>'+esc(c.s)+'</small></button>';
   }).join("");
   res.classList.add("si");
 }
 function cierra(){res.classList.remove("si");act=-1}
 q.addEventListener("input",function(){
-  clearTimeout(temp); var t=q.value.trim();
-  if(t.length<3){cierra();return}
+  clearTimeout(temp); var mio=++turno, t=q.value.trim(), k=norma(t);
+  if(k.length<2){cands=[];cierra();return}
+  var loc=locales(k); act=-1; cands=loc;
+  if(loc.length)muestra(); else if(k.length<3){cierra();return}
+  if(k.length<3)return;
   temp=setTimeout(function(){
-    var mio=t;
-    jsonp(GEO+"candidatesJsonp?limit=25&q="+encodeURIComponent(t),function(d){
-      if(q.value.trim()!==mio)return;
-      if(!d){res.innerHTML='<div class="nada">El buscador no responde ahora mismo</div>';res.classList.add("si");return}
-      var vistos={};
-      cands=(d||[]).filter(function(c){
-        var ok=(c.provinceCode==="13"||c.province==="Ciudad Real"); var k=c.type+"|"+c.id;
-        if(!ok||vistos[k])return false; vistos[k]=1; return true;
-      }).slice(0,8);
-      act=-1; muestra();
-    });
+    var pt=parte(k), faltan=2, fallos=0, lista=[];
+    function llega(d){
+      if(mio!==turno)return;
+      if(!d)fallos++;
+      (d||[]).forEach(function(c){if(c.provinceCode==="13")lista.push(deCarto(c))});
+      if(--faltan)return;
+      cands=loc.concat(ordena(lista,k,pt)).slice(0,9); act=-1;
+      muestra(fallos===2?"El buscador no responde ahora mismo":"");
+    }
+    jsonp(GEO+"candidatesJsonp?limit=20"+FILTRO+"&q="+encodeURIComponent(t),llega);
+    jsonp(GEO+"candidatesJsonp?limit=8"+FILTRO+"&municipio_filter="+encodeURIComponent(pt?pt.p[0]:"Ciudad Real")+"&q="+encodeURIComponent(pt?pt.resto:t),llega);
   },280);
 });
 q.addEventListener("keydown",function(e){
@@ -305,19 +354,24 @@ q.addEventListener("keydown",function(e){
 });
 res.addEventListener("click",function(e){var b=e.target.closest("button");if(b)elige(+b.dataset.i)});
 document.addEventListener("click",function(e){if(!e.target.closest(".busca"))cierra()});
-function vuela(lat,lng,tipo){
-  var z=(tipo==="callejero"||tipo==="portal")?17:(tipo==="carretera"?15:15);
+function vuela(lat,lng,z){
   map.flyTo([lat,lng],z,{duration:1.2});
   if(pin)map.removeLayer(pin);
   pin=L.marker([lat,lng],{icon:L.divIcon({className:"",html:'<div class="pin"></div>',iconSize:[18,18],iconAnchor:[9,9]}),interactive:false,keyboard:false}).addTo(map);
   [].forEach.call(contL.children,function(x){x.classList.remove("on")});
 }
 function elige(i){
-  var c=cands[i]; if(!c)return; cierra(); q.value=c.address||""; q.blur();
-  if(c.lat&&c.lng){vuela(c.lat,c.lng,c.type);return}
+  var x=cands[i]; if(!x)return; clearTimeout(temp); var mio=++turno; cierra();
+  q.value=x.t+(x.tipo==="pueblo"?"":", "+x.m); q.blur();
+  if(x.p){vuela(x.p[1],x.p[2],x.p[3]);return}
+  var c=x.c, z=x.tipo==="poblacion"?16:x.tipo==="carretera"?15:17;
+  if(c.lat&&c.lng){vuela(c.lat,c.lng,z);return}
   var u=GEO+"findJsonp?q="+encodeURIComponent(c.address||"")+"&type="+encodeURIComponent(c.type||"")+"&tip_via="+encodeURIComponent(c.tip_via||"")+"&id="+encodeURIComponent(c.id||"")+"&portal="+encodeURIComponent(c.portalNumber||"");
   jsonp(u,function(d){
-    if(d&&d.lat&&d.lng){vuela(d.lat,d.lng,c.type)}
+    if(mio!==turno)return;
+    if(d&&d.lat&&d.lng){vuela(d.lat,d.lng,z);return}
+    var p=PUEBLOS.filter(function(p){return p[0]===x.m})[0];
+    if(p)vuela(p[1],p[2],p[3]);
   });
 }
 contL.addEventListener("click",function(){if(pin){map.removeLayer(pin);pin=null}});
