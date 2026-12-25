@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>¿Verdadero o falso? La historia de Ciudad Real a prueba</title>
-<meta name="description" content="Veinte afirmaciones sobre la historia de Ciudad Real y su provincia. ¿Cuántas sabes distinguir?">
-<meta property="og:title" content="¿Verdadero o falso? La historia de Ciudad Real a prueba">
-<meta property="og:description" content="Veinte afirmaciones sobre la historia de Ciudad Real y su provincia. ¿Cuántas sabes distinguir?">
+<title>¿Verdadero o falso? Cuánto sabes de Ciudad Real</title>
+<meta name="description" content="Historia, pueblos, paisajes y personajes de la provincia de Ciudad Real, a prueba. Elige tu nivel.">
+<meta property="og:title" content="¿Verdadero o falso? Cuánto sabes de Ciudad Real">
+<meta property="og:description" content="Historia, pueblos, paisajes y personajes de la provincia de Ciudad Real, a prueba. Elige tu nivel.">
 <style>
 @font-face{font-family:Tit;src:url(titular.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Txt;src:url(texto.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -16,19 +16,28 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--oro);outline-offset
 .pant{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;padding:18px 16px 20px}
 .ver{display:flex}
 /* portada */
-#ini{justify-content:center;gap:26px;text-align:center}
-#ini .mazo{position:relative;width:250px;height:266px}
+#ini{justify-content:space-between;text-align:center;padding:16px 16px 22px}
+.cima{display:flex;flex-direction:column;align-items:center;gap:18px}
+.mazo{position:relative;width:150px;height:140px;margin-top:8px}
 .mazo i{position:absolute;inset:0;border-radius:10px;background:var(--papel);box-shadow:0 8px 22px rgba(0,20,45,.4)}
 .mazo i:nth-child(1){transform:rotate(-9deg);background:#e3d3ab}.mazo i:nth-child(2){transform:rotate(6deg);background:var(--papel2)}
 .mazo i:nth-child(3){transform:rotate(-2deg);display:grid;place-items:center;font-style:normal}
-.mazo svg{width:190px;color:var(--marino)}
-.mazo .sello{right:-34px;bottom:20px;top:auto;font-size:27px}.mazo .sello.b{right:auto;left:-28px;top:18px;bottom:auto;rotate:0deg}
-h1{font:400 clamp(33px,9vw,50px)/1.05 Tit,serif;text-wrap:balance}
-.gran{background:var(--oro);color:#2a1c00;font-weight:700;font-size:19px;padding:15px 38px;border-radius:99px}
+.mazo svg{width:112px;color:var(--marino)}
+.mazo .sello{right:-46px;bottom:6px;font-size:21px;border-width:3px;padding:5px 9px 7px}.mazo .sello.b{right:auto;left:-32px;top:8px;bottom:auto}
+h1{font:400 clamp(28px,8vw,42px)/1.08 Tit,serif;text-wrap:balance}
+.niv{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:460px}
+.niv button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:112px;border-radius:12px;background:var(--papel);color:var(--tinta);font:400 17px/1.12 Tit,serif;text-wrap:balance;padding:8px;box-shadow:0 4px 12px rgba(0,20,45,.35)}
+.niv svg{height:42px;color:var(--marino)}
+.niv button[aria-pressed=true]{background:var(--oro);box-shadow:0 0 0 3px #fff,0 6px 16px rgba(0,20,45,.45)}
+.niv button[aria-pressed=true] .o{fill:#fff}
+.can{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:16px}
+.can button{min-width:54px;height:46px;border-radius:99px;background:transparent;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);color:#fff;font-weight:700;font-size:17px}
+.can button[aria-pressed=true]{background:#fff;color:var(--marino);box-shadow:none}
+.gran{background:var(--oro);color:#2a1c00;font-weight:700;font-size:19px;padding:15px 54px;border-radius:99px}
 .gran:hover{background:#ffcb69}
 /* juego */
 .cab{width:100%;max-width:470px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
-.tir{flex:1;display:flex;gap:3px}.tir i{flex:1;height:9px;border-radius:3px;background:rgba(255,255,255,.22)}
+.tir{flex:1;display:flex;gap:3px;min-width:0}.tir.den{gap:0;border-radius:3px;overflow:hidden}.tir.den i{border-radius:0}.tir i{flex:1;height:9px;border-radius:3px;background:rgba(255,255,255,.22)}
 .tir i.ok{background:#7fd3ee}.tir i.no{background:#ff9a5c}.tir i.act{background:#fff}
 .mesa{position:relative;width:100%;max-width:430px;flex:1;margin:18px 0 16px}
 .mesa:before,.mesa:after{content:"";position:absolute;inset:4px 6px;border-radius:12px;background:var(--papel2);transform:rotate(2.2deg)}
@@ -62,13 +71,13 @@ h1{font:400 clamp(33px,9vw,50px)/1.05 Tit,serif;text-wrap:balance}
 [hidden]{display:none!important}
 /* final */
 #fin{justify-content:space-between;text-align:center;gap:10px}
-.nota{font:400 70px/1.2 Tit,serif;font-variant-numeric:lining-nums;margin-top:-12px;color:var(--oro)}.nota small{font-size:34px;color:#fff}
+.nota{font:400 70px/1.2 Tit,serif;font-variant-numeric:lining-nums;margin-top:-4px;color:var(--oro)}.nota small{font-size:34px;color:#fff}
 .rango{font:400 clamp(28px,7.6vw,38px)/1.1 Tit,serif}
-.sub{font-size:16px;margin-top:4px;color:#d8e8f6}
-.lac{display:grid;grid-template-columns:repeat(5,1fr);gap:9px 7px;width:100%;max-width:430px}
+.sub{font-size:15.5px;margin-top:6px;color:#d8e8f6}.sub span{white-space:nowrap}
+.lac{display:grid;grid-template-columns:repeat(5,1fr);gap:9px 7px;width:100%;max-width:440px;max-height:246px;overflow-y:auto;padding:5px;align-content:start}
 .lac button{height:50px;border-radius:50% 46% 52% 47%/48% 52% 47% 51%;font-weight:700;font-size:16px;color:#fff;background:#00809f;box-shadow:inset 0 0 0 4px rgba(255,255,255,.2),0 3px 7px rgba(0,20,45,.4);font-variant-numeric:tabular-nums}
 .lac button.no{background:var(--nar)}.lac button[aria-pressed=true]{outline:3px solid var(--oro);outline-offset:1px}
-.lee{width:100%;max-width:430px;min-height:148px;background:var(--papel);color:var(--tinta);border-radius:10px;padding:13px 15px;text-align:left;font-size:15.5px;line-height:1.36}
+.lee{width:100%;max-width:430px;height:190px;overflow-y:auto;background:var(--papel);color:var(--tinta);border-radius:10px;padding:13px 15px;text-align:left;font-size:15.5px;line-height:1.36}
 .lee b{display:block;font:400 18px/1.2 Tit,serif;color:var(--marino);margin-bottom:5px}
 .acc{display:flex;gap:10px;width:100%;max-width:430px}
 .acc>*{flex:1;border-radius:99px;padding:14px 8px;font-weight:700;font-size:16px;text-align:center;text-decoration:none}
@@ -77,8 +86,10 @@ h1{font:400 clamp(33px,9vw,50px)/1.05 Tit,serif;text-wrap:balance}
 </style></head><body>
 <main id="app">
 <section class="pant ver" id="ini">
- <div class="mazo" aria-hidden="true"><i></i><i></i><i id="por"></i><span class="sello f b">Falso</span><span class="sello v">Verdadero</span></div>
- <h1>¿Conoces de verdad la historia de Ciudad Real?</h1>
+ <div class="cima"><div class="mazo" aria-hidden="true"><i></i><i></i><i id="por"></i><span class="sello f b">Falso</span><span class="sello v">Verdadero</span></div>
+ <h1>¿Cuánto sabes de Ciudad Real?</h1></div>
+ <div class="niv" id="niv" role="group" aria-label="Elige tu nivel"></div>
+ <div class="can" id="can" role="group" aria-label="Número de preguntas"></div>
  <button class="gran" id="emp">Empezar</button>
 </section>
 <section class="pant" id="jue">
@@ -87,35 +98,115 @@ h1{font:400 clamp(33px,9vw,50px)/1.05 Tit,serif;text-wrap:balance}
  <div class="bot"><button id="bF">Falso</button><button id="bV">Verdadero</button><button id="sig" hidden>Siguiente</button></div>
 </section>
 <section class="pant" id="fin">
- <div><div class="nota"><span id="pts"></span><small> de 20</small></div><div class="rango" id="ran"></div><div class="sub" id="sub"></div></div>
+ <div><div class="nota"><span id="pts"></span><small id="de"></small></div><div class="rango" id="ran"></div><div class="sub" id="sub"></div></div>
  <div class="lac" id="lac"></div>
  <div class="lee" id="lee" aria-live="polite"></div>
- <div class="acc"><a id="wa" target="_blank" rel="noopener">Retar por WhatsApp</a><button id="otra">Jugar otra vez</button></div>
+ <div class="acc"><a id="wa" target="_blank" rel="noopener">Retar por WhatsApp</a><button id="otra">Otra partida</button></div>
 </section>
 </main>
 <script>
-// [año, lugar, afirmación, ¿verdadera?, explicación, dibujo]
+// [nivel, tema, lugar, afirmación, ¿verdadera?, explicación, dibujo]
 const P=[
-[1275,'Villa Real','El heredero de Alfonso X el Sabio murió en la ciudad que había fundado su padre',1,'El infante Fernando de la Cerda murió en Villa Real en 1275, cuando iba hacia la frontera de Andalucía. Su muerte abrió un largo pleito por el trono.','corona'],
-[1158,'Calatrava la Vieja','La Orden de Calatrava la fundó un caballero templario',0,'La fundó un abad cisterciense, Raimundo de Fitero. Se ofreció a defender la plaza en 1158, después de que los templarios renunciaran a ella.','cruz'],
-[1255,'Villa Real','Villa Real nació con el mismo fuero que Toledo',0,'Alfonso X le concedió en 1255 el fuero de Cuenca, uno de los más completos de Castilla.','rollo'],
-[1420,'Ciudad Real','Los Reyes Católicos dieron a Villa Real el título de ciudad',0,'Fue Juan II, en 1420, por el apoyo que recibió de la villa. Desde entonces se llama Ciudad Real.','muralla'],
-[1467,'Ciudad Real','En Ciudad Real se llegó a fabricar moneda',1,'La ciudad contó con una casa para acuñar moneda en 1467, durante el reinado de Enrique IV.','moneda'],
-[1483,'Ciudad Real','El tribunal de la Inquisición duró más en la ciudad que la Real Chancillería',0,'La Inquisición estuvo solo dos años, de 1483 a 1485, y se fue a Toledo. La Chancillería aguantó once, de 1494 a 1505, y acabó en Granada.','balanza'],
-[1369,'Montiel','El rey Pedro I cayó luchando en plena batalla de Montiel',0,'Perdió la batalla, pero se refugió en el castillo. Lo mató días después su hermanastro Enrique, en la tienda de Bertrand du Guesclin.','tienda'],
-[1593,'Almadén','El autor del «Guzmán de Alfarache» investigó cómo vivían los presos de la mina de Almadén',1,'Mateo Alemán visitó la mina en 1593 como juez y escribió un informe secreto sobre los forzados. Seis años después publicó su novela.','pluma'],
-[1645,'Almadén','Una familia de banqueros alemanes explotó la mina de Almadén',1,'Fueron los Fugger, a los que aquí se llamó Fúcares. Dejaron la mina en 1645 y volvió a manos de administradores españoles.','mina'],
-[1869,'Villanueva de los Infantes','Madrid recibió con honores unos restos de Quevedo que no eran de Quevedo',1,'Los llevaron en 1869 para un panteón de ilustres que fracasó, y volvieron a Infantes. Los auténticos no se identificaron hasta este siglo.','gafas'],
-[1750,'La Mancha','Ciudad Real fue capital de La Mancha sin interrupción desde 1691',0,'Almagro le arrebató la capitalidad entre 1750 y 1761, con la ayuda de un ministro almagreño, el conde de Valdeparaíso.','plaza'],
-[1870,'Granátula de Calatrava','Al hijo de un carretero de Granátula le ofrecieron ser rey de España',1,'Fue el general Espartero, noveno hijo de un carretero. Prim le propuso ocupar el trono tras la caída de Isabel II y dijo que no.','rueda'],
-[1854,'Manzanares','El general O’Donnell escribió el Manifiesto de Manzanares',0,'O’Donnell lo firmó en julio de 1854, pero lo redactó un joven Antonio Cánovas del Castillo.','firma'],
-[1821,'Manzanares','Manzanares quiso ser la capital de la provincia',1,'Peleó por el puesto con Ciudad Real y Almagro durante buena parte del siglo XIX, entre 1821 y 1856.','mapa'],
-[1861,'Ciudad Real','El primer tren que llegó a Ciudad Real venía por la línea de Badajoz',0,'Llegó en marzo de 1861 por la línea de Alcázar y Manzanares. La de Badajoz no se completó hasta 1866.','tren'],
-[1880,'Madrid','La estación madrileña de Delicias se llamó en su origen estación de Ciudad Real',1,'De allí salía la línea directa entre las dos ciudades. Hoy es el Museo del Ferrocarril.','estacion'],
-[1879,'Ciudad Real','El rey Alfonso XII inauguró la línea directa de tren entre Madrid y Ciudad Real',1,'Fue el 3 de febrero de 1879. El nuevo trazado ahorraba 94 kilómetros de viaje.','via'],
-[1873,'Puertollano','El carbón de Puertollano se descubrió al excavar un pozo de agua',1,'Las obras del pozo sacaron a la luz en 1873 plantas fósiles y, con ellas, las capas de carbón.','pozo'],
-[1936,'Ciudad Real','En la Guerra Civil, la capital pasó a llamarse Ciudad Leal',0,'El nombre que recibió fue Ciudad Libre de la Mancha. Lo de «muy leal» viene de Juan II.','cartel'],
-[1948,'Viso del Marqués','El archivo de la Marina está en Viso desde los tiempos de Álvaro de Bazán',0,'El palacio sí es del marino, del siglo XVI, pero el archivo y el museo se crearon allí en 1948.','ancla']
+[1, "T", "La provincia", "Ciudad Real es la provincia más extensa de España", 0, "Es la tercera, por detrás de Badajoz y Cáceres. Aun así, ocupa casi 20.000 kilómetros cuadrados.", "mapa"],
+[1, "T", "La provincia", "La provincia tiene dos parques nacionales", 1, "Las Tablas de Daimiel, declarado en 1973, y Cabañeros, en 1995. El segundo lo comparte con Toledo.", "ave"],
+[1, "T", "Tablas de Daimiel", "Las Tablas de Daimiel son el parque nacional más grande de España", 0, "Es justo al revés: son el más pequeño de los 16.", "ave"],
+[1, "T", "Campo de Calatrava", "En el Campo de Calatrava hay más de 300 cerros y lagunas de origen volcánico", 1, "Es la zona volcánica más importante de la España peninsular, y desde 2024 forma parte de un geoparque de la Unesco.", "volcan"],
+[1, "T", "La provincia", "Puertollano es el municipio con más habitantes de la provincia", 0, "Es el segundo, con 46.043 vecinos. La capital le saca más de 30.000.", "casas"],
+[1, "T", "Tomelloso", "Tomelloso tiene más habitantes que Alcázar de San Juan", 1, "Tomelloso suma 37.402 vecinos y Alcázar, 32.535. Son el tercero y el cuarto de la provincia.", "casas"],
+[1, "G", "Cine", "Pedro Almodóvar nació en Almodóvar del Campo", 0, "El apellido engaña. El director nació en 1949 en Calzada de Calatrava.", "persona"],
+[1, "G", "Cine", "Sara Montiel nació en Campo de Criptana", 1, "Fue la primera española que triunfó en Hollywood, y uno de los molinos de su pueblo está dedicado a ella.", "molino"],
+[1, "H", "Teatro", "El único corral de comedias del siglo XVII que sigue en activo está en Villanueva de los Infantes", 0, "Está en la Plaza Mayor de Almagro, y cada verano es uno de los escenarios del Festival de Teatro Clásico.", "mascara"],
+[1, "H", "Almadén", "Las minas de Almadén son Patrimonio de la Humanidad", 1, "La Unesco las declaró en 2012 junto a las de Idrija, en Eslovenia.", "mina"],
+[1, "H", "Almadén", "Un tercio del mercurio que ha usado la humanidad salió de Almadén", 1, "La mina se explotó durante más de dos mil años y fue la mayor del mundo.", "mina"],
+[1, "H", "Ciudad Real", "Ciudad Real tuvo que esperar al siglo XXI para tener AVE", 0, "Llegó en abril de 1992, con la primera línea de España, la de Madrid a Sevilla.", "tren"],
+[1, "H", "Puertollano", "El AVE paró en Puertollano antes que en Barcelona", 1, "En Puertollano para desde 1992. A Barcelona no llegó hasta 2008.", "tren"],
+[1, "F", "Almagro", "Las berenjenas de Almagro solo se pueden producir en Almagro", 0, "La denominación ampara a siete municipios: Almagro, Aldea del Rey, Bolaños, Calzada, Granátula, Valenzuela y Viso del Marqués.", "plato"],
+[1, "H", "Campo de Criptana", "Tres de los molinos de Campo de Criptana son del siglo XVI", 1, "Se llaman Infanto, Burleta y Sardinero. El pueblo llegó a tener 34 y hoy conserva diez.", "molino"],
+[1, "F", "Ciudad Real", "La Pandorga es la fiesta en honor de san Isidro", 0, "Honra a la Virgen del Prado, patrona de la capital, cada 31 de julio.", "vino"],
+[1, "F", "Alcázar de San Juan", "En Alcázar de San Juan el Carnaval se celebra en Navidad", 1, "Es el único de España que se vive en diciembre. Empezó con un baile en la Nochebuena de 1813.", "mascara"],
+[1, "G", "Miguelturra", "A los vecinos de Miguelturra se les llama churriegos", 1, "El apodo se lleva con tanto orgullo que aparece en los programas oficiales de su Carnaval.", "persona"],
+[1, "G", "Ciudad Real", "Culipardo es uno de los gentilicios de los vecinos de la capital", 1, "Convive con ciudadrealeño y ciudarrealeño, y es el más castizo de los tres.", "persona"],
+[1, "T", "La provincia", "La provincia de Ciudad Real tiene frontera con la de Madrid", 0, "Toledo está en medio. Limita con Toledo, Cuenca, Albacete, Jaén, Córdoba y Badajoz.", "mapa"],
+[1, "T", "La provincia", "La provincia tiene frontera con Andalucía y con Extremadura", 1, "Por el sur toca con Jaén y Córdoba, y por el oeste, con Badajoz.", "mapa"],
+[1, "T", "La provincia", "La provincia tiene cien municipios justos", 0, "Por poco. Son 102, desde la capital hasta Villar del Pozo.", "cartel"],
+[1, "H", "Ciudad Real", "En el reloj de la Plaza Mayor de Ciudad Real aparece el propio Cervantes", 1, "Sale al balcón de la Casa del Arco y presenta a Sancho y a don Quijote. El carillón se instaló en 2005.", "reloj"],
+[1, "H", "Ciudad Real", "Ciudad Real conserva todas las puertas de su antigua muralla", 0, "Solo queda en pie la Puerta de Toledo, terminada en 1328.", "muralla"],
+[1, "T", "Puertollano", "Puertollano tiene una refinería a más de 200 kilómetros del mar", 1, "El complejo de Repsol es una rareza, porque las refinerías suelen estar en la costa.", "pozo"],
+[1, "H", "Universidad", "La Universidad de Castilla-La Mancha es más antigua que la Constitución", 0, "La Constitución es de 1978, y la ley que creó la UCLM, del 30 de junio de 1982.", "rollo"],
+[1, "G", "Deporte", "El Balonmano Ciudad Real fue campeón del mundo de clubes", 1, "Ganó el Super Globe en El Cairo en junio de 2007 sin perder un partido.", "copa"],
+[1, "G", "Política", "El «padre» del programa Erasmus era de Ciudad Real", 1, "Manuel Marín lo impulsó en 1987 como comisario europeo. Después presidió el Congreso.", "persona"],
+[1, "G", "Apellidos", "El apellido más común en la provincia es López", 0, "Gana García, con casi 14.000 vecinos que lo llevan de primero. López es el cuarto.", "firma"],
+[1, "G", "Literatura", "Plinio, el policía de las novelas de García Pavón, trabajaba en Valdepeñas", 0, "Era el jefe de la Guardia Municipal de Tomelloso, el pueblo del escritor.", "pluma"],
+[1, "G", "Cine", "El actor que da miedo en «Mamá» y en «It» es de Ciudad Real", 1, "Es Javier Botet, nacido en 1977 y experto en dar vida a criaturas de terror.", "mascara"],
+[1, "H", "Ciudad Real", "En una subasta ofrecieron 10.000 euros por el aeropuerto de Ciudad Real", 1, "Fue en 2015 y era la única oferta por una obra que costó cientos de millones. El juzgado acabó anulando el proceso.", "avion"],
+[1, "T", "Ruidera", "Las lagunas de Ruidera están enteras en la provincia de Ciudad Real", 0, "Se reparten entre Ciudad Real y Albacete. La mayoría queda en el término de Ossa de Montiel.", "agua"],
+[1, "G", "Guerra de la Independencia", "Juana Galán, «la Galana», se enfrentó a los franceses en Tomelloso", 0, "Lo hizo en Valdepeñas, el 6 de junio de 1808, al frente de las mujeres del pueblo.", "persona"],
+[2, "H", "Ciudad Real", "Los Reyes Católicos dieron a Villa Real el título de ciudad", 0, "Fue Juan II, en 1420, por el apoyo que recibió de la villa. Desde entonces se llama Ciudad Real.", "muralla"],
+[2, "H", "Montiel", "El rey Pedro I cayó luchando en plena batalla de Montiel", 0, "Perdió la batalla, pero se refugió en el castillo. Lo mató días después su hermanastro Enrique, en la tienda de Bertrand du Guesclin.", "tienda"],
+[2, "G", "Granátula de Calatrava", "Al hijo de un carretero de Granátula le ofrecieron ser rey de España", 1, "Fue el general Espartero. Prim le propuso ocupar el trono tras la caída de Isabel II y dijo que no.", "corona"],
+[2, "H", "Manzanares", "El general O’Donnell escribió el Manifiesto de Manzanares", 0, "O’Donnell lo firmó en julio de 1854, pero lo redactó un joven Antonio Cánovas del Castillo.", "firma"],
+[2, "H", "Puertollano", "El carbón de Puertollano se descubrió al excavar un pozo de agua", 1, "Las obras del pozo sacaron a la luz en 1873 plantas fósiles y, con ellas, las capas de carbón.", "pozo"],
+[2, "H", "Ciudad Real", "El rey Alfonso XII inauguró la línea directa de tren entre Madrid y Ciudad Real", 1, "Fue el 3 de febrero de 1879. El nuevo trazado ahorraba 94 kilómetros de viaje.", "via"],
+[2, "H", "La Mancha", "Ciudad Real fue capital de La Mancha sin interrupción desde 1691", 0, "Almagro le arrebató la capitalidad entre 1750 y 1761, con la ayuda de un ministro almagreño, el conde de Valdeparaíso.", "plaza"],
+[2, "H", "Viso del Marqués", "El archivo de la Marina está en Viso desde los tiempos de Álvaro de Bazán", 0, "El palacio sí es del marino, del siglo XVI, pero el archivo y el museo se crearon allí en 1948.", "ancla"],
+[2, "H", "Calatrava la Vieja", "La Orden de Calatrava la fundó un caballero templario", 0, "La fundó un abad cisterciense, Raimundo de Fitero. Se ofreció a defender la plaza en 1158, después de que los templarios renunciaran a ella.", "cruz"],
+[2, "T", "Anchuras", "Hay un pueblo de Ciudad Real que no toca con el resto de la provincia", 1, "Es Anchuras, que quedó aislado entre Toledo y Badajoz con la división provincial de 1833.", "mapa"],
+[2, "T", "La provincia", "Anchuras es el municipio con menos vecinos de la provincia", 0, "Tiene 266, pero hay otros diez con menos. El último es Villar del Pozo, con 47.", "casas"],
+[2, "T", "Almodóvar del Campo", "Almodóvar del Campo es el municipio más extenso de Castilla-La Mancha", 1, "Ocupa unos 1.200 kilómetros cuadrados, casi el doble que el segundo de la provincia, Alcázar de San Juan.", "mapa"],
+[2, "T", "Miguelturra", "Miguelturra tiene menos vecinos que hace treinta años", 0, "Casi los ha doblado: de 8.866 en 1996 a 16.026 en 2026.", "casas"],
+[2, "T", "Poblete", "Poblete ha multiplicado por cuatro su población en treinta años", 1, "Ha pasado de 762 vecinos en 1996 a 3.084 en 2026. Nadie ha crecido tanto en proporción.", "casas"],
+[2, "T", "La Mancha", "Daimiel supera en población a Manzanares por un solo vecino", 1, "En el padrón de 2026, Daimiel tiene 17.823 habitantes y Manzanares, 17.822.", "casas"],
+[2, "T", "Sierra Madrona", "La cumbre más alta de Sierra Morena está en la provincia de Ciudad Real", 1, "Es La Bañuela, de 1.332 metros, en el término de Fuencaliente.", "monte"],
+[2, "T", "El Quijote", "La cueva de Montesinos del «Quijote» está en la provincia de Ciudad Real", 0, "Está al lado, en Ossa de Montiel, que pertenece a Albacete.", "cueva"],
+[2, "T", "Cabañeros", "Cabañeros estuvo a punto de ser un campo de tiro del Ejército", 1, "La protesta de vecinos y ecologistas lo frenó en los años ochenta. En 1995 se convirtió en parque nacional.", "ave"],
+[2, "H", "Daimiel", "El pozo más antiguo de la península ibérica está en Daimiel", 1, "Está en la Motilla del Azuer, una fortificación de la Edad del Bronce con unos 4.000 años.", "pozo"],
+[2, "T", "Granátula de Calatrava", "En Granátula se pueden ver las entrañas de un volcán", 1, "Una antigua cantera dejó a la vista las capas de Cerro Gordo, el primer volcán visitable de la Península.", "volcan"],
+[2, "T", "Campo de Calatrava", "El último volcán de la provincia se apagó hace millones de años", 0, "El Columba, en Granátula, entró en erupción hace unos 5.600 años. Para un geólogo, casi ayer.", "volcan"],
+[2, "T", "Bolaños de Calatrava", "Un chorro parecido a un géiser brotó en un viñedo de Bolaños", 1, "Fue en marzo de 2011. Los científicos calcularon que soltaba 40 toneladas de CO2 al día.", "agua"],
+[2, "F", "Tomelloso", "Tomelloso tiene la cooperativa vinícola más grande del mundo", 1, "Virgen de las Viñas se fusionó con otras dos bodegas y puede manejar cerca de 300 millones de kilos de uva.", "vino"],
+[2, "F", "La Solana", "La zarzuela «La rosa del azafrán» está ligada a La Solana", 1, "Sus autores visitaron el pueblo antes del estreno, en 1930. Hoy le dedica una Semana de la Zarzuela.", "flor"],
+[2, "G", "Arquitectura", "El arquitecto Miguel Fisac nació en Almagro", 0, "Nació en Daimiel en 1913, y allí dejó obras como el mercado.", "persona"],
+[2, "G", "Fotografía", "La primera persona española que entró en la agencia Magnum es de Puertollano", 1, "Es Cristina García Rodero, que tiene un museo en su ciudad natal.", "persona"],
+[2, "G", "Santos", "San Juan de Ávila nació en Ávila", 0, "Nació en Almodóvar del Campo. Benedicto XVI lo proclamó doctor de la Iglesia en 2012.", "rollo"],
+[2, "F", "Puertollano", "Puertollano reparte cada año un guiso de vaca por una promesa hecha durante la peste", 1, "Es el Santo Voto. Lo prometieron en 1348 las trece familias que sobrevivieron.", "plato"],
+[2, "F", "Carnaval", "El Perlé es el personaje más famoso del Carnaval de Miguelturra", 0, "Es de Herencia, que presume de un Carnaval con cinco siglos de historia.", "mascara"],
+[2, "H", "Tomelloso", "Tomelloso recibió el título de ciudad en Nochebuena", 1, "Alfonso XIII lo firmó el 24 de diciembre de 1927.", "firma"],
+[2, "H", "Almagro", "El Festival de Teatro Clásico de Almagro nació en la Transición", 1, "La primera edición fue en 1978.", "mascara"],
+[2, "G", "Apellidos", "García es el apellido más común también en Tomelloso", 0, "Allí manda López. García se queda tercero, por detrás de Martínez.", "firma"],
+[2, "T", "La provincia", "Diez municipios de la provincia pasan de 20.000 habitantes", 0, "Solo cinco: Ciudad Real, Puertollano, Tomelloso, Alcázar de San Juan y Valdepeñas.", "casas"],
+[3, "H", "Villa Real", "El heredero de Alfonso X el Sabio murió en la ciudad que había fundado su padre", 1, "El infante Fernando de la Cerda murió en Villa Real en 1275, cuando iba hacia la frontera de Andalucía. Su muerte abrió un largo pleito por el trono.", "corona"],
+[3, "H", "Villa Real", "Villa Real nació con el mismo fuero que Toledo", 0, "Alfonso X le concedió en 1255 el fuero de Cuenca, uno de los más completos de Castilla.", "rollo"],
+[3, "H", "Ciudad Real", "En Ciudad Real se llegó a fabricar moneda", 1, "La ciudad contó con una casa para acuñar moneda en 1467, durante el reinado de Enrique IV.", "moneda"],
+[3, "H", "Ciudad Real", "El tribunal de la Inquisición duró más en la ciudad que la Real Chancillería", 0, "La Inquisición estuvo solo dos años, de 1483 a 1485, y se fue a Toledo. La Chancillería aguantó once y acabó en Granada.", "balanza"],
+[3, "H", "Almadén", "El autor del «Guzmán de Alfarache» investigó cómo vivían los presos de la mina de Almadén", 1, "Mateo Alemán visitó la mina en 1593 como juez y escribió un informe secreto. Seis años después publicó su novela.", "pluma"],
+[3, "H", "Almadén", "Una familia de banqueros alemanes explotó la mina de Almadén", 1, "Fueron los Fugger, a los que aquí se llamó Fúcares. Dejaron la mina en 1645.", "mina"],
+[3, "G", "Villanueva de los Infantes", "Madrid recibió con honores unos restos de Quevedo que no eran de Quevedo", 1, "Los llevaron en 1869 para un panteón de ilustres que fracasó, y volvieron a Infantes. Los auténticos no se identificaron hasta este siglo.", "gafas"],
+[3, "H", "Manzanares", "Manzanares quiso ser la capital de la provincia", 1, "Peleó por el puesto con Ciudad Real y Almagro entre 1821 y 1856.", "mapa"],
+[3, "H", "Ciudad Real", "El primer tren que llegó a Ciudad Real venía por la línea de Badajoz", 0, "Llegó en marzo de 1861 por la línea de Alcázar y Manzanares. La de Badajoz no se completó hasta 1866.", "tren"],
+[3, "H", "Madrid", "La estación madrileña de Delicias se llamó en su origen estación de Ciudad Real", 1, "De allí salía la línea directa entre las dos ciudades. Hoy es el Museo del Ferrocarril.", "estacion"],
+[3, "H", "Ciudad Real", "En la Guerra Civil, la capital pasó a llamarse Ciudad Leal", 0, "El nombre que recibió fue Ciudad Libre de la Mancha. Lo de «muy leal» viene de Juan II.", "cartel"],
+[3, "T", "La provincia", "El término municipal que llega más al norte es el de Anchuras", 0, "Se queda cerca, pero le gana Retuerta del Bullaque, en pleno Cabañeros.", "mapa"],
+[3, "T", "La provincia", "El término municipal que llega más al sur es el de Viso del Marqués", 0, "Es el de Fuencaliente, en la raya con Córdoba y Jaén.", "mapa"],
+[3, "T", "Miguelturra", "El término municipal de Miguelturra está partido en dos trozos que no se tocan", 1, "Son dos mitades casi iguales. Entre una y otra se cuelan los términos de sus vecinos.", "mapa"],
+[3, "H", "Valle de Alcudia", "La ciudad romana de Sisapo, capital del cinabrio, estaba en Almadén", 0, "Se creyó durante siglos, pero las excavaciones la sitúan en La Bienvenida, en Almodóvar del Campo.", "columna"],
+[3, "H", "Fuencaliente", "Las primeras pinturas rupestres descubiertas en la Península están en Fuencaliente", 1, "Un cura de Montoro dio noticia de las de Peña Escrita y La Batanera en 1783, casi un siglo antes que Altamira.", "cueva"],
+[3, "G", "Santos", "Santo Tomás de Villanueva nació en Villanueva de los Infantes", 0, "Nació en 1486 muy cerca, en Fuenllana, adonde su madre había huido de la peste. Se crio en Infantes.", "rollo"],
+[3, "H", "Guadalmez", "Guadalmez perteneció a Almadén hasta 1927", 0, "Ese año sí logró la independencia, pero de quien se separó fue de Chillón.", "firma"],
+[3, "T", "La provincia", "Hay un municipio en la provincia con menos de 50 vecinos", 1, "Es Villar del Pozo, con 47 empadronados en 2026. En 1996 tenía 106.", "casas"],
+[3, "T", "La provincia", "Ningún municipio de la provincia ha perdido más vecinos que Puertollano en treinta años", 1, "Tiene 4.729 menos que en 1996. Le sigue Almadén, con 2.696 menos.", "casas"],
+[3, "T", "La provincia", "El municipio con el término más pequeño es Villar del Pozo", 0, "Es Caracuel de Calatrava, con unos nueve kilómetros cuadrados. Cabría más de cien veces en Almodóvar del Campo.", "mapa"],
+[3, "T", "Almodóvar del Campo", "Almodóvar del Campo está entre los cinco municipios más extensos de España", 1, "Solo lo superan Cáceres, Lorca, Badajoz y Córdoba. Tiene más término que Zaragoza.", "mapa"],
+[3, "G", "Ciencia", "El primer director del Observatorio de Madrid era de Ciudad Real", 1, "Fue el astrónomo Salvador Jiménez Coronado, nacido en 1747.", "estrella"],
+[3, "G", "Valdepeñas", "Un poeta de Valdepeñas fue obispo de Puerto Rico", 1, "Bernardo de Balbuena ocupó el cargo y murió en 1627.", "pluma"],
+[3, "G", "Valdepeñas", "El guerrillero Chaleco murió fusilado por los franceses", 0, "Sobrevivió a la guerra. Lo ahorcaron en Granada en 1827.", "persona"],
+[3, "H", "Política", "La primera agrupación socialista de la provincia nació en Valdepeñas", 1, "Se constituyó en 1887, ocho años después de la fundación del PSOE.", "rollo"],
+[3, "H", "Minería", "La enseñanza de la minería en España empezó en Madrid", 0, "Empezó en Almadén, que tiene estudios desde 1777.", "mina"],
+[3, "H", "Viso del Marqués", "El terremoto de Lisboa dejó sin torres el palacio de Viso del Marqués", 1, "El seísmo de 1755 se llevó las cuatro de las esquinas y la cubierta del salón de honor.", "torre"],
+[3, "G", "Viso del Marqués", "Álvaro de Bazán nació en Viso del Marqués", 0, "Nació en Granada en 1526. En el Viso levantó su palacio y allí descansan sus restos.", "ancla"],
+[3, "H", "Ciudad Real", "El actual Rectorado de la UCLM se construyó como cuartel", 0, "Nació como Casa de la Misericordia, impulsada por el cardenal Lorenzana en el siglo XVIII.", "plaza"],
+[3, "F", "Daimiel", "Daimiel tuvo una cooperativa dedicada al arroz", 1, "Se llamaba Arrocera Calatrava y se inscribió en 1952.", "plato"],
+[3, "G", "Literatura", "El poeta Félix Grande nació en Tomelloso", 0, "Se crio allí, pero nació en Mérida en 1937.", "pluma"],
+[3, "T", "El Guadiana", "El Guadiana que nace en Ruidera desaparecía bajo tierra en Argamasilla de Alba", 1, "Se filtraba en la caliza hasta esfumarse. La tradición decía que renacía en los Ojos, a unos 50 kilómetros.", "agua"]
 ];
 const D={
 corona:'<path d="M18 74 12 32l22 18 16-28 16 28 22-18-6 42z" class="r"/><path d="M18 84h64"/><circle cx="12" cy="28" r="4"/><circle cx="50" cy="17" r="5"/><circle cx="88" cy="28" r="4"/><circle cx="50" cy="62" r="5" class="o"/>',
@@ -137,50 +228,83 @@ estacion:'<path d="M8 84V46L50 16l42 30v38z" class="r"/><path d="M8 46h84M22 84V
 via:'<path d="M38 12 14 88M62 12l24 76"/><path d="M36 20h28M33 32h34M29 45h42M24 60h52M18 77h64" stroke-width="5"/><path d="M36 26 32 6l10 8 8-11 8 11 10-8-4 20z" class="o"/>',
 pozo:'<path d="M24 58h52v28H24z" class="r"/><ellipse cx="50" cy="58" rx="26" ry="7" class="f"/><path d="M28 56V20M72 56V20M24 72h52M42 65v7M60 65v7M34 72v14M52 72v14"/><path d="M20 22 50 6l30 16z" class="o"/><path d="M28 30h44M50 30v12"/><path d="M44 42h12l-2 10h-8z" class="r"/>',
 cartel:'<path d="M12 20h76v36H12z" class="r"/><path d="M28 56v32M72 56v32M20 88h60M22 32h34M22 43h22"/><path d="M58 47 80 27M80 47 58 27" stroke-width="5"/><circle cx="28" cy="56" r="3" class="o"/><circle cx="72" cy="56" r="3" class="o"/>',
+volcan:'<path d="M8 86 36 40h28l28 46z" class="r"/><path d="M36 40q7 9 14 0t14 0l7 12q-6 9-11 1-5 14-11 2-6 9-12 1-4 5-9-3z" class="o"/><path d="M50 32V12M38 30Q34 20 26 18M62 30q4-10 12-12"/>',
+ave:'<path d="M20 34q0-14 14-14 12 0 12 14 0 12 20 12 14 0 24-10-2 34-34 34-26 0-30-22z" class="r"/><path d="M20 32 6 38l15 3z" class="o"/><path d="M48 70v16M60 69v17M40 88h30M48 54q14 6 26 0"/><circle cx="31" cy="31" r="2.500" class="f"/>',
+casas:'<path d="M8 86V52l18-14 18 14v34zM56 86V52l18-14 18 14v34z" class="r"/><path d="M30 86V36l20-18 20 18v50z" class="r"/><path d="M26 40 50 16l24 24M44 86V68h12v18" /><path d="M43 42h14v12H43z" class="o"/><path d="M4 86h92M14 60h8v8h-8zM78 60h8v8h-8z"/>',
+persona:'<path d="M14 88q2-28 36-28t36 28z" class="r"/><circle cx="50" cy="36" r="20" class="o"/><path d="M36 66l14 14 14-14"/>',
+molino:'<path d="M34 88 39 42h22l5 46z" class="r"/><path d="M36 42 50 24l14 18z" class="o"/><path d="M50 40 22 10M50 40 80 12M50 40 20 68M50 40 78 70" stroke-width="4"/><path d="M22 10l-8 8 22 22M80 12l7 9-22 19M20 68l9 8 14-20M78 70l-8 7-13-20"/><path d="M45 88V74h10v14"/>',
+mascara:'<path d="M12 20q38 12 76 0 4 62-38 68-42-6-38-68z" class="r"/><path d="M26 42q8-9 16 0-8 7-16 0zM58 42q8-9 16 0-8 7-16 0z" class="f"/><path d="M32 60q18 8 36 0-4 16-18 16T32 60z" class="o"/>',
+plato:'<path d="M12 52h76q-4 30-38 30T12 52z" class="r"/><path d="M32 88h36M6 52h88"/><path d="M34 42q-6-8 0-14t0-14M50 42q-6-8 0-14t0-14M66 42q-6-8 0-14t0-14"/><circle cx="50" cy="66" r="6" class="o"/>',
+vino:'<path d="M32 10h36q4 40-18 42-22-2-18-42z" class="r"/><path d="M32 28h36q0 22-18 24-18-2-18-24z" class="o"/><path d="M50 52v32M34 86h32"/>',
+reloj:'<circle cx="50" cy="50" r="38" class="r"/><circle cx="50" cy="50" r="28" class="o"/><path d="M50 32v18l12 8" stroke-width="4"/><path d="M50 16v4M50 80v4M16 50h4M80 50h4"/>',
+copa:'<path d="M30 12h40v24q0 20-20 22-20-2-20-22z" class="o"/><path d="M30 18H14q0 22 20 24M70 18h16q0 22-20 24M50 58v14"/><path d="M34 72h32v14H34z" class="r"/>',
+avion:'<path d="M50 8q7 6 7 20v10l33 20v9L57 57v18l11 8v6l-18-5-18 5v-6l11-8V57L10 67v-9l33-20V28q0-14 7-20z" class="r"/><circle cx="50" cy="26" r="4" class="o"/>',
+agua:'<path d="M8 60q10-9 21 0t21 0 21 0 21 0v26H8z" class="r"/><path d="M8 73q10-9 21 0t21 0 21 0 21 0"/><path d="M50 8q17 21 17 31a17 17 0 0 1-34 0q0-10 17-31z" class="o"/>',
+flor:'<path d="M50 56q-28-8-24-40 18 6 24 22Q56 22 74 16q4 32-24 40z" class="r"/><path d="M50 56Q38 34 50 8q12 26 0 48z" class="r"/><path d="M50 56v32M50 80q-16 0-20-14M50 84q16 0 20-14"/><path d="M50 44v12M44 40l6 10 6-10" stroke="#c8501f" stroke-width="4"/>',
+monte:'<path d="M6 86 40 22l18 32 10-14 26 46z" class="r"/><path d="M40 22 30 41l10 6 8-9z" class="o"/><path d="M40 22V8l14 5-14 5" class="o"/>',
+cueva:'<path d="M8 86Q10 18 50 16t42 70z" class="r"/><path d="M28 86q0-42 22-42t22 42z" class="f"/><path d="M22 40l6 6M70 34l8 8M46 26l6 4" /><circle cx="50" cy="66" r="6" class="o"/>',
+columna:'<path d="M32 28h36v48H32z" class="r"/><path d="M41 28v48M50 28v48M59 28v48"/><path d="M22 14h56v14H22z" class="o"/><path d="M22 76h56v12H22z" class="r"/>',
+estrella:'<path d="M50 88 38 60h24z" class="r"/><path d="M20 52 72 22l8 14-52 30z" class="r"/><path d="M72 22l6-4 9 16-7 4z" class="o"/><path d="M30 88l16-28M70 88 54 60"/><path d="M24 10v12M18 16h12M44 8v6M41 11h6"/>',
+torre:'<path d="M32 88V34h36v54z" class="r"/><path d="M26 34h48L50 10z" class="o"/><path d="M44 88V72a6 6 0 0 1 12 0v16M44 46h12v12H44zM24 88h52"/><path d="M80 40l6 8-5 6 7 9" stroke="#c8501f"/>',
 ancla:'<circle cx="50" cy="17" r="8" class="o"/><path d="M50 25v61M32 36h36" stroke-width="5"/><path d="M14 58q4 28 36 30 32-2 36-30l-10 7M14 58l10 7"/><path d="M14 58l-4 12M86 58l4 12"/>'
 };
 const dib=k=>`<svg viewBox="0 0 100 96" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><style>.r{fill:#cfe3f3}.o{fill:#f2b84b}.f{fill:#004688}</style>${D[k]}</svg>`;
 const $=i=>document.getElementById(i),ver=i=>['ini','jue','fin'].forEach(x=>$(x).classList.toggle('ver',x==i));
-let orden,n,resp,carta,lista;
-$('por').innerHTML=dib('muralla');
-function baraja(){ // sin más de tres respuestas iguales seguidas
- let a;do{a=P.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}}
- while(a.some((x,i)=>i>2&&[1,2,3].every(k=>P[a[i-k]][3]==P[x][3])));return a}
-function empezar(){orden=baraja();n=0;resp={};ver('jue');pinta()}
+let orden,n,resp,carta,lista,tot,nivel=1,cuantas=10;
+const NIV={1:['Visitante de fin de semana','molino'],2:['Vecino de toda la vida','casas'],3:['Ciudadrealeño de pura cepa','muralla'],0:['Un poco de todo','mapa']},ORD=[1,2,3,0];
+const TEM={H:'Historia',T:'Territorio',G:'Gente',F:'Fiestas y mesa'};
+$('por').innerHTML=dib('pluma');
+$('niv').innerHTML=ORD.map(k=>`<button data-k="${k}">${dib(NIV[k][1])}${NIV[k][0]}</button>`).join('');
+function elige(){const op=nivel?[10,20,30]:[10,20,30,100];if(!op.includes(cuantas))cuantas=30;
+ $('niv').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==nivel));
+ $('can').innerHTML=op.map(c=>`<button data-c="${c}" aria-pressed="${c==cuantas}">${c}</button>`).join('')+'<span>preguntas</span>'}
+$('niv').onclick=e=>{const b=e.target.closest('button');if(b){nivel=+b.dataset.k;elige()}};
+$('can').onclick=e=>{const b=e.target.closest('button');if(b){cuantas=+b.dataset.c;elige();$('can').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
+elige();
+let vistas=[];try{vistas=JSON.parse(localStorage.getItem('vfcr')||'[]')}catch(e){}
+const mez=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function baraja(){ // primero las que no han salido; nunca cuatro respuestas iguales seguidas si se puede evitar
+ const pool=mez(P.map((_,i)=>i).filter(i=>!nivel||P[i][0]==nivel)),nv=q=>vistas.indexOf(P[q][3].slice(0,40));
+ pool.sort((a,b)=>nv(a)-nv(b));
+ const a=mez(pool.slice(0,cuantas));
+ for(let i=3;i<a.length;i++){const v=P[a[i]][4];if([1,2,3].every(k=>P[a[i-k]][4]==v)){const j=a.findIndex((q,x)=>x>i&&P[q][4]!=v);if(j>0)[a[i],a[j]]=[a[j],a[i]]}}
+ return a}
+function empezar(){orden=baraja();tot=orden.length;n=0;resp={};$('tir').classList.toggle('den',tot>30);ver('jue');pinta()}
 function pinta(){const p=P[orden[n]];lista=true;
- $('num').textContent=`${n+1} de 20`;
+ $('num').textContent=`${n+1} de ${tot}`;
  $('tir').innerHTML=orden.map((q,i)=>`<i class="${i<n?(resp[q]?'ok':'no'):i==n?'act':''}"></i>`).join('');
- $('mesa').innerHTML=`<article class="carta entra"><div class="lugar">${p[1]}</div><div class="dib">${dib(p[5])}</div><div class="fra">${p[2]}</div><div class="res"></div><span class="sello f pista" aria-hidden="true">Falso</span><span class="sello v pista" aria-hidden="true">Verdadero</span></article>`;
+ $('mesa').innerHTML=`<article class="carta entra"><div class="lugar">${p[2]}</div><div class="dib">${dib(p[6])}</div><div class="fra">${p[3]}</div><div class="res"></div><span class="sello f pista" aria-hidden="true">Falso</span><span class="sello v pista" aria-hidden="true">Verdadero</span></article>`;
  carta=$('mesa').firstChild;carta.addEventListener('animationend',()=>carta.classList.remove('entra'),{once:true});arrastre(carta);
  $('bF').hidden=$('bV').hidden=false;$('sig').hidden=true}
-function contesta(v){if(!lista)return;lista=false;const q=orden[n],p=P[q],ok=v==p[3];resp[q]=ok;
+function contesta(v){if(!lista)return;lista=false;const q=orden[n],p=P[q],ok=v==p[4];resp[q]=ok;
+ const cl=p[3].slice(0,40);vistas=vistas.filter(x=>x!=cl);vistas.push(cl);try{localStorage.setItem('vfcr',JSON.stringify(vistas))}catch(e){}
  carta.classList.remove('entra');carta.style.transition='transform .25s';carta.style.transform='';
  carta.querySelectorAll('.pista').forEach(e=>e.remove());
  carta.classList.add('hecha');
  carta.querySelector('.dib').style.position='relative';
- carta.querySelector('.dib').insertAdjacentHTML('beforeend',`<span class="sello golpe ${p[3]?'v':'f'}">${p[3]?'Verdadero':'Falso'}</span>`);
- carta.querySelector('.res').innerHTML=`<b class="${ok?'ok':'no'}">${ok?'¡Bien visto!':'Has picado'}</b><p>${p[4]}</p>`;
+ carta.querySelector('.dib').insertAdjacentHTML('beforeend',`<span class="sello golpe ${p[4]?'v':'f'}">${p[4]?'Verdadero':'Falso'}</span>`);
+ carta.querySelector('.res').innerHTML=`<b class="${ok?'ok':'no'}">${ok?'¡Bien visto!':'Has picado'}</b><p>${p[5]}</p>`;
  $('tir').children[n].className=ok?'ok':'no';
  const foco=document.activeElement==$('bF')||document.activeElement==$('bV');
- $('bF').hidden=$('bV').hidden=true;$('sig').hidden=false;$('sig').textContent=n==19?'Ver mi nota':'Siguiente';if(foco)$('sig').focus({preventScroll:true})}
-function sigue(){const f=document.activeElement==$('sig');n++;if(n<20){pinta();if(f)$('bF').focus({preventScroll:true})}else final()}
+ $('bF').hidden=$('bV').hidden=true;$('sig').hidden=false;$('sig').textContent=n==tot-1?'Ver mi nota':'Siguiente';if(foco)$('sig').focus({preventScroll:true})}
+function sigue(){const f=document.activeElement==$('sig');n++;if(n<tot){pinta();if(f)$('bF').focus({preventScroll:true})}else final()}
 function arrastre(c){let x0=null,dx=0;const pi=c.querySelectorAll('.pista');
  c.onpointerdown=e=>{if(!lista)return;x0=e.clientX;dx=0;c.classList.remove('entra');c.style.transition='none';c.setPointerCapture(e.pointerId)};
  c.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/22}deg)`;pi[0].style.opacity=Math.min(1,Math.max(0,-dx/80));pi[1].style.opacity=Math.min(1,Math.max(0,dx/80))};
  const fin=can=>{if(x0===null)return;x0=null;if(!can&&Math.abs(dx)>85)contesta(dx>0?1:0);else{c.style.transition='transform .25s';c.style.transform='';pi.forEach(e=>e.style.opacity=0)}};
  c.onpointerup=()=>fin(false);c.onpointercancel=()=>fin(true)}
-function final(){const t=Object.values(resp).filter(Boolean).length;ver('fin');$('pts').textContent=t;
- const r=t==20?['Cronista oficial','Pleno. Ni una se te ha escapado.']:t>16?['Cronista en prácticas','Te falta muy poco para la medalla.']:t>12?['Hijo adoptivo','La provincia te reconoce como suyo.']:t>7?['Vecino de paso','Algo te suena, pero hay que repasar.']:['Forastero','Hoy te las han colado casi todas.'];
- $('ran').textContent=r[0];$('sub').textContent=r[1];
- const o=P.map((_,i)=>i).sort((a,b)=>P[a][0]-P[b][0]);
- $('lac').innerHTML=o.map(q=>`<button data-q="${q}" class="${resp[q]?'':'no'}" aria-label="${P[q][0]}, ${resp[q]?'acertada':'fallada'}">${P[q][0]}</button>`).join('');
- lee(o.find(q=>!resp[q])??o[0]);
+function final(){const t=Object.values(resp).filter(Boolean).length,pc=t/tot;ver('fin');$('pts').textContent=t;$('de').textContent=' de '+tot;
+ const r=pc==1?'Cronista oficial':pc>=.8?'Cronista en prácticas':pc>=.65?'Hijo adoptivo':pc>=.4?'Vecino de paso':'Forastero';
+ $('ran').textContent=r;
+ $('sub').innerHTML=Object.keys(TEM).map(k=>{const q=orden.filter(i=>P[i][1]==k);return q.length?`<span>${TEM[k]} ${q.filter(i=>resp[i]).length}/${q.length}</span>`:''}).filter(Boolean).join(' · ');
+ $('lac').innerHTML=orden.map((q,i)=>`<button data-q="${q}" class="${resp[q]?'':'no'}" aria-label="Pregunta ${i+1}, ${resp[q]?'acertada':'fallada'}">${i+1}</button>`).join('');$('lac').scrollTop=0;
+ lee(orden.find(q=>!resp[q])??orden[0]);
  const u=location.origin+location.pathname;
- $('wa').href='https://wa.me/?text='+encodeURIComponent(`He sacado un ${t} de 20 en el test de historia de Ciudad Real: ${r[0].toLowerCase()}. ¿Me superas? ${u}`)}
-function lee(q){const p=P[q];$('lac').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q==q));
- $('lee').innerHTML=`<b>${p[2]}</b><strong style="color:var(--${p[3]?'azul':'nar'})">${p[3]?'Verdadero':'Falso'}.</strong> ${p[4]}`}
+ $('wa').href='https://wa.me/?text='+encodeURIComponent(`He sacado un ${t} de ${tot} en el test de Ciudad Real, nivel «${NIV[nivel][0]}». Rango: ${r.toLowerCase()}. ¿Me superas? ${u}`)}
+function lee(q){const p=P[q];$('lac').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q==q));$('lee').scrollTop=0;
+ $('lee').innerHTML=`<b>${p[3]}</b><strong style="color:var(--${p[4]?'azul':'nar'})">${p[4]?'Verdadero':'Falso'}.</strong> ${p[5]}`}
 $('lac').onclick=e=>{const b=e.target.closest('button');if(b)lee(+b.dataset.q)};
-$('emp').onclick=$('otra').onclick=empezar;$('bF').onclick=()=>contesta(0);$('bV').onclick=()=>contesta(1);$('sig').onclick=sigue;
+$('emp').onclick=empezar;$('otra').onclick=()=>ver('ini');$('bF').onclick=()=>contesta(0);$('bV').onclick=()=>contesta(1);$('sig').onclick=sigue;
 addEventListener('keydown',e=>{if(!$('jue').classList.contains('ver'))return;if(e.key=='ArrowLeft')contesta(0);if(e.key=='ArrowRight')contesta(1)});
 const al=()=>parent.postMessage({tribunaAlto:700,id:'verdaderofalsocr'},'*');addEventListener('load',al);
 </script></body></html>
