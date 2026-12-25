@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Verdadero o falso? La historia de Ciudad Real a prueba</title>
+<meta name="description" content="Veinte afirmaciones sobre la historia de Ciudad Real y su provincia. ¿Cuántas sabes distinguir?">
+<meta property="og:title" content="¿Verdadero o falso? La historia de Ciudad Real a prueba">
+<meta property="og:description" content="Veinte afirmaciones sobre la historia de Ciudad Real y su provincia. ¿Cuántas sabes distinguir?">
+<style>
+@font-face{font-family:Tit;src:url(titular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Txt;src:url(texto.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--marino:#004688;--hondo:#00305e;--azul:#00719b;--nar:#c8501f;--papel:#fbf5e6;--papel2:#efe4c8;--tinta:#1d2a36;--oro:#f2b84b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Txt,system-ui,sans-serif;color:var(--tinta);background:#fff}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+#app{position:relative;overflow:hidden;max-width:720px;height:700px;margin:0 auto;background:radial-gradient(circle at 50% 38%,#0b62ad 0,var(--marino) 48%,var(--hondo) 100%);color:#fff}
+.pant{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;padding:18px 16px 20px}
+.ver{display:flex}
+/* portada */
+#ini{justify-content:center;gap:26px;text-align:center}
+#ini .mazo{position:relative;width:250px;height:266px}
+.mazo i{position:absolute;inset:0;border-radius:10px;background:var(--papel);box-shadow:0 8px 22px rgba(0,20,45,.4)}
+.mazo i:nth-child(1){transform:rotate(-9deg);background:#e3d3ab}.mazo i:nth-child(2){transform:rotate(6deg);background:var(--papel2)}
+.mazo i:nth-child(3){transform:rotate(-2deg);display:grid;place-items:center;font-style:normal}
+.mazo svg{width:190px;color:var(--marino)}
+.mazo .sello{right:-34px;bottom:20px;top:auto;font-size:27px}.mazo .sello.b{right:auto;left:-28px;top:18px;bottom:auto;rotate:0deg}
+h1{font:400 clamp(33px,9vw,50px)/1.05 Tit,serif;text-wrap:balance}
+.gran{background:var(--oro);color:#2a1c00;font-weight:700;font-size:19px;padding:15px 38px;border-radius:99px}
+.gran:hover{background:#ffcb69}
+/* juego */
+.cab{width:100%;max-width:470px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.tir{flex:1;display:flex;gap:3px}.tir i{flex:1;height:9px;border-radius:3px;background:rgba(255,255,255,.22)}
+.tir i.ok{background:#7fd3ee}.tir i.no{background:#ff9a5c}.tir i.act{background:#fff}
+.mesa{position:relative;width:100%;max-width:430px;flex:1;margin:18px 0 16px}
+.mesa:before,.mesa:after{content:"";position:absolute;inset:4px 6px;border-radius:12px;background:var(--papel2);transform:rotate(2.2deg)}
+.mesa:before{background:#dccb9f;transform:rotate(-2.4deg)}
+.carta{position:absolute;inset:0;z-index:2;background:var(--papel);color:var(--tinta);border-radius:12px;box-shadow:0 10px 30px rgba(0,20,45,.45);padding:20px 22px;display:flex;flex-direction:column;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;will-change:transform}
+.carta:before{content:"";position:absolute;inset:8px;border:1px solid #cdb988;border-radius:7px;pointer-events:none}
+.lugar{text-align:center;color:#7a5a12;font-weight:600;font-size:15px}
+.dib{flex:1 1 0;min-height:60px;display:grid;place-items:center;color:var(--marino);overflow:hidden}
+.dib svg{height:100%;max-height:235px;width:auto;max-width:100%;transition:opacity .3s}
+.fra{font:400 clamp(22px,6.3vw,29px)/1.2 Tit,serif;text-align:center;text-wrap:balance;padding-bottom:14px}
+.sello{position:absolute;font:400 34px/1 Tit,serif;padding:9px 13px 11px;border:4px solid;border-radius:8px;transform:rotate(-11deg);background:rgba(251,245,230,.9)}
+.sello.v{color:var(--azul)}.sello.f{color:var(--nar)}
+.pista{top:26px;opacity:0;z-index:4;pointer-events:none}.pista.v{right:20px;transform:rotate(9deg)}.pista.f{left:20px}
+.res{display:none}
+.hecha{cursor:default}
+.hecha .res{display:block;border-top:1px solid #cdb988;padding-top:13px;animation:sube .35s .15s both}
+.hecha .fra{font-size:clamp(19px,5.2vw,23px);padding-bottom:12px}
+.hecha .dib svg{opacity:.28}
+.hecha .golpe{display:block}
+.golpe{display:none;top:50%;left:50%;translate:-50% -50%;font-size:39px;animation:golpe .32s cubic-bezier(.2,1.4,.5,1) both;white-space:nowrap}
+.res b{display:block;font-size:17px;margin-bottom:3px}.res b.ok{color:var(--azul)}.res b.no{color:var(--nar)}
+.res p{font-size:17px;line-height:1.38}
+@keyframes golpe{from{transform:rotate(-24deg) scale(2.6);opacity:0}to{transform:rotate(-9deg) scale(1);opacity:1}}
+@keyframes sube{from{transform:translateY(12px);opacity:0}}
+@keyframes entra{from{transform:translateY(24px) scale(.95);opacity:0}}
+.entra{animation:entra .3s both}
+.bot{width:100%;max-width:430px;display:flex;gap:12px;height:58px}
+.bot button{flex:1;border-radius:99px;font-weight:700;font-size:19px;color:#fff}
+#bF{background:var(--nar)}#bF:hover{background:#dd5e28}#bV{background:#00809f}#bV:hover{background:#0092b6}
+#sig{background:var(--oro);color:#2a1c00}#sig:hover{background:#ffcb69}
+[hidden]{display:none!important}
+/* final */
+#fin{justify-content:space-between;text-align:center;gap:10px}
+.nota{font:400 70px/1.2 Tit,serif;font-variant-numeric:lining-nums;margin-top:-12px;color:var(--oro)}.nota small{font-size:34px;color:#fff}
+.rango{font:400 clamp(28px,7.6vw,38px)/1.1 Tit,serif}
+.sub{font-size:16px;margin-top:4px;color:#d8e8f6}
+.lac{display:grid;grid-template-columns:repeat(5,1fr);gap:9px 7px;width:100%;max-width:430px}
+.lac button{height:50px;border-radius:50% 46% 52% 47%/48% 52% 47% 51%;font-weight:700;font-size:16px;color:#fff;background:#00809f;box-shadow:inset 0 0 0 4px rgba(255,255,255,.2),0 3px 7px rgba(0,20,45,.4);font-variant-numeric:tabular-nums}
+.lac button.no{background:var(--nar)}.lac button[aria-pressed=true]{outline:3px solid var(--oro);outline-offset:1px}
+.lee{width:100%;max-width:430px;min-height:148px;background:var(--papel);color:var(--tinta);border-radius:10px;padding:13px 15px;text-align:left;font-size:15.5px;line-height:1.36}
+.lee b{display:block;font:400 18px/1.2 Tit,serif;color:var(--marino);margin-bottom:5px}
+.acc{display:flex;gap:10px;width:100%;max-width:430px}
+.acc>*{flex:1;border-radius:99px;padding:14px 8px;font-weight:700;font-size:16px;text-align:center;text-decoration:none}
+.acc a{background:var(--oro);color:#2a1c00}.acc button{background:transparent;box-shadow:inset 0 0 0 2px #fff;color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="app">
+<section class="pant ver" id="ini">
+ <div class="mazo" aria-hidden="true"><i></i><i></i><i id="por"></i><span class="sello f b">Falso</span><span class="sello v">Verdadero</span></div>
+ <h1>¿Conoces de verdad la historia de Ciudad Real?</h1>
+ <button class="gran" id="emp">Empezar</button>
+</section>
+<section class="pant" id="jue">
+ <div class="cab"><div class="tir" id="tir" aria-hidden="true"></div><span id="num"></span></div>
+ <div class="mesa" id="mesa" aria-live="polite"></div>
+ <div class="bot"><button id="bF">Falso</button><button id="bV">Verdadero</button><button id="sig" hidden>Siguiente</button></div>
+</section>
+<section class="pant" id="fin">
+ <div><div class="nota"><span id="pts"></span><small> de 20</small></div><div class="rango" id="ran"></div><div class="sub" id="sub"></div></div>
+ <div class="lac" id="lac"></div>
+ <div class="lee" id="lee" aria-live="polite"></div>
+ <div class="acc"><a id="wa" target="_blank" rel="noopener">Retar por WhatsApp</a><button id="otra">Jugar otra vez</button></div>
+</section>
+</main>
+<script>
+// [año, lugar, afirmación, ¿verdadera?, explicación, dibujo]
+const P=[
+[1275,'Villa Real','El heredero de Alfonso X el Sabio murió en la ciudad que había fundado su padre',1,'El infante Fernando de la Cerda murió en Villa Real en 1275, cuando iba hacia la frontera de Andalucía. Su muerte abrió un largo pleito por el trono.','corona'],
+[1158,'Calatrava la Vieja','La Orden de Calatrava la fundó un caballero templario',0,'La fundó un abad cisterciense, Raimundo de Fitero. Se ofreció a defender la plaza en 1158, después de que los templarios renunciaran a ella.','cruz'],
+[1255,'Villa Real','Villa Real nació con el mismo fuero que Toledo',0,'Alfonso X le concedió en 1255 el fuero de Cuenca, uno de los más completos de Castilla.','rollo'],
+[1420,'Ciudad Real','Los Reyes Católicos dieron a Villa Real el título de ciudad',0,'Fue Juan II, en 1420, por el apoyo que recibió de la villa. Desde entonces se llama Ciudad Real.','muralla'],
+[1467,'Ciudad Real','En Ciudad Real se llegó a fabricar moneda',1,'La ciudad contó con una casa para acuñar moneda en 1467, durante el reinado de Enrique IV.','moneda'],
+[1483,'Ciudad Real','El tribunal de la Inquisición duró más en la ciudad que la Real Chancillería',0,'La Inquisición estuvo solo dos años, de 1483 a 1485, y se fue a Toledo. La Chancillería aguantó once, de 1494 a 1505, y acabó en Granada.','balanza'],
+[1369,'Montiel','El rey Pedro I cayó luchando en plena batalla de Montiel',0,'Perdió la batalla, pero se refugió en el castillo. Lo mató días después su hermanastro Enrique, en la tienda de Bertrand du Guesclin.','tienda'],
+[1593,'Almadén','El autor del «Guzmán de Alfarache» investigó cómo vivían los presos de la mina de Almadén',1,'Mateo Alemán visitó la mina en 1593 como juez y escribió un informe secreto sobre los forzados. Seis años después publicó su novela.','pluma'],
+[1645,'Almadén','Una familia de banqueros alemanes explotó la mina de Almadén',1,'Fueron los Fugger, a los que aquí se llamó Fúcares. Dejaron la mina en 1645 y volvió a manos de administradores españoles.','mina'],
+[1869,'Villanueva de los Infantes','Madrid recibió con honores unos restos de Quevedo que no eran de Quevedo',1,'Los llevaron en 1869 para un panteón de ilustres que fracasó, y volvieron a Infantes. Los auténticos no se identificaron hasta este siglo.','gafas'],
+[1750,'La Mancha','Ciudad Real fue capital de La Mancha sin interrupción desde 1691',0,'Almagro le arrebató la capitalidad entre 1750 y 1761, con la ayuda de un ministro almagreño, el conde de Valdeparaíso.','plaza'],
+[1870,'Granátula de Calatrava','Al hijo de un carretero de Granátula le ofrecieron ser rey de España',1,'Fue el general Espartero, noveno hijo de un carretero. Prim le propuso ocupar el trono tras la caída de Isabel II y dijo que no.','rueda'],
+[1854,'Manzanares','El general O’Donnell escribió el Manifiesto de Manzanares',0,'O’Donnell lo firmó en julio de 1854, pero lo redactó un joven Antonio Cánovas del Castillo.','firma'],
+[1821,'Manzanares','Manzanares quiso ser la capital de la provincia',1,'Peleó por el puesto con Ciudad Real y Almagro durante buena parte del siglo XIX, entre 1821 y 1856.','mapa'],
+[1861,'Ciudad Real','El primer tren que llegó a Ciudad Real venía por la línea de Badajoz',0,'Llegó en marzo de 1861 por la línea de Alcázar y Manzanares. La de Badajoz no se completó hasta 1866.','tren'],
+[1880,'Madrid','La estación madrileña de Delicias se llamó en su origen estación de Ciudad Real',1,'De allí salía la línea directa entre las dos ciudades. Hoy es el Museo del Ferrocarril.','estacion'],
+[1879,'Ciudad Real','El rey Alfonso XII inauguró la línea directa de tren entre Madrid y Ciudad Real',1,'Fue el 3 de febrero de 1879. El nuevo trazado ahorraba 94 kilómetros de viaje.','via'],
+[1873,'Puertollano','El carbón de Puertollano se descubrió al excavar un pozo de agua',1,'Las obras del pozo sacaron a la luz en 1873 plantas fósiles y, con ellas, las capas de carbón.','pozo'],
+[1936,'Ciudad Real','En la Guerra Civil, la capital pasó a llamarse Ciudad Leal',0,'El nombre que recibió fue Ciudad Libre de la Mancha. Lo de «muy leal» viene de Juan II.','cartel'],
+[1948,'Viso del Marqués','El archivo de la Marina está en Viso desde los tiempos de Álvaro de Bazán',0,'El palacio sí es del marino, del siglo XVI, pero el archivo y el museo se crearon allí en 1948.','ancla']
+];
+const D={
+corona:'<path d="M18 74 12 32l22 18 16-28 16 28 22-18-6 42z" class="r"/><path d="M18 84h64"/><circle cx="12" cy="28" r="4"/><circle cx="50" cy="17" r="5"/><circle cx="88" cy="28" r="4"/><circle cx="50" cy="62" r="5" class="o"/>',
+cruz:'<path d="M50 10C40 18 40 24 46 30v14H32c-6-6-12-6-20 6 8 12 14 12 20 6h14v14c-6 6-6 12 4 20 10-8 10-14 4-20V56h14c6 6 12 6 20-6-8-12-14-12-20-6H54V30c6-6 6-12-4-20z" class="o"/>',
+rollo:'<path d="M26 16h52v58H26z" class="r"/><path d="M16 74h52a8 8 0 0 1 0 14H20a8 8 0 0 1-4-14zM78 16a7 7 0 0 1 8 7v9h-8M36 30h32M36 41h32M36 52h20"/><circle cx="66" cy="62" r="7" class="o"/>',
+muralla:'<path d="M10 86V40h8v8h8v-8h8v46M66 86V40h8v8h8v-8h8v46M34 56h32M34 86V50h32v36z" class="r"/><path d="M42 86V72a8 8 0 0 1 16 0v14z" class="f"/><path d="M50 50V18l18 7-18 7" class="o"/>',
+moneda:'<circle cx="60" cy="56" r="29" class="r"/><circle cx="38" cy="42" r="29" class="o"/><circle cx="38" cy="42" r="22"/><path d="M27 54V36l5 5 6-9 6 9 5-5v18z" class="r"/>',
+balanza:'<path d="M50 14v68M32 86h36M18 26h64"/><circle cx="50" cy="16" r="5" class="o"/><path d="M18 26 7 56h22zM82 26 71 56h22z"/><path d="M5 56h26a13 11 0 0 1-26 0zM69 56h26a13 11 0 0 1-26 0z" class="r"/>',
+tienda:'<path d="M50 18 12 50v36h76V50z" class="r"/><path d="M12 50q9.500 9 19 0 9.500 9 19 0 9.500 9 19 0 9.500 9 19 0"/><path d="M50 55 36 86h28z" class="f"/><path d="M50 18V6l14 5-14 5" class="o"/>',
+pluma:'<path d="M14 88C26 52 50 20 88 10 86 42 66 66 32 70" class="r"/><path d="M14 88C30 60 48 40 70 26M56 62l2-16M42 68l2-14"/><path d="M50 88h34"/><path d="M62 88l3-14h16l3 14z" class="o"/>',
+mina:'<path d="M8 86 30 30h40l22 56z" class="r"/><path d="M34 86V62a16 16 0 0 1 32 0v24z" class="f"/><path d="M22 10l28 28M78 10 50 38" stroke-width="5"/><path d="M12 24q4-14 20-16M88 24q-4-14-20-16"/><circle cx="50" cy="38" r="5" class="o"/>',
+gafas:'<circle cx="28" cy="50" r="19" class="r"/><circle cx="72" cy="50" r="19" class="r"/><path d="M46 45q4-9 8 0M14 80q36 14 72 0"/><path d="M20 44q5-7 12-5M64 44q5-7 12-5"/><path d="M50 60l-8 14q8 6 16 0z" class="o"/>',
+plaza:'<path d="M8 34h84v50H8z" class="r"/><path d="M8 34 16 22h68l8 12z" class="o"/><path d="M8 58h84M20 58v26M35 58v26M50 58v26M65 58v26M80 58v26M14 40h10v12H14zM32 40h10v12H32zM58 40h10v12H58zM76 40h10v12H76z"/>',
+rueda:'<circle cx="50" cy="50" r="38" class="r"/><circle cx="50" cy="50" r="29"/><path d="M50 21v58M21 50h58M29.500 29.500l41 41M70.500 29.500l-41 41"/><circle cx="50" cy="50" r="9" class="o"/>',
+firma:'<path d="M20 10h46l16 16v64H20z" class="r"/><path d="M66 10v16h16M30 34h40M30 45h40M30 56h26"/><path d="M30 76q8-16 10-4t10-4 8 4 14-6"/><circle cx="70" cy="80" r="8" class="o"/>',
+mapa:'<path d="M10 24 36 14l28 10 26-10v62L64 86 36 76 10 86z" class="r"/><path d="M36 14v62M64 24v62"/><path d="M50 66C38 50 36 44 36 39a14 14 0 0 1 28 0c0 5-2 11-14 27z" class="o"/><circle cx="50" cy="39" r="5" class="r"/>',
+tren:'<path d="M10 66V34h22v12h48v20z" class="r"/><path d="M6 34h30M62 46V28h12v18M58 28h20"/><path d="M80 66l12 10H76"/><circle cx="24" cy="74" r="11" class="o"/><circle cx="50" cy="76" r="9" class="o"/><circle cx="70" cy="76" r="9" class="o"/><path d="M68 20q-6-8 4-10 4-6 14-2M4 88h92"/>',
+estacion:'<path d="M8 84V46L50 16l42 30v38z" class="r"/><path d="M8 46h84M22 84V60a7 7 0 0 1 14 0v24M64 84V60a7 7 0 0 1 14 0v24M42 84V62h16v22M4 84h92"/><circle cx="50" cy="35" r="8" class="o"/><path d="M50 30v5h4"/>',
+via:'<path d="M38 12 14 88M62 12l24 76"/><path d="M36 20h28M33 32h34M29 45h42M24 60h52M18 77h64" stroke-width="5"/><path d="M36 26 32 6l10 8 8-11 8 11 10-8-4 20z" class="o"/>',
+pozo:'<path d="M24 58h52v28H24z" class="r"/><ellipse cx="50" cy="58" rx="26" ry="7" class="f"/><path d="M28 56V20M72 56V20M24 72h52M42 65v7M60 65v7M34 72v14M52 72v14"/><path d="M20 22 50 6l30 16z" class="o"/><path d="M28 30h44M50 30v12"/><path d="M44 42h12l-2 10h-8z" class="r"/>',
+cartel:'<path d="M12 20h76v36H12z" class="r"/><path d="M28 56v32M72 56v32M20 88h60M22 32h34M22 43h22"/><path d="M58 47 80 27M80 47 58 27" stroke-width="5"/><circle cx="28" cy="56" r="3" class="o"/><circle cx="72" cy="56" r="3" class="o"/>',
+ancla:'<circle cx="50" cy="17" r="8" class="o"/><path d="M50 25v61M32 36h36" stroke-width="5"/><path d="M14 58q4 28 36 30 32-2 36-30l-10 7M14 58l10 7"/><path d="M14 58l-4 12M86 58l4 12"/>'
+};
+const dib=k=>`<svg viewBox="0 0 100 96" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><style>.r{fill:#cfe3f3}.o{fill:#f2b84b}.f{fill:#004688}</style>${D[k]}</svg>`;
+const $=i=>document.getElementById(i),ver=i=>['ini','jue','fin'].forEach(x=>$(x).classList.toggle('ver',x==i));
+let orden,n,resp,carta,lista;
+$('por').innerHTML=dib('muralla');
+function baraja(){ // sin más de tres respuestas iguales seguidas
+ let a;do{a=P.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}}
+ while(a.some((x,i)=>i>2&&[1,2,3].every(k=>P[a[i-k]][3]==P[x][3])));return a}
+function empezar(){orden=baraja();n=0;resp={};ver('jue');pinta()}
+function pinta(){const p=P[orden[n]];lista=true;
+ $('num').textContent=`${n+1} de 20`;
+ $('tir').innerHTML=orden.map((q,i)=>`<i class="${i<n?(resp[q]?'ok':'no'):i==n?'act':''}"></i>`).join('');
+ $('mesa').innerHTML=`<article class="carta entra"><div class="lugar">${p[1]}</div><div class="dib">${dib(p[5])}</div><div class="fra">${p[2]}</div><div class="res"></div><span class="sello f pista" aria-hidden="true">Falso</span><span class="sello v pista" aria-hidden="true">Verdadero</span></article>`;
+ carta=$('mesa').firstChild;carta.addEventListener('animationend',()=>carta.classList.remove('entra'),{once:true});arrastre(carta);
+ $('bF').hidden=$('bV').hidden=false;$('sig').hidden=true}
+function contesta(v){if(!lista)return;lista=false;const q=orden[n],p=P[q],ok=v==p[3];resp[q]=ok;
+ carta.classList.remove('entra');carta.style.transition='transform .25s';carta.style.transform='';
+ carta.querySelectorAll('.pista').forEach(e=>e.remove());
+ carta.classList.add('hecha');
+ carta.querySelector('.dib').style.position='relative';
+ carta.querySelector('.dib').insertAdjacentHTML('beforeend',`<span class="sello golpe ${p[3]?'v':'f'}">${p[3]?'Verdadero':'Falso'}</span>`);
+ carta.querySelector('.res').innerHTML=`<b class="${ok?'ok':'no'}">${ok?'¡Bien visto!':'Has picado'}</b><p>${p[4]}</p>`;
+ $('tir').children[n].className=ok?'ok':'no';
+ const foco=document.activeElement==$('bF')||document.activeElement==$('bV');
+ $('bF').hidden=$('bV').hidden=true;$('sig').hidden=false;$('sig').textContent=n==19?'Ver mi nota':'Siguiente';if(foco)$('sig').focus({preventScroll:true})}
+function sigue(){const f=document.activeElement==$('sig');n++;if(n<20){pinta();if(f)$('bF').focus({preventScroll:true})}else final()}
+function arrastre(c){let x0=null,dx=0;const pi=c.querySelectorAll('.pista');
+ c.onpointerdown=e=>{if(!lista)return;x0=e.clientX;dx=0;c.classList.remove('entra');c.style.transition='none';c.setPointerCapture(e.pointerId)};
+ c.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/22}deg)`;pi[0].style.opacity=Math.min(1,Math.max(0,-dx/80));pi[1].style.opacity=Math.min(1,Math.max(0,dx/80))};
+ const fin=can=>{if(x0===null)return;x0=null;if(!can&&Math.abs(dx)>85)contesta(dx>0?1:0);else{c.style.transition='transform .25s';c.style.transform='';pi.forEach(e=>e.style.opacity=0)}};
+ c.onpointerup=()=>fin(false);c.onpointercancel=()=>fin(true)}
+function final(){const t=Object.values(resp).filter(Boolean).length;ver('fin');$('pts').textContent=t;
+ const r=t==20?['Cronista oficial','Pleno. Ni una se te ha escapado.']:t>16?['Cronista en prácticas','Te falta muy poco para la medalla.']:t>12?['Hijo adoptivo','La provincia te reconoce como suyo.']:t>7?['Vecino de paso','Algo te suena, pero hay que repasar.']:['Forastero','Hoy te las han colado casi todas.'];
+ $('ran').textContent=r[0];$('sub').textContent=r[1];
+ const o=P.map((_,i)=>i).sort((a,b)=>P[a][0]-P[b][0]);
+ $('lac').innerHTML=o.map(q=>`<button data-q="${q}" class="${resp[q]?'':'no'}" aria-label="${P[q][0]}, ${resp[q]?'acertada':'fallada'}">${P[q][0]}</button>`).join('');
+ lee(o.find(q=>!resp[q])??o[0]);
+ const u=location.origin+location.pathname;
+ $('wa').href='https://wa.me/?text='+encodeURIComponent(`He sacado un ${t} de 20 en el test de historia de Ciudad Real: ${r[0].toLowerCase()}. ¿Me superas? ${u}`)}
+function lee(q){const p=P[q];$('lac').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q==q));
+ $('lee').innerHTML=`<b>${p[2]}</b><strong style="color:var(--${p[3]?'azul':'nar'})">${p[3]?'Verdadero':'Falso'}.</strong> ${p[4]}`}
+$('lac').onclick=e=>{const b=e.target.closest('button');if(b)lee(+b.dataset.q)};
+$('emp').onclick=$('otra').onclick=empezar;$('bF').onclick=()=>contesta(0);$('bV').onclick=()=>contesta(1);$('sig').onclick=sigue;
+addEventListener('keydown',e=>{if(!$('jue').classList.contains('ver'))return;if(e.key=='ArrowLeft')contesta(0);if(e.key=='ArrowRight')contesta(1)});
+const al=()=>parent.postMessage({tribunaAlto:700,id:'verdaderofalsocr'},'*');addEventListener('load',al);
+</script></body></html>
