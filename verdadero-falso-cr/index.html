@@ -25,9 +25,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--oro);outline-offset
 .mazo svg{width:112px;color:var(--marino)}
 .mazo .sello{right:-46px;bottom:6px;font-size:21px;border-width:3px;padding:5px 9px 7px}.mazo .sello.b{right:auto;left:-32px;top:8px;bottom:auto}
 h1{font:400 clamp(28px,8vw,42px)/1.08 Tit,serif;text-wrap:balance}
-.niv{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:460px}
-.niv button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:112px;border-radius:12px;background:var(--papel);color:var(--tinta);font:400 17px/1.12 Tit,serif;text-wrap:balance;padding:8px;box-shadow:0 4px 12px rgba(0,20,45,.35)}
-.niv svg{height:42px;color:var(--marino)}
+.niv{display:grid;gap:10px;width:100%;max-width:400px}
+.niv button{display:flex;align-items:center;gap:16px;height:70px;border-radius:12px;background:var(--papel);color:var(--tinta);font:400 19px/1.12 Tit,serif;text-align:left;padding:8px 18px;box-shadow:0 4px 12px rgba(0,20,45,.35)}
+.niv svg{height:44px;width:46px;flex:none;color:var(--marino)}
 .niv button[aria-pressed=true]{background:var(--oro);box-shadow:0 0 0 3px #fff,0 6px 16px rgba(0,20,45,.45)}
 .niv button[aria-pressed=true] .o{fill:#fff}
 .can{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:16px}
@@ -37,7 +37,7 @@ h1{font:400 clamp(28px,8vw,42px)/1.08 Tit,serif;text-wrap:balance}
 .gran:hover{background:#ffcb69}
 /* juego */
 .cab{width:100%;max-width:470px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
-.tir{flex:1;display:flex;gap:3px;min-width:0}.tir.den{gap:0;border-radius:3px;overflow:hidden}.tir.den i{border-radius:0}.tir i{flex:1;height:9px;border-radius:3px;background:rgba(255,255,255,.22)}
+.tir{flex:1;display:flex;gap:3px;min-width:0}.tir i{flex:1;height:9px;border-radius:3px;background:rgba(255,255,255,.22)}
 .tir i.ok{background:#7fd3ee}.tir i.no{background:#ff9a5c}.tir i.act{background:#fff}
 .mesa{position:relative;width:100%;max-width:430px;flex:1;margin:18px 0 16px}
 .mesa:before,.mesa:after{content:"";position:absolute;inset:4px 6px;border-radius:12px;background:var(--papel2);transform:rotate(2.2deg)}
@@ -73,7 +73,6 @@ h1{font:400 clamp(28px,8vw,42px)/1.08 Tit,serif;text-wrap:balance}
 #fin{justify-content:space-between;text-align:center;gap:10px}
 .nota{font:400 70px/1.2 Tit,serif;font-variant-numeric:lining-nums;margin-top:-4px;color:var(--oro)}.nota small{font-size:34px;color:#fff}
 .rango{font:400 clamp(28px,7.6vw,38px)/1.1 Tit,serif}
-.sub{font-size:15.5px;margin-top:6px;color:#d8e8f6}.sub span{white-space:nowrap}
 .lac{display:grid;grid-template-columns:repeat(5,1fr);gap:9px 7px;width:100%;max-width:440px;max-height:246px;overflow-y:auto;padding:5px;align-content:start}
 .lac button{height:50px;border-radius:50% 46% 52% 47%/48% 52% 47% 51%;font-weight:700;font-size:16px;color:#fff;background:#00809f;box-shadow:inset 0 0 0 4px rgba(255,255,255,.2),0 3px 7px rgba(0,20,45,.4);font-variant-numeric:tabular-nums}
 .lac button.no{background:var(--nar)}.lac button[aria-pressed=true]{outline:3px solid var(--oro);outline-offset:1px}
@@ -98,7 +97,7 @@ h1{font:400 clamp(28px,8vw,42px)/1.08 Tit,serif;text-wrap:balance}
  <div class="bot"><button id="bF">Falso</button><button id="bV">Verdadero</button><button id="sig" hidden>Siguiente</button></div>
 </section>
 <section class="pant" id="fin">
- <div><div class="nota"><span id="pts"></span><small id="de"></small></div><div class="rango" id="ran"></div><div class="sub" id="sub"></div></div>
+ <div><div class="nota"><span id="pts"></span><small id="de"></small></div><div class="rango" id="ran"></div></div>
  <div class="lac" id="lac"></div>
  <div class="lee" id="lee" aria-live="polite"></div>
  <div class="acc"><a id="wa" target="_blank" rel="noopener">Retar por WhatsApp</a><button id="otra">Otra partida</button></div>
@@ -251,11 +250,10 @@ ancla:'<circle cx="50" cy="17" r="8" class="o"/><path d="M50 25v61M32 36h36" str
 const dib=k=>`<svg viewBox="0 0 100 96" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><style>.r{fill:#cfe3f3}.o{fill:#f2b84b}.f{fill:#004688}</style>${D[k]}</svg>`;
 const $=i=>document.getElementById(i),ver=i=>['ini','jue','fin'].forEach(x=>$(x).classList.toggle('ver',x==i));
 let orden,n,resp,carta,lista,tot,nivel=1,cuantas=10;
-const NIV={1:['Visitante de fin de semana','molino'],2:['Vecino de toda la vida','casas'],3:['Ciudadrealeño de pura cepa','muralla'],0:['Un poco de todo','mapa']},ORD=[1,2,3,0];
-const TEM={H:'Historia',T:'Territorio',G:'Gente',F:'Fiestas y mesa'};
+const NIV={1:['Visitante de fin de semana','molino'],2:['Vecino de toda la vida','casas'],3:['Ciudadrealeño de pura cepa','muralla']},ORD=[1,2,3];
 $('por').innerHTML=dib('pluma');
 $('niv').innerHTML=ORD.map(k=>`<button data-k="${k}">${dib(NIV[k][1])}${NIV[k][0]}</button>`).join('');
-function elige(){const op=nivel?[10,20,30]:[10,20,30,100];if(!op.includes(cuantas))cuantas=30;
+function elige(){const op=[10,20,30];
  $('niv').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==nivel));
  $('can').innerHTML=op.map(c=>`<button data-c="${c}" aria-pressed="${c==cuantas}">${c}</button>`).join('')+'<span>preguntas</span>'}
 $('niv').onclick=e=>{const b=e.target.closest('button');if(b){nivel=+b.dataset.k;elige()}};
@@ -264,12 +262,12 @@ elige();
 let vistas=[];try{vistas=JSON.parse(localStorage.getItem('vfcr')||'[]')}catch(e){}
 const mez=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function baraja(){ // primero las que no han salido; nunca cuatro respuestas iguales seguidas si se puede evitar
- const pool=mez(P.map((_,i)=>i).filter(i=>!nivel||P[i][0]==nivel)),nv=q=>vistas.indexOf(P[q][3].slice(0,40));
+ const pool=mez(P.map((_,i)=>i).filter(i=>P[i][0]==nivel)),nv=q=>vistas.indexOf(P[q][3].slice(0,40));
  pool.sort((a,b)=>nv(a)-nv(b));
  const a=mez(pool.slice(0,cuantas));
  for(let i=3;i<a.length;i++){const v=P[a[i]][4];if([1,2,3].every(k=>P[a[i-k]][4]==v)){const j=a.findIndex((q,x)=>x>i&&P[q][4]!=v);if(j>0)[a[i],a[j]]=[a[j],a[i]]}}
  return a}
-function empezar(){orden=baraja();tot=orden.length;n=0;resp={};$('tir').classList.toggle('den',tot>30);ver('jue');pinta()}
+function empezar(){orden=baraja();tot=orden.length;n=0;resp={};ver('jue');pinta()}
 function pinta(){const p=P[orden[n]];lista=true;
  $('num').textContent=`${n+1} de ${tot}`;
  $('tir').innerHTML=orden.map((q,i)=>`<i class="${i<n?(resp[q]?'ok':'no'):i==n?'act':''}"></i>`).join('');
@@ -296,7 +294,6 @@ function arrastre(c){let x0=null,dx=0;const pi=c.querySelectorAll('.pista');
 function final(){const t=Object.values(resp).filter(Boolean).length,pc=t/tot;ver('fin');$('pts').textContent=t;$('de').textContent=' de '+tot;
  const r=pc==1?'Cronista oficial':pc>=.8?'Cronista en prácticas':pc>=.65?'Hijo adoptivo':pc>=.4?'Vecino de paso':'Forastero';
  $('ran').textContent=r;
- $('sub').innerHTML=Object.keys(TEM).map(k=>{const q=orden.filter(i=>P[i][1]==k);return q.length?`<span>${TEM[k]} ${q.filter(i=>resp[i]).length}/${q.length}</span>`:''}).filter(Boolean).join(' · ');
  $('lac').innerHTML=orden.map((q,i)=>`<button data-q="${q}" class="${resp[q]?'':'no'}" aria-label="Pregunta ${i+1}, ${resp[q]?'acertada':'fallada'}">${i+1}</button>`).join('');$('lac').scrollTop=0;
  lee(orden.find(q=>!resp[q])??orden[0]);
  const u=location.origin+location.pathname;
