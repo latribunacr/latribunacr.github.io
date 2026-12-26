@@ -27,6 +27,7 @@ h1{flex:1;text-wrap:balance;font:700 clamp(30px,8.6vw,44px)/1.06 Tit,Georgia,ser
 .mazo svg{width:70px;color:var(--marino)}
 .mazo .sello{font-size:17px;border-width:2.5px;padding:4px 7px 5px;background:#fff}
 .mazo .sello.f{left:-7px;top:8px}.mazo .sello.v{right:-9px;bottom:9px;transform:rotate(7deg)}
+.eli{width:100%;max-width:502px;padding:0 16px;margin-bottom:-10px;font:700 24px/1.1 Tit,Georgia,serif;color:var(--tinta)}
 .niv{display:grid;width:100%;max-width:502px;padding:0 16px}
 .niv button{display:flex;align-items:center;gap:16px;height:76px;background:#fff;color:var(--marino);font:700 20px/1.12 Tit,Georgia,serif;text-align:left;padding:8px 14px;border-bottom:1px solid var(--linea)}
 .niv button:first-child{border-top:1px solid var(--linea)}
@@ -91,6 +92,7 @@ h1{flex:1;text-wrap:balance;font:700 clamp(30px,8.6vw,44px)/1.06 Tit,Georgia,ser
 <main id="app">
 <section class="pant ver" id="ini">
  <div class="cima"><div class="marca">La Tribuna de Ciudad Real</div><div class="fila"><h1>¿Cuánto sabes de Ciudad Real?</h1><div class="mazo" aria-hidden="true"><i id="por"></i><span class="sello f">Falso</span><span class="sello v">Verdadero</span></div></div></div>
+ <h2 class="eli">Elige tu nivel</h2>
  <div class="niv" id="niv" role="group" aria-label="Elige tu nivel"></div>
  <div class="can" id="can" role="group" aria-label="Número de preguntas"></div>
  <button class="gran" id="emp">Empezar</button>
