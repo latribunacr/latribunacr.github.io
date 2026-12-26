@@ -822,13 +822,9 @@ function arrastre(c){let x0=null,dx=0;const pi=c.querySelectorAll('.pista');
  c.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/22}deg)`;pi[0].style.opacity=Math.min(1,Math.max(0,-dx/80));pi[1].style.opacity=Math.min(1,Math.max(0,dx/80))};
  const fin=can=>{if(x0===null)return;x0=null;if(!can&&Math.abs(dx)>85)contesta(dx>0?1:0);else{c.style.transition='transform .25s';c.style.transform='';pi.forEach(e=>e.style.opacity=0)}};
  c.onpointerup=()=>fin(false);c.onpointercancel=()=>fin(true)}
-// Enlace que se comparte: la noticia de La Tribuna donde está insertado el juego.
-// Si el navegador no la da, se usa NOTICIA; y si está vacía, el propio juego.
-const NOTICIA='';
-function enlace(){
- try{const r=new URL(document.referrer);
-  if(/(^|\.)latribunadeciudadreal\.es$/.test(r.hostname)&&r.pathname.length>1)return r.origin+r.pathname}catch(e){}
- return NOTICIA||location.origin+location.pathname}
+// Enlace del reto de WhatsApp: siempre la noticia publicada en La Tribuna
+const NOTICIA='https://www.latribunadeciudadreal.es/noticia/z32c521c3-0c2d-435e-ba8f184661011741/202612/conoces-de-verdad-la-provincia-de-ciudad-real';
+function enlace(){return NOTICIA}
 function final(){const t=Object.values(resp).filter(Boolean).length,pc=t/tot;ver('fin');$('pts').textContent=t;$('de').textContent=' de '+tot;
  const r=pc==1?'Cronista oficial':pc>=.8?'Cronista en prácticas':pc>=.65?'Hijo adoptivo':pc>=.4?'Vecino de paso':pc>.2?'Forastero':'';
  const pue=r?'':t?'Albacete':'Guadalajara';
