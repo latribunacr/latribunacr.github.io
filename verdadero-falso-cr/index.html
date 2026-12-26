@@ -89,6 +89,9 @@ h1{flex:1;text-wrap:balance;font:700 clamp(30px,8.6vw,44px)/1.06 Tit,Georgia,ser
 .acc>*{flex:1;display:grid;place-items:center;min-height:54px;border-radius:4px;padding:6px 8px;font-weight:700;font-size:16px;text-align:center;text-decoration:none}
 .acc a{background:var(--marino);color:#fff}.acc button{background:#fff;border:1.5px solid var(--marino);color:var(--marino)}.acc button:hover{background:var(--suave)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.niv .nn{display:block;flex:1;min-width:0;text-align:left;line-height:1.2}
+.niv .nn b{display:block;font-weight:700;font-size:21px}
+.niv .nn small{display:block;margin-top:3px;font:500 13.5px/1.25 Txt,Arial,sans-serif;color:#3a4a5c}
 </style></head><body>
 <main id="app">
 <section class="pant ver" id="ini">
@@ -777,9 +780,9 @@ ancla:'<circle cx="50" cy="17" r="8" class="o"/><path d="M50 25v61M32 36h36" str
 const dib=k=>`<svg viewBox="0 0 100 96" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><style>.r{fill:#cfe3f3}.o{fill:#d3121a}.f{fill:#004688}.z .o{fill:#6ba6d3}</style><g${/agua|persona|reloj|moneda|avion/.test(k)?' class="z"':''}>${D[k]}</g></svg>`;
 const $=i=>document.getElementById(i),ver=i=>['ini','jue','fin'].forEach(x=>$(x).classList.toggle('ver',x==i));
 let orden,n,resp,carta,lista,tot,nivel=1,cuantas=10;
-const NIV={1:['Visitante de fin de semana','molino'],2:['Vecino de toda la vida','casas'],3:['Ciudadrealeño de pura cepa','muralla']},ORD=[1,2,3];
+const NIV={1:['Visitante de fin de semana','molino','Fácil'],2:['Vecino de toda la vida','casas','Medio'],3:['Ciudadrealeño de pura cepa','muralla','Experto']},ORD=[1,2,3];
 $('por').innerHTML=dib('pluma');
-$('niv').innerHTML=ORD.map(k=>`<button data-k="${k}">${dib(NIV[k][1])}${NIV[k][0]}</button>`).join('');
+$('niv').innerHTML=ORD.map(k=>`<button data-k="${k}">${dib(NIV[k][1])}<span class="nn"><b>${NIV[k][2]}</b><small>${NIV[k][0]}</small></span></button>`).join('');
 function elige(){const op=[10,20,30];
  $('niv').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==nivel));
  $('can').innerHTML=op.map(c=>`<button data-c="${c}" aria-pressed="${c==cuantas}">${c}</button>`).join('')+'<span>preguntas</span>'}
@@ -832,7 +835,7 @@ function final(){const t=Object.values(resp).filter(Boolean).length,pc=t/tot;ver
  $('lac').innerHTML=orden.map((q,i)=>`<button data-q="${q}" class="${resp[q]?'':'no'}" aria-label="Pregunta ${i+1}, ${resp[q]?'acertada':'fallada'}">${i+1}</button>`).join('');$('lac').scrollTop=0;
  lee(orden.find(q=>!resp[q])??orden[0]);
  const u=enlace();
- $('wa').href='https://wa.me/?text='+encodeURIComponent(`He sacado un ${t} de ${tot} en el test de Ciudad Real, nivel «${NIV[nivel][0]}». ${r?`Rango: ${r.toLowerCase()}`:`Dice que soy de ${pue}`}. ¿Me superas? ${u}`)}
+ $('wa').href='https://wa.me/?text='+encodeURIComponent(`He sacado un ${t} de ${tot} en el test de Ciudad Real, nivel ${NIV[nivel][2].toLowerCase()}. ${r?`Rango: ${r.toLowerCase()}`:`Dice que soy de ${pue}`}. ¿Me superas? ${u}`)}
 function lee(q){const p=P[q];$('lac').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q==q));$('lee').scrollTop=0;
  $('lee').innerHTML=`<b>${p[3]}</b><strong style="color:var(--${p[4]?'azul':'rojo'})">${p[4]?'Verdadero':'Falso'}.</strong> ${p[5]}`}
 $('lac').onclick=e=>{const b=e.target.closest('button');if(b)lee(+b.dataset.q)};
