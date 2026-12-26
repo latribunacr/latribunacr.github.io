@@ -511,8 +511,8 @@ function enlace(){
  return NOTICIA||location.origin+location.pathname}
 function final(){const t=Object.values(resp).filter(Boolean).length,pc=t/tot;ver('fin');$('pts').textContent=t;$('de').textContent=' de '+tot;
  const r=pc==1?'Cronista oficial':pc>=.8?'Cronista en prácticas':pc>=.65?'Hijo adoptivo':pc>=.4?'Vecino de paso':pc>.2?'Forastero':'';
- const pue=r?'':t?'Guadalajara':'Albacete';
- $('ran').textContent=r||(t?'¿Tú no serás de Guadalajara?':'A mí no me engañas: tú eres de Albacete');$('ran').classList.toggle('largo',!r);
+ const pue=r?'':t?'Albacete':'Guadalajara';
+ $('ran').textContent=r||(t?'¿Tú no serás de Albacete?':'A mí no me engañas: tú eres de Guadalajara');$('ran').classList.toggle('largo',!r);
  $('lac').innerHTML=orden.map((q,i)=>`<button data-q="${q}" class="${resp[q]?'':'no'}" aria-label="Pregunta ${i+1}, ${resp[q]?'acertada':'fallada'}">${i+1}</button>`).join('');$('lac').scrollTop=0;
  lee(orden.find(q=>!resp[q])??orden[0]);
  const u=enlace();
