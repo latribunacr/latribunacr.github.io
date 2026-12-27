@@ -92,6 +92,15 @@ h1{flex:1;text-wrap:balance;font:700 clamp(30px,8.6vw,44px)/1.06 Tit,Georgia,ser
 .niv .nn{display:block;flex:1;min-width:0;text-align:left;line-height:1.2}
 .niv .nn b{display:block;font-weight:700;font-size:21px}
 .niv .nn small{display:block;margin-top:3px;font:500 13.5px/1.25 Txt,Arial,sans-serif;color:#3a4a5c}
+.dib .esc{height:100%;max-height:270px;width:auto;max-width:100%;object-fit:contain;min-height:0;pointer-events:none;transition:opacity .3s}
+.dib:has(.esc){grid-template-rows:minmax(0,1fr)}
+.dib .ban{max-height:170px;filter:drop-shadow(0 2px 5px rgba(0,30,60,.22))}
+.hecha .dib .esc,.hecha .dib .ban{opacity:.8}
+.hecha .dib:has(.esc) .golpe{top:21%}
+.hecha .dib .esc,.hecha .dib .ban{opacity:1}
+.hecha .dib:has(.esc) .golpe,.hecha .dib:has(.ban) .golpe{font-size:30px;padding:6px 11px 8px}
+.cre{display:block;margin-top:6px;font-size:11.5px;line-height:1.3;color:#5a6b7c}.cre a{color:inherit}
+.lee .esc,.lee .ban{float:right;height:104px;width:auto;max-width:120px;margin:0 0 6px 14px}.lee .ban{height:62px}
 </style></head><body>
 <main id="app">
 <section class="pant ver" id="ini">
@@ -735,7 +744,75 @@ const P=[
 [3, "D", "Ciclismo", "Guillermo Molina, ciclista de Alcázar, fue campeón del mundo de veteranos", 1, "Lo logró en Austria, en 1982. Lo llamaban «El Gorri».", "rueda"],
 [3, "D", "Ciclismo", "En Alcázar de San Juan ya se corría una carrera ciclista en 1928", 1, "Era de ida y vuelta a Herencia.", "rueda"],
 [3, "D", "Ciclismo", "Un español ganó la contrarreloj de la Vuelta en Ciudad Real en 2008", 0, "La ganó el estadounidense Levi Leipheimer.", "rueda"],
-[3, "D", "Ciclismo", "El ciclista José Vicente Toribio, de Socuéllamos, no llegó a correr la Vuelta", 0, "La corrió tres veces antes de irse a Japón.", "rueda"]
+[3, "D", "Ciclismo", "El ciclista José Vicente Toribio, de Socuéllamos, no llegó a correr la Vuelta", 0, "La corrió tres veces antes de irse a Japón.", "rueda"],
+[2, "T", "Montañas", "La Bañuela, en Sierra Madrona, es la montaña más alta de la provincia", 0, "La supera el pico Amor, en Retuerta del Bullaque, en el límite con Toledo. La Bañuela sí es la más alta de Sierra Morena.", "monte"],
+[2, "T", "Montañas", "La montaña más alta de la provincia está en los Montes de Toledo", 1, "Es el pico Amor, en Retuerta del Bullaque, justo en el límite con la provincia de Toledo.", "monte"],
+[2, "T", "El mapa", "El pueblo más alto de la provincia es Villanueva de la Fuente", 1, "Está a unos mil metros de altitud, junto a Albacete.", "monte"],
+[3, "T", "El mapa", "El pueblo más alto de la provincia es Montiel", 0, "Es Villanueva de la Fuente, a unos mil metros. Montiel se queda cerca de los 900.", "monte"],
+[3, "T", "El mapa", "El pueblo a menos altitud de la provincia es Guadalmez", 1, "Está a unos 360 metros sobre el mar. Villanueva de la Fuente, el más alto, le saca más de 600.", "agua"],
+[1, "T", "El mapa", "El pueblo más al sur de la provincia es Fuencaliente", 1, "Está en plena Sierra Madrona, junto a Córdoba y Jaén.", "mapa"],
+[2, "T", "El mapa", "El pueblo más al sur de la provincia es Almuradiel", 0, "Es Fuencaliente, en Sierra Madrona.", "mapa"],
+[2, "T", "El mapa", "El municipio que llega más al norte es Alcázar de San Juan", 0, "Es Retuerta del Bullaque, que sube hasta los Montes de Toledo.", "mapa"],
+[3, "T", "El mapa", "El municipio que llega más al norte es Retuerta del Bullaque", 1, "Supera por poco a Anchuras y a Navas de Estena.", "mapa"],
+[2, "T", "El mapa", "El pueblo más al oeste de la provincia es Guadalmez", 1, "Está en la esquina con Badajoz y Córdoba.", "mapa"],
+[3, "T", "El mapa", "El pueblo más al oeste de la provincia es Anchuras", 0, "Es Guadalmez, en la esquina con Badajoz y Córdoba.", "mapa"],
+[2, "T", "El mapa", "El pueblo más al este de la provincia es Socuéllamos", 0, "Es Villanueva de la Fuente, en el Campo de Montiel.", "mapa"],
+[3, "T", "El mapa", "El pueblo más al este de la provincia es también el más alto", 1, "Es Villanueva de la Fuente, en el Campo de Montiel, a unos mil metros.", "mapa"],
+[1, "T", "La provincia", "El municipio con más vecinos por kilómetro cuadrado es la capital", 1, "Tiene unos 270. El segundo es Puertollano.", "casas"],
+[2, "T", "La provincia", "El municipio con más vecinos por kilómetro cuadrado es Tomelloso", 0, "Es la capital, con unos 270. Tomelloso ronda los 155.", "casas"],
+[2, "T", "La provincia", "El municipio con menos vecinos por kilómetro cuadrado es Anchuras", 0, "Es Navalpino, que no llega ni a uno.", "casas"],
+[3, "T", "La provincia", "En Navalpino no sale ni un vecino por kilómetro cuadrado", 1, "Son 191 vecinos para 196 kilómetros cuadrados. Es el municipio con menos densidad de la provincia.", "casas"],
+[3, "T", "La provincia", "Poblete tiene más vecinos por kilómetro cuadrado que Valdepeñas", 1, "Son unos 110 frente a 63. Poblete tiene un término muy pequeño.", "casas"],
+[1, "F", "En la mesa", "La primera estrella Michelin de la provincia fue para un restaurante de Almagro", 0, "Fue para Retama, en Torrenueva, en 2019.", "astro"],
+[2, "F", "En la mesa", "La primera estrella Michelin de la provincia llegó en el siglo XX", 0, "Hubo que esperar a 2019. La ganó Retama, en Torrenueva.", "astro"],
+[2, "F", "En la mesa", "Torrenueva tiene estrella Michelin, y la capital, no", 1, "La tiene Retama, desde 2019. Las otras dos de la provincia están en Tomelloso y Torre de Juan Abad.", "astro"],
+[3, "F", "En la mesa", "El Coto de Quevedo, con estrella Michelin, está en Villanueva de los Infantes", 0, "Está en Torre de Juan Abad, el pueblo del que Quevedo fue señor.", "astro"],
+[1, "F", "En la mesa", "Epílogo, un restaurante con estrella Michelin, está en Tomelloso", 1, "La consiguió en noviembre de 2024.", "astro"],
+[1, "S", "Escudos", "Este es el escudo de Cabezarados", 1, "Es casi un jeroglífico: una cabeza y dos arados.", "@cabezarados"],
+[1, "S", "Escudos", "Este es el escudo de Puertollano", 0, "Es el de Pozuelo de Calatrava, con un pozo y una barra de pan.", "@pozuelo"],
+[1, "S", "Escudos", "Este es el escudo de Fuencaliente", 1, "El agua que sale del monte echa humo, y de ahí el nombre del pueblo.", "@fuencaliente"],
+[1, "S", "Escudos", "Este es el escudo de Almagro", 0, "Es el de la capital, con un rey en su trono dentro de una muralla.", "@ciudadreal"],
+[1, "S", "Escudos", "Este es el escudo de Valdepeñas", 1, "El tonel de abajo da la pista.", "@valdepenas"],
+[1, "S", "Escudos", "Este es el escudo de Tomelloso", 1, "La mata es de tomillo, y a su lado corre una liebre.", "@tomelloso"],
+[1, "S", "Escudos", "Este es el escudo de Miguelturra", 0, "Es el de Manzanares, con la M y los manzanos.", "@manzanares"],
+[1, "S", "Escudos", "Este es el escudo de Daimiel", 0, "Es el de La Solana, con un gran sol y un casco de hidalgo.", "@solana"],
+[2, "S", "Escudos", "Este es el escudo de Campo de Criptana", 0, "Es el de Alcázar de San Juan. El caballero lleva el estandarte de la orden de San Juan.", "@alcazar"],
+[2, "S", "Escudos", "Este es el escudo de Argamasilla de Alba", 1, "Abajo lleva el yelmo de Mambrino, la bacía de barbero que don Quijote tomó por un casco.", "@argamasilla"],
+[2, "S", "Escudos", "Este es el escudo de Bolaños de Calatrava", 1, "Lleva un bollo de pan atravesado por una espada.", "@bolanos"],
+[2, "S", "Escudos", "Este es el escudo de Chillón", 0, "Es el de Miguelturra, con ocho estrellas. El de Chillón se parece mucho, pero lleva ocho soles.", "@miguelturra"],
+[3, "S", "Escudos", "Este es el escudo de Chillón", 1, "Lleva ocho soles. El de Miguelturra se parece mucho, pero lleva ocho estrellas.", "@chillon"],
+[2, "S", "Escudos", "Este es el escudo de Granátula de Calatrava", 1, "Lleva una granada, que recuerda al nombre del pueblo.", "@granatula"],
+[2, "S", "Escudos", "Este es el escudo de Pedro Muñoz", 1, "Las manos estrechadas son un gesto de saludo y amistad.", "@pedromunoz"],
+[2, "S", "Escudos", "Este es el escudo de Ballesteros de Calatrava", 0, "Es el de Navas de Estena. El de Ballesteros también lleva ballestas, pero no la tienda de campaña.", "@navas"],
+[2, "S", "Escudos", "Este es el escudo de Anchuras", 1, "Las cinco flores son de jara.", "@anchuras"],
+[3, "S", "Escudos", "Este es el escudo de Viso del Marqués", 0, "Es el de Almuradiel, con un ancla y las iniciales de Carlos III, el rey que mandó crear el pueblo.", "@almuradiel"],
+[3, "S", "Escudos", "Este es el escudo de San Lorenzo de Calatrava", 1, "La parrilla recuerda el martirio de san Lorenzo.", "@sanlorenzo"],
+[3, "S", "Escudos", "Este es el escudo de Cabezarrubias del Puerto", 0, "Es el de Brazatortas. En los dos aparecen la encina y la oveja.", "@brazatortas"],
+[3, "S", "Escudos", "Este es el escudo de Navalpino", 1, "Lleva un pino y una colmena con dos abejas.", "@navalpino"],
+[3, "S", "Escudos", "Este es el escudo de Arroba de los Montes", 0, "Es el de Horcajo de los Montes, con un buitre y una rama de olivo.", "@horcajo"],
+[3, "S", "Escudos", "Este es el escudo de Alcoba", 0, "Es el de Fontanarejo, con un jabalí y dos montes de plata.", "@fontanarejo"],
+[3, "S", "Banderas", "Esta es la bandera de Almedina", 1, "Es blanca y verde, partida por las dos diagonales.", "#almedina"],
+[3, "S", "Banderas", "Esta es la bandera de Los Cortijos", 0, "Es la de Las Labores, el pueblo de al lado de Puerto Lápice.", "#labores"],
+[2, "S", "Banderas", "Esta es la bandera de Retuerta del Bullaque", 0, "Es la de Alcoba, con una estrella de seis puntas.", "#alcoba"],
+[2, "S", "Banderas", "Esta es la bandera de Herencia", 1, "La cruz es la de la orden de San Juan, la misma que da nombre a Alcázar o Arenas de San Juan.", "#herencia"],
+[1, "S", "Almodóvar", "Almodóvar trabajó en Telefónica antes de vivir del cine", 1, "Fue administrativo en la compañía durante unos diez años.", "cine"],
+[1, "S", "Almodóvar", "Almodóvar tiene tres premios Oscar", 0, "Tiene dos: el de «Todo sobre mi madre» y el del guion de «Hable con ella».", "cine"],
+[1, "S", "Almodóvar", "Antonio Banderas ganó en Cannes el premio al mejor actor con «Dolor y gloria»", 1, "Fue en 2019. Hacía de un director de cine muy parecido a Almodóvar.", "cine"],
+[1, "S", "Almodóvar", "La protagonista de «Mujeres al borde de un ataque de nervios» es Penélope Cruz", 0, "Es Carmen Maura. La película es de 1988.", "cine"],
+[1, "S", "Almodóvar", "Almodóvar vivió en Calzada de Calatrava hasta que fue mayor de edad", 0, "Se marchó a Extremadura de niño, con ocho o nueve años.", "cine"],
+[2, "S", "Almodóvar", "«Todo sobre mi madre» ganó la Palma de Oro en Cannes", 0, "Ganó el premio a la mejor dirección. La Palma de Oro se le sigue resistiendo a Almodóvar.", "cine"],
+[2, "S", "Almodóvar", "Carmen Maura trabajó en la primera película de Almodóvar y también en «Volver»", 1, "La primera fue «Pepi, Luci, Bom y otras chicas del montón», en 1980. «Volver» es de 2006.", "cine"],
+[2, "S", "Almodóvar", "Las casas cueva de «Dolor y gloria» son de Tomelloso", 0, "Son de Paterna, en Valencia.", "cine"],
+[2, "S", "Almodóvar", "Almodóvar ganó el León de Oro de Venecia con una película en inglés", 1, "Fue en 2024 con «La habitación de al lado», su primer largometraje en ese idioma.", "cine"],
+[2, "S", "Almodóvar", "La primera película de Almodóvar fue «Mujeres al borde de un ataque de nervios»", 0, "Fue «Pepi, Luci, Bom y otras chicas del montón», ocho años antes.", "cine"],
+[2, "S", "Almodóvar", "La madre de Almodóvar nunca quiso salir en sus películas", 0, "Francisca Caballero aparece en varias, como «Mujeres al borde de un ataque de nervios» y «Kika».", "cine"],
+[2, "S", "Almodóvar", "Las protagonistas de «La habitación de al lado» son Penélope Cruz y Carmen Maura", 0, "Son Tilda Swinton y Julianne Moore.", "cine"],
+[3, "S", "Almodóvar", "Almodóvar rodó en Almagro parte de «La flor de mi secreto»", 1, "Es de 1995. Años después volvió a Almagro para rodar «Volver».", "cine"],
+[3, "S", "Almodóvar", "Almodóvar tiene un Oscar como guionista", 1, "Lo ganó por «Hable con ella», en 2003.", "cine"],
+[3, "S", "Almodóvar", "En Cannes, el premio a la mejor actriz de «Volver» fue solo para Penélope Cruz", 0, "Fue para todas las actrices del reparto.", "cine"],
+[2, "S", "Almodóvar", "El Deseo, la productora de Almodóvar, la fundó con su hermano Agustín", 1, "Fue en los años ochenta.", "cine"],
+[3, "S", "Almodóvar", "«Amarga Navidad», la película de Almodóvar de 2026, tiene nueve candidaturas a los Goya", 1, "Es la tercera con más, aunque no opta al premio a la mejor película.", "cine"],
+[3, "S", "Almodóvar", "El pueblo de «Volver» se rodó en Calzada de Calatrava", 0, "Se rodó en Almagro, y el cementerio es el de Granátula.", "cine"]
 ];
 const D={
 corona:'<path d="M18 74 12 32l22 18 16-28 16 28 22-18-6 42z" class="r"/><path d="M18 84h64"/><circle cx="12" cy="28" r="4"/><circle cx="50" cy="17" r="5"/><circle cx="88" cy="28" r="4"/><circle cx="50" cy="62" r="5" class="o"/>',
@@ -775,9 +852,20 @@ cueva:'<path d="M8 86Q10 18 50 16t42 70z" class="r"/><path d="M28 86q0-42 22-42t
 columna:'<path d="M32 28h36v48H32z" class="r"/><path d="M41 28v48M50 28v48M59 28v48"/><path d="M22 14h56v14H22z" class="o"/><path d="M22 76h56v12H22z" class="r"/>',
 estrella:'<path d="M50 88 38 60h24z" class="r"/><path d="M20 52 72 22l8 14-52 30z" class="r"/><path d="M72 22l6-4 9 16-7 4z" class="o"/><path d="M30 88l16-28M70 88 54 60"/><path d="M24 10v12M18 16h12M44 8v6M41 11h6"/>',
 torre:'<path d="M32 88V34h36v54z" class="r"/><path d="M26 34h48L50 10z" class="o"/><path d="M44 88V72a6 6 0 0 1 12 0v16M44 46h12v12H44zM24 88h52"/><path d="M80 40l6 8-5 6 7 9" stroke="#d3121a"/>',
+astro:'<path d="M50 8l12.500 27 29 3.500-21.500 20 5.800 29L50 73 24.200 87.500l5.800-29L8.500 38.500l29-3.500z" class="r"/><path d="M50 30l6 13 14 1.700-10.400 9.700 2.800 14L50 61.500l-12.400 6.900 2.800-14L30 44.700 44 43z" class="o"/>',
+cine:'<path d="M12 42h76v44H12z" class="r"/><path d="M12 42 9 27l74-15 3 15z" class="f"/><path d="M22 24.500l9 13M40 21l9 13M58 17.300l9 13" stroke="#fff" stroke-width="6"/><path d="M12 42h76"/><path d="M42 53v23l21-11.500z" class="o"/>',
 ancla:'<circle cx="50" cy="17" r="8" class="o"/><path d="M50 25v61M32 36h36" stroke-width="5"/><path d="M14 58q4 28 36 30 32-2 36-30l-10 7M14 58l10 7"/><path d="M14 58l-4 12M86 58l4 12"/>'
 };
-const dib=k=>`<svg viewBox="0 0 100 96" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><style>.r{fill:#cfe3f3}.o{fill:#d3121a}.f{fill:#004688}.z .o{fill:#6ba6d3}</style><g${/agua|persona|reloj|moneda|avion/.test(k)?' class="z"':''}>${D[k]}</g></svg>`;
+// Banderas dibujadas según su descripción oficial
+const BAN={almedina:'<svg class="ban" viewBox="-1 -1 122 62.0" aria-hidden="true"><path d="M0 0h120v60H0z" fill="#fff"/><path d="M0 0l60 30L0 60zM120 0L60 30l60 30z" fill="#00843d"/><path d="M0 0h120v60H0z" fill="none" stroke="#8a99a8" stroke-width=".8"/></svg>',
+labores:'<svg class="ban" viewBox="-1 -1 102 68.6" aria-hidden="true"><path d="M0 0h100v33.3H0z" fill="#d3121a"/><path d="M0 33.3h100v33.3H0z" fill="#fff"/><clipPath id="la"><path d="M0 0h100v33.3H0z"/></clipPath><clipPath id="lb"><path d="M0 33.3h100v33.3H0z"/></clipPath><path d="M0 0L100 66.6M100 0L0 66.6" stroke="#fff" stroke-width="13" clip-path="url(#la)"/><path d="M0 0L100 66.6M100 0L0 66.6" stroke="#d3121a" stroke-width="13" clip-path="url(#lb)"/><path d="M0 0h100v66.6H0z" fill="none" stroke="#8a99a8" stroke-width=".8"/></svg>',
+alcoba:'<svg class="ban" viewBox="-1 -1 102 68.6" aria-hidden="true"><path d="M0 0h100v33.3H0z" fill="#fff"/><path d="M0 33.3h100v33.3H0z" fill="#d3121a"/><path d="M0 0L33.3 33.3 0 66.6z" fill="#00843d"/><polygon points="11.8,25.1 14.2,29.2 18.9,29.2 16.5,33.3 18.9,37.4 14.2,37.4 11.8,41.5 9.4,37.4 4.7,37.4 7.1,33.3 4.7,29.2 9.4,29.2" fill="#fff"/><path d="M0 0h100v66.6H0z" fill="none" stroke="#8a99a8" stroke-width=".8"/></svg>',
+herencia:'<svg class="ban" viewBox="-1 -1 102 68.6" aria-hidden="true"><path d="M0 0h50v66.6H0z" fill="#d3121a"/><path d="M50 0h50v66.6H50z" fill="#f2c40f"/><polygon points="25.0,33.3 44.5,25.4 39.0,33.3 44.5,41.2" fill="#fff"/><polygon points="25.0,33.3 32.9,52.8 25.0,47.3 17.1,52.8" fill="#fff"/><polygon points="25.0,33.3 5.5,41.2 11.0,33.3 5.5,25.4" fill="#fff"/><polygon points="25.0,33.3 17.1,13.8 25.0,19.3 32.9,13.8" fill="#fff"/><path d="M0 0h100v66.6H0z" fill="none" stroke="#8a99a8" stroke-width=".8"/></svg>'};
+// Escudos: dibujos de Wikimedia Commons, recortados y sin fondo
+const AUT={cabezarados:['Asqueladd','3.0'],fontanarejo:['Asqueladd','3.0'],ciudadreal:['Miguillen','4.0'],chillon:['SanchoPanzaXXI','4.0'],navalpino:['Basque mapping','4.0'],pedromunoz:['Xavigivax','3.0','by'],anchuras:['Erlenmeyer','3.0'],alcazar:['Erlenmeyer','3.0']};
+const esc=k=>`<img class="esc" src="escudos/${k.slice(1)}.webp" alt="Escudo municipal" draggable="false">`;
+const cred=k=>{if(k[0]!='@')return '';const [a,v,t='by-sa']=AUT[k.slice(1)]||['Erlenmeyer','4.0'];return `<small class="cre">Escudo: ${a}, Wikimedia Commons (<a href="https://creativecommons.org/licenses/${t}/${v}/deed.es" target="_blank" rel="noopener">CC ${t.toUpperCase()} ${v}</a>), sin fondo</small>`};
+const dib=k=>k[0]=='@'?esc(k):k[0]=='#'?BAN[k.slice(1)]:`<svg viewBox="0 0 100 96" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><style>.r{fill:#cfe3f3}.o{fill:#d3121a}.f{fill:#004688}.z .o{fill:#6ba6d3}</style><g${/agua|persona|reloj|moneda|avion/.test(k)?' class="z"':''}>${D[k]}</g></svg>`;
 const $=i=>document.getElementById(i),ver=i=>['ini','jue','fin'].forEach(x=>$(x).classList.toggle('ver',x==i));
 let orden,n,resp,carta,lista,tot,nivel=1,cuantas=10;
 const NIV={1:['Visitante de fin de semana','molino','Fácil'],2:['Vecino de toda la vida','casas','Medio'],3:['Ciudadrealeño de pura cepa','muralla','Experto']},ORD=[1,2,3];
@@ -801,7 +889,7 @@ function baraja(){ // primero las que no han salido; nunca cuatro respuestas igu
  const a=pool.slice(0,cuantas);let t=0;
  do mez(a);while(++t<5000&&a.some((q,i)=>i>2&&[1,2,3].every(k=>P[a[i-k]][4]==P[q][4])));
  return a}
-function empezar(){orden=baraja();tot=orden.length;n=0;resp={};ver('jue');pinta()}
+function empezar(){orden=baraja();orden.forEach(q=>{if(P[q][6][0]=='@')new Image().src=`escudos/${P[q][6].slice(1)}.webp`});tot=orden.length;n=0;resp={};ver('jue');pinta()}
 function pinta(){const p=P[orden[n]];lista=true;
  const cl=p[3].slice(0,99);vistas=vistas.filter(x=>x!=cl);vistas.push(cl);try{localStorage.setItem('vfcr',JSON.stringify(vistas))}catch(e){}
  $('num').textContent=`${n+1} de ${tot}`;
@@ -815,7 +903,7 @@ function contesta(v){if(!lista)return;lista=false;const q=orden[n],p=P[q],ok=v==
  carta.classList.add('hecha');
  carta.querySelector('.dib').style.position='relative';
  carta.querySelector('.dib').insertAdjacentHTML('beforeend',`<span class="sello golpe ${p[4]?'v':'f'}">${p[4]?'Verdadero':'Falso'}</span>`);
- carta.querySelector('.res').innerHTML=`<b class="${ok?'ok':'no'}">${ok?'¡Bien visto!':'Has picado'}</b><p>${p[5]}</p>`;
+ carta.querySelector('.res').innerHTML=`<b class="${ok?'ok':'no'}">${ok?'¡Bien visto!':'Has picado'}</b><p>${p[5]}</p>${cred(p[6])}`;
  $('tir').children[n].className=ok?'ok':'no';
  const foco=document.activeElement==$('bF')||document.activeElement==$('bV');
  $('bF').hidden=$('bV').hidden=true;$('sig').hidden=false;$('sig').textContent=n==tot-1?'Ver mi nota':'Siguiente';if(foco)$('sig').focus({preventScroll:true})}
@@ -837,7 +925,7 @@ function final(){const t=Object.values(resp).filter(Boolean).length,pc=t/tot;ver
  const u=enlace();
  $('wa').href='https://wa.me/?text='+encodeURIComponent(`He sacado un ${t} de ${tot} en el test de Ciudad Real, nivel ${NIV[nivel][2].toLowerCase()}. ${r?`Rango: ${r.toLowerCase()}`:`Dice que soy de ${pue}`}. ¿Me superas? ${u}`)}
 function lee(q){const p=P[q];$('lac').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q==q));$('lee').scrollTop=0;
- $('lee').innerHTML=`<b>${p[3]}</b><strong style="color:var(--${p[4]?'azul':'rojo'})">${p[4]?'Verdadero':'Falso'}.</strong> ${p[5]}`}
+ $('lee').innerHTML=`${/^[@#]/.test(p[6])?dib(p[6]):''}<b>${p[3]}</b><strong style="color:var(--${p[4]?'azul':'rojo'})">${p[4]?'Verdadero':'Falso'}.</strong> ${p[5]}`}
 $('lac').onclick=e=>{const b=e.target.closest('button');if(b)lee(+b.dataset.q)};
 $('emp').onclick=empezar;$('otra').onclick=()=>ver('ini');$('bF').onclick=()=>contesta(0);$('bV').onclick=()=>contesta(1);$('sig').onclick=sigue;
 addEventListener('keydown',e=>{if(!$('jue').classList.contains('ver'))return;if(e.key=='ArrowLeft')contesta(0);if(e.key=='ArrowRight')contesta(1)});
