@@ -917,13 +917,12 @@ function arrastre(c){let x0=null,dx=0;const pi=c.querySelectorAll('.pista');
 const NOTICIA='https://www.latribunadeciudadreal.es/noticia/z32c521c3-0c2d-435e-ba8f184661011741/202612/conoces-de-verdad-la-provincia-de-ciudad-real';
 function enlace(){return NOTICIA}
 function final(){const t=Object.values(resp).filter(Boolean).length,pc=t/tot;ver('fin');$('pts').textContent=t;$('de').textContent=' de '+tot;
- const r=pc==1?'Cronista oficial':pc>=.8?'Cronista en prácticas':pc>=.65?'Hijo adoptivo':pc>=.4?'Vecino de paso':pc>.2?'Forastero':'';
- const pue=r?'':t?'Albacete':'Guadalajara';
- $('ran').textContent=r||(t?'¿Tú no serás de Albacete?':'A mí no me engañas: tú eres de Guadalajara');$('ran').classList.toggle('largo',!r);
+ const r=pc==1?'Cronista oficial':pc>=.8?'Cronista en prácticas':pc>=.65?'Hijo adoptivo':pc>=.4?'Vecino de paso':pc>.2?'Forastero':t?'':'Recién llegado';
+ $('ran').textContent=r||'¿Tú no serás de Albacete?';$('ran').classList.toggle('largo',!r);
  $('lac').innerHTML=orden.map((q,i)=>`<button data-q="${q}" class="${resp[q]?'':'no'}" aria-label="Pregunta ${i+1}, ${resp[q]?'acertada':'fallada'}">${i+1}</button>`).join('');$('lac').scrollTop=0;
  lee(orden.find(q=>!resp[q])??orden[0]);
  const u=enlace();
- $('wa').href='https://wa.me/?text='+encodeURIComponent(`He sacado un ${t} de ${tot} en el test de Ciudad Real, nivel ${NIV[nivel][2].toLowerCase()}. ${r?`Rango: ${r.toLowerCase()}`:`Dice que soy de ${pue}`}. ¿Me superas? ${u}`)}
+ $('wa').href='https://wa.me/?text='+encodeURIComponent(`He sacado un ${t} de ${tot} en el test de Ciudad Real, nivel ${NIV[nivel][2].toLowerCase()}. ${r?`Rango: ${r.toLowerCase()}`:'Dice que soy de Albacete'}. ¿Me superas? ${u}`)}
 function lee(q){const p=P[q];$('lac').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q==q));$('lee').scrollTop=0;
  $('lee').innerHTML=`${/^[@#]/.test(p[6])?dib(p[6]):''}<b>${p[3]}</b><strong style="color:var(--${p[4]?'azul':'rojo'})">${p[4]?'Verdadero':'Falso'}.</strong> ${p[5]}`}
 $('lac').onclick=e=>{const b=e.target.closest('button');if(b)lee(+b.dataset.q)};
