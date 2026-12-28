@@ -146,6 +146,9 @@ footer h2{font-size:22px}
 .urda .tl .d b{color:#F0709C}
 .urda .tl p{color:#E8EEF3}
 .urda .legend{color:#AFC0CD}
+.scrollbox{max-height:620px;overflow-y:auto;padding-right:10px;-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent)}
+.memoria{background:var(--surface);margin-inline:-20px;padding-inline:20px;padding-block:44px 30px}
+.memoria .tiles .tile{background:var(--surface)}
 .mapsvg path.m{stroke:var(--bg);stroke-width:.7;cursor:pointer;transition:fill .25s}
 .mapsvg path.m:hover,.mapsvg path.m.sel{stroke:var(--ink);stroke-width:1.6}
 </style>
@@ -156,17 +159,17 @@ footer h2{font-size:22px}
 <div class="top"><div class="top-in"><span class="pill112">1-1-2</span><b>La Tribuna de Ciudad Real</b><span>Datos · Emergencias</span></div></div>
 <div class="wrap">
 <header class="hero">
-  <div class="kicker">Ocho años de avisos del 112 de Castilla-La Mancha</div>
-  <h1>Lo que cuenta el 112: ocho años de emergencias en la provincia</h1>
-  <p class="lede">El servicio de Emergencias 1-1-2 de la Junta publicó <b id="t-msgs"></b> avisos de relevancia entre noviembre de 2018 y el 5 de diciembre de 2026. Recogen los incidentes atendidos en la región, sus víctimas y las activaciones de los planes de emergencia.</p>
+  <div class="kicker">El año en los avisos del 112</div>
+  <h1>2026, el año de Urda y de los temporales</h1>
+  <p class="lede">Los avisos de relevancia del servicio de Emergencias 1-1-2 de la Junta dejan en 2026 el año con más fallecidos de la serie en Castilla-La Mancha, marcado por el accidente ferroviario de Urda. En la provincia de Ciudad Real recogen <b id="y-n2"></b> avisos de emergencias y <b id="y-dead2"></b> muertos hasta el <span class="y-cut"></span>.</p>
   <div class="tiles">
-    <div class="tile"><div class="n" id="t-inc"></div><div class="l">avisos de incidentes en Castilla-La Mancha</div></div>
-    <div class="tile"><div class="n" id="t-cr"></div><div class="l">en la provincia de Ciudad Real</div></div>
-    <div class="tile"><div class="n hot" id="t-dead"></div><div class="l">fallecidos comunicados en la provincia</div></div>
-    <div class="tile"><div class="n" id="t-plans"></div><div class="l">activaciones de planes de emergencia en la región</div></div>
+    <div class="tile"><div class="n" id="y-n"></div><div class="l">avisos de emergencias en la provincia en 2026</div></div>
+    <div class="tile"><div class="n hot" id="y-dead"></div><div class="l">personas fallecidas en esos avisos</div></div>
+    <div class="tile"><div class="n" id="y-tmp"></div><div class="l">incidencias en la provincia durante los temporales</div></div>
+    <div class="tile"><div class="n hot" id="y-clm"></div><div class="l">fallecidos en toda la región, récord de la serie</div></div>
   </div>
   <nav class="toc" aria-label="Secciones">
-    <a href="#urda">Urda</a><a href="#mapa">Mapa</a><a href="#laborales">Laborales</a><a href="#reloj">El reloj</a><a href="#carreteras">Carreteras</a><a href="#fallecidos">Fallecidos</a><a href="#violencia">Violencia</a><a href="#calendario">Calendario</a><a href="#planes">Planes</a><a href="#rarezas">Rarezas</a><a href="#buscador">Tu pueblo</a>
+    <a href="#urda">Urda</a><a href="#ano">El año</a><a href="#victimas">Las víctimas</a><a href="#temporales">Temporales</a><a href="#mapa">Mapa</a><a href="#memoria" style="border-style:dashed">La memoria</a><a href="#buscador">Tu pueblo</a>
   </nav>
 </header>
 
@@ -189,10 +192,43 @@ footer h2{font-size:22px}
   <ol class="tl" id="u-tl"></ol>
 </section>
 
+<section class="piece" id="ano">
+  <div class="sec-k">2026, mes a mes</div>
+  <h2 id="a-h"></h2>
+  <p class="intro" id="a-intro"></p>
+  <div class="grid2b">
+    <div class="fig"><p class="chart-t">Mes a mes</p><p class="chart-s">Avisos en la provincia en 2026</p><svg id="a-month"></svg></div>
+    <div class="fig"><p class="chart-t">Frente a los años anteriores</p><p class="chart-s">Avisos en la provincia entre el 1 de enero y el <span class="y-cut"></span> de cada año</p><svg id="a-years"></svg></div>
+    <div class="fig"><p class="chart-t">Qué pasó</p><p class="chart-s">Avisos de 2026 por tipo</p><svg id="a-cat"></svg></div>
+    <div class="fig"><p class="chart-t">Dónde</p><p class="chart-s">Municipios con más avisos en 2026</p><svg id="a-muni"></svg></div>
+  </div>
+</section>
+
+<section class="piece" id="victimas">
+  <div class="sec-k">Las víctimas de 2026</div>
+  <h2 id="v-h"></h2>
+  <p class="intro" id="v-intro"></p>
+  <div class="grid2">
+    <div class="fig"><p class="chart-t">Uno a uno</p><p class="chart-s">Avisos del 112 con fallecidos en la provincia en 2026, del más reciente al más antiguo</p><ol class="tl scrollbox" id="v-list"></ol></div>
+    <div class="fig"><p class="chart-t">Fallecidos hasta el <span class="y-cut"></span> de cada año</p><p class="chart-s">Provincia de Ciudad Real</p><svg id="v-years"></svg>
+      <p class="chart-t" style="margin-top:22px">Cómo murieron</p><p class="chart-s">Fallecidos de 2026 según el tipo de aviso</p><svg id="v-cat"></svg></div>
+  </div>
+</section>
+
+<section class="piece" id="temporales">
+  <div class="sec-k">Los temporales de 2026</div>
+  <h2 id="t-h"></h2>
+  <p class="intro" id="t-intro"></p>
+  <div class="grid2b">
+    <div class="fig"><p class="chart-t">Los episodios del año</p><p class="chart-s">Incidencias en la provincia en cada activación del METEOCAM o el PRICAM de 2026</p><svg id="t-eps"></svg></div>
+    <div class="fig"><p class="chart-t">Año a año</p><p class="chart-s">Incidencias en la provincia durante los planes por el tiempo</p><svg id="t-years"></svg></div>
+  </div>
+</section>
+
 <section class="piece" id="mapa">
-  <div class="sec-k">El mapa</div>
-  <h2>Tomelloso y Puertollano, los que más suenan después de la capital</h2>
-  <p class="intro">Ciudad Real capital acumula <strong id="m-cap"></strong> avisos, y detrás vienen Tomelloso (<strong id="m-tom"></strong>) y Puertollano (<strong id="m-pue"></strong>). Los avisos se concentran en los municipios grandes y en el eje de la A-4. <span id="m-none"></span> Toca un municipio para ver sus avisos.</p>
+  <div class="sec-k">El mapa de 2026</div>
+  <h2 id="m-h"></h2>
+  <p class="intro"><span id="m-y"></span> En toda la serie, la capital acumula <strong id="m-cap"></strong> avisos, y detrás vienen Tomelloso (<strong id="m-tom"></strong>) y Puertollano (<strong id="m-pue"></strong>). <span id="m-none"></span> Cambia el año para ver la serie completa y toca un municipio para ver sus avisos.</p>
   <div class="ctrls" id="map-cats" role="group" aria-label="Tipo de aviso"></div>
   <div class="ctrls"><label for="map-year" class="sec-k" style="margin-right:4px">Año</label><select id="map-year"></select></div>
   <div class="grid2">
@@ -205,6 +241,20 @@ footer h2{font-size:22px}
       <ol class="rank" id="rank"></ol>
     </div>
   </div>
+</section>
+
+<section class="piece memoria" id="memoria">
+  <div class="sec-k">La memoria</div>
+  <h2>Ocho años de avisos del 112, de 2018 a 2026</h2>
+  <p class="intro">Desde noviembre de 2018, el servicio de Emergencias 1-1-2 ha publicado <b id="t-msgs"></b> avisos de relevancia. Estas son las cifras de toda la serie y lo que dicen de la provincia: el peso del trabajo, las horas de más riesgo, las carreteras, los fallecidos, la violencia, las estaciones y los temporales.</p>
+  <div class="tiles">
+    <div class="tile"><div class="n" id="t-inc"></div><div class="l">avisos de incidentes en Castilla-La Mancha</div></div>
+    <div class="tile"><div class="n" id="t-cr"></div><div class="l">en la provincia de Ciudad Real</div></div>
+    <div class="tile"><div class="n hot" id="t-dead"></div><div class="l">fallecidos comunicados en la provincia</div></div>
+    <div class="tile"><div class="n" id="t-plans"></div><div class="l">activaciones de planes de emergencia en la región</div></div>
+  </div>
+  
+  <nav class="toc" aria-label="Secciones de la memoria"><a href="#laborales">Laborales</a><a href="#reloj">El reloj</a><a href="#carreteras">Carreteras</a><a href="#fallecidos">Fallecidos</a><a href="#violencia">Violencia</a><a href="#calendario">Calendario</a><a href="#planes">Planes</a><a href="#rarezas">Rarezas</a></nav>
 </section>
 
 <section class="piece" id="laborales">
@@ -419,10 +469,10 @@ M.m.forEach(m=>{const p=el('path',{d:m.d,class:'m',fill:'var(--surface)'},mapSvg
 mapSvg.appendChild(el('path',{d:M.b,fill:'none',stroke:'var(--muted)','stroke-width':1.2}));
 const RAMP=['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)','var(--s6)'];
 $('ramp').innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join('');
-const mapState={g:0,year:0};
+const mapState={g:0,year:2026};
 const years=[...new Set(cr.map(i=>yr(i.d)))].sort();
 const ys=$('map-year');ys.innerHTML='<option value="0">Todos (2018-2026)</option>'+years.map(y=>`<option value="${y}">${y}${y===2018?' (desde nov.)':y===2026?' (hasta 5 dic.)':''}</option>`).join('');
-ys.onchange=()=>{mapState.year=+ys.value;drawMap()};
+ys.value='2026';ys.onchange=()=>{mapState.year=+ys.value;drawMap()};
 chips('map-cats',GROUPS.map(g=>g[0]),i=>{mapState.g=i;drawMap()},0);
 function binsFor(max){ // límites "redondos"
   const cands=[[1,2,3,5,8,12],[1,3,5,10,20,40],[1,5,10,20,40,80],[1,5,15,30,60,110]];
@@ -469,6 +519,75 @@ function vbars(svgId,rows,opt){ // rows: [{l,v,muted,tip}]
     const hit=el('rect',{x:pl+i*bw,y:pt,width:bw,height:H-pt,fill:'transparent'},g);if(r.tip)hov(hit,r.tip);
   });
 }
+
+const LAB_=ci('Laboral');
+// ---------- 2026 ----------
+const Y=2026,YS=String(Y);const LASTD=D.meta.last;const CUT=LASTD.slice(5);
+const MES26=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const cutTxt=`${+CUT.slice(3)} de ${MES26[+CUT.slice(0,2)-1]}`;
+document.querySelectorAll('.y-cut').forEach(e=>e.textContent=cutTxt);
+const ORDF=['','primera','segunda','tercera','cuarta','quinta','sexta','séptima','octava'];const ORD=['','primer','segundo','tercer','cuarto','quinto','sexto','séptimo','octavo'];
+const NUM=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez'];
+const y26=cr.filter(i=>yr(i.d)===Y);const dead26=y26.filter(i=>i.k>0);const nDead26=y26.reduce((s,i)=>s+i.k,0);
+const winYears=[];for(let y=2019;y<=Y;y++)winYears.push(y);
+const win=y=>cr.filter(i=>yr(i.d)===y&&i.d.slice(5)<=CUT);
+const wN=winYears.map(y=>({y,n:win(y).length,k:win(y).reduce((s,i)=>s+i.k,0)}));
+const rankOf=(arr,key)=>1+arr.filter(o=>o[key]>arr.find(o=>o.y===Y)[key]).length;
+const plans26=D.plans.filter(p=>yr(p.s)===Y);const tmp26=plans26.reduce((s,p)=>s+p.cr,0);
+const clmDead=y=>clm.filter(r=>yr(r[0])===y).reduce((s,r)=>s+r[4],0);
+const clmYears=winYears.map(y=>({y,k:clmDead(y)}));
+$('y-n').textContent=fmt(y26.length);$('y-n2').textContent=fmt(y26.length);
+$('y-dead').textContent=fmt(nDead26);$('y-dead2').textContent=fmt(nDead26);
+$('y-tmp').textContent=fmt(tmp26);$('y-clm').textContent=fmt(clmDead(Y));
+
+// mes a mes
+const mN=MES26.map((m,k)=>{const L=y26.filter(i=>+i.d.slice(5,7)===k+1);return{m,n:L.length,k:L.reduce((s,i)=>s+i.k,0),L}});
+const lastM=+LASTD.slice(5,7);
+const topM=mN.slice(0,lastM).reduce((a,b)=>b.n>a.n?b:a);
+const rN=rankOf(wN,'n');
+const avg=Math.round(wN.filter(o=>o.y<Y).reduce((s,o)=>s+o.n,0)/(winYears.length-1));
+$('a-h').textContent=rN===1?`${YS}, el año con más avisos de la serie en la provincia`:`${YS} se coloca como el ${ORD[rN]} año con más avisos en la provincia`;
+const cut26=y26.filter(i=>CATS[i.c]==='Corte de carretera'&&+i.d.slice(5,7)<=2).length;
+$('a-intro').innerHTML=`Entre el 1 de enero y el ${cutTxt}, el 112 difundió <strong>${fmt(y26.length)}</strong> avisos de relevancia en la provincia de Ciudad Real, por encima de los ${fmt(avg)} de media en el mismo periodo de los años anteriores. ${title(topM.m)} fue el mes más intenso, con ${fmt(topM.n)}: las borrascas de finales de enero y principios de febrero cortaron ${fmt(cut26)} carreteras en apenas dos semanas. El tráfico vuelve a ser la primera causa, y le siguen los accidentes de trabajo y los fuegos en viviendas.`;
+vbars('a-month',mN.map((o,k)=>({l:title(o.m).slice(0,3),v:o.n,hi:o===topM,muted:k+1>lastM||(k+1===lastM&&LASTD.slice(8)<'28'),tip:`<b>${title(o.m)} de ${YS}</b><br>${fmt(o.n)} avisos${o.k?` · ${o.k} ${o.k===1?'fallecido':'fallecidos'}`:''}${k+1===lastM&&LASTD.slice(8)<'28'?`<br>Datos hasta el ${cutTxt}`:''}`})),{labelAll:true});
+vbars('a-years',wN.map(o=>({l:String(o.y),v:o.n,hi:o.y===Y,muted:o.y!==Y,tip:`<b>${o.y}</b><br>${fmt(o.n)} avisos entre el 1 de enero y el ${cutTxt}`})),{labelAll:true});
+const cc={};y26.forEach(i=>{const n=CATS[i.c];cc[n]=cc[n]||{v:0,k:0};cc[n].v++;cc[n].k+=i.k});
+const cRows=Object.entries(cc).sort((a,b)=>b[1].v-a[1].v).slice(0,8).map(([l,o])=>({l,v:o.v,v2:o.k,tip:`<b>${l}</b><br>${fmt(o.v)} avisos en ${YS}${o.k?`<br><span style="color:var(--hot)">${o.k} ${o.k===1?'fallecido':'fallecidos'}</span>`:''}`}));
+hbars('a-cat',cRows,{lw:170});
+const mm={};y26.forEach(i=>{if(i.m)mm[i.m]=(mm[i.m]||0)+1});
+hbars('a-muni',Object.entries(mm).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,10).map(([l,v])=>({l,v,tip:`<b>${l}</b><br>${v} avisos en ${YS}`})),{lw:170});
+
+// víctimas
+const labDead26=y26.filter(i=>i.c===LAB_).reduce((s,i)=>s+i.k,0);
+const trDead26=y26.filter(i=>CATS[i.c]==='Tráfico').reduce((s,i)=>s+i.k,0);
+const labYears=winYears.map(y=>win(y).filter(i=>i.c===LAB_).reduce((s,i)=>s+i.k,0));
+const labMax=Math.max(...labYears);const labTied=winYears.filter((y,k)=>y!==Y&&labYears[k]===labMax);
+const rK=rankOf(wN,'k');
+$('v-h').textContent=`La carretera, el trabajo y un toro: las ${fmt(nDead26)} vidas perdidas en ${YS}`;
+$('v-intro').innerHTML=`Los avisos del 112 en la provincia recogen en ${YS} <strong>${fmt(nDead26)}</strong> personas fallecidas, el ${ORD[rK]} registro más alto de la serie en el mismo periodo. La carretera se llevó ${fmt(trDead26)} vidas. ${title(NUM[labDead26]||fmt(labDead26))} personas murieron trabajando${labDead26===labMax?(labTied.length?`, tantas como en ${labTied.join(' y ')}, el peor dato de la serie`:', el peor dato de la serie'):''}: caídas desde tejados y cubiertas, un atropello por un tractor, el arrollamiento de un operario en las vías del tren o la caída a un silo en una bodega. El año deja también el cadáver calcinado de Almadén, investigado como asesinato, y la primera muerte por un toro en la serie: un cazador embestido durante una montería en San Lorenzo de Calatrava.`;
+const vioLbl=i=>i.vio?'Muerte violenta':CATS[i.c];
+$('v-list').innerHTML=dead26.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(i=>`<li><div class="d"><b>${esc(i.m||'Provincia')}</b>${fd(i.d,true).replace(' de '+YS,'')}</div><div><div class="where">${esc(vioLbl(i))}${i.k>1?` · ${i.k} víctimas`:''}</div><p>${esc(i.x.replace(/^:\s*⏰.*?\)\s*/,''))}${i.vio&&i.nota?' '+esc(i.nota.replace(/\s*\(.*?\)\s*\.?$/,'.')):''}</p></div></li>`).join('');
+vbars('v-years',wN.map(o=>({l:String(o.y),v:o.k,hi:o.y===Y,muted:o.y!==Y,tip:`<b>${o.y}</b><br>${fmt(o.k)} fallecidos entre el 1 de enero y el ${cutTxt}`})),{labelAll:true,h:190});
+const vc={};dead26.forEach(i=>{const n=vioLbl(i);const g=['Tráfico','Laboral','Muerte violenta','Incendio en vivienda'].includes(n)?n:'Otros accidentes';vc[g]=(vc[g]||0)+i.k});
+hbars('v-cat',Object.entries(vc).sort((a,b)=>(a[0]==='Otros accidentes')-(b[0]==='Otros accidentes')||b[1]-a[1]).map(([l,v])=>({l:l==='Laboral'?'Accidente laboral':l,v,col:'var(--hot)',tip:`<b>${l}</b><br>${v} ${v===1?'fallecido':'fallecidos'}`})),{lw:150});
+
+// temporales
+const pY=winYears.map(y=>({y,v:D.plans.filter(p=>yr(p.s)===y).reduce((s,p)=>s+p.cr,0)}));
+const rT=1+pY.filter(o=>o.v>pY.find(o=>o.y===Y).v).length;
+const topEp=plans26.slice().sort((a,b)=>b.cr-a.cr);
+const fdS=d=>`${+d.slice(8)} ${MES26[+d.slice(5,7)-1].slice(0,3)}`;
+$('t-h').textContent=`El viento de enero dejó ${fmt(topEp[0].cr)} incidencias en la provincia en ${NUM[Math.round((new Date(topEp[0].e)-new Date(topEp[0].s))/864e5)+1]} días`;
+const pyMax=pY.reduce((a,b)=>b.v>a.v?b:a);
+$('t-intro').innerHTML=`La Junta activó en ${YS} los planes de emergencia por fenómenos meteorológicos o inundaciones en <strong>${plans26.length}</strong> ocasiones, ${plans26.filter(p=>p.scope.includes('Ciudad Real')).length} de ellas con la provincia de Ciudad Real dentro del aviso. Durante esos episodios se atendieron <strong>${fmt(tmp26)}</strong> incidencias en la provincia, la ${rT===1?'cifra más alta':`${ORDF[rT]} cifra más alta`} de la serie${rT>1?` tras ${pyMax.y}, el año de la dana de septiembre`:''}. Casi la mitad llegaron con el temporal de viento del 27 de enero, con árboles caídos, cubiertas levantadas y cortes de carretera. Le siguieron las lluvias de octubre (${fmt(topEp[1].cr)}) y las inundaciones de febrero (${fmt(topEp[2].cr)}), que activaron el plan especial de inundaciones.`;
+const epRows=plans26.filter(p=>p.cr>0).sort((a,b)=>a.s.localeCompare(b.s)).map(p=>({l:`${fdS(p.s)} · ${p.ph==='Lluvia, tormentas e inundaciones'?(p.plan==='PRICAM'?'Inundaciones':'Lluvia y tormentas'):p.ph}`,v:p.cr,hi:p===topEp[0],tip:`<b>${p.plan} · ${fd(p.s,true)}</b><br>${p.ph}${p.ph2?' y '+p.ph2.toLowerCase():''}<br>${fmt(p.cr)} incidencias en la provincia · ${fmt(p.tot)} en la región`}));
+hbars('t-eps',epRows,{lw:190});
+vbars('t-years',pY.map(o=>({l:String(o.y),v:o.v,hi:o.y===Y,muted:o.y!==Y,tip:`<b>${o.y}</b><br>${fmt(o.v)} incidencias en la provincia durante planes de emergencia`})),{labelAll:true});
+
+// mapa en 2026
+$('m-h').textContent=`Dónde sonó el 112 en ${YS}`;
+const mTop=Object.entries(mm).sort((a,b)=>b[1]-a[1]);
+const zero26=102-Object.keys(mm).length;
+$('m-y').innerHTML=`En ${YS}, ${mTop.filter(o=>o[1]===mTop[0][1]).map(o=>o[0]).join(' y ')} ${mTop.filter(o=>o[1]===mTop[0][1]).length>1?'encabezan':'encabeza'} la lista con ${mTop[0][1]} avisos cada uno, y ${fmt(zero26)} de los 102 municipios no tuvieron ninguno.`;
 
 // ---------- LABORALES ----------
 const LAB=ci('Laboral');
