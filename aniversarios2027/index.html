@@ -5,64 +5,58 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027, año de aniversarios</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --rojo:#1e3550; --rojo2:#46698f; --tinta:#1e3550; --gris:#5b6f86;
-    --papel:#f0f3f7; --linea:#dde4ec; --oro:#e3a52b;
-    --c-cultura:#e3a52b; --c-historia:#46698f; --c-fe:#a0743a; --c-politica:#2e8b57; --c-economia:#7a5c99; --c-deporte:#d2691e; --c-sociedad:#2f9a9a; --c-gente:#c2417a;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Source Sans 3',system-ui,sans-serif;background:var(--papel);color:var(--tinta);padding:18px 14px 24px}
-  .wrap{max-width:1100px;margin:0 auto}
-  header{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--tinta);padding-bottom:12px;margin-bottom:14px}
-  .big{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(56px,11vw,104px);line-height:.85;color:var(--tinta);letter-spacing:-2px}.big span{color:var(--oro)}
-  h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(20px,3.2vw,30px);line-height:1.1;max-width:520px}
-  .filtros{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
-  .filtros button{font:600 14px 'Source Sans 3';border:1.5px solid var(--tinta);background:transparent;color:var(--tinta);border-radius:999px;padding:6px 13px;cursor:pointer;transition:.2s}
-  .filtros button .pt{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
-  .filtros button.on{background:var(--tinta);color:#fff}
-  .anio{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-  @media(max-width:860px){.anio{grid-template-columns:repeat(3,1fr)}}
-  @media(max-width:600px){.anio{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:380px){.anio{grid-template-columns:1fr}}
-  .mes{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:10px 10px 12px;min-height:150px;position:relative;overflow:hidden}
-  .mes h2{font-family:'Fraunces',serif;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:1.5px;color:var(--gris);margin-bottom:8px;display:flex;justify-content:space-between}
-  .mes h2 span{color:var(--linea);font-size:28px;line-height:.8;letter-spacing:-1px}
-  .mes.vacio{opacity:.45}
-  .mes.todo{grid-column:1/-1;background:var(--tinta);border-color:var(--tinta)}
-  .mes.todo h2{color:#fff}.mes.todo h2 span{color:var(--oro)}
-  .todogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}
-  .mes.todo .ev{margin:0;background:rgba(255,255,255,.08);color:#fff}.mes.todo .ev.sel{background:rgba(255,255,255,.16)}.mes.todo .ev .dia{filter:brightness(1.7)}
-  .ev{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;border:0;background:var(--papel);border-radius:9px;padding:7px 8px;margin-bottom:6px;cursor:pointer;font:inherit;color:inherit;border-left:4px solid var(--c);transition:transform .15s, box-shadow .15s, opacity .25s}
-  .ev:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.08)}
-  .ev .dia{font-family:'Fraunces',serif;font-weight:800;font-size:20px;line-height:1;color:var(--c);min-width:30px;text-align:center}
-  .ev .dia small{display:block;font:700 9px 'Source Sans 3';letter-spacing:.5px;text-transform:uppercase;color:var(--gris);margin-top:2px}
-  .ev .t{font-weight:700;font-size:14px;line-height:1.15}
-  .ev .n{display:inline-block;font:800 11px 'Source Sans 3';color:#fff;background:var(--c);border-radius:4px;padding:1px 5px;margin-top:4px}
-  .ev.off{opacity:.15;pointer-events:none}
-  .ev.sel{background:#fff;box-shadow:0 0 0 2px var(--c)}
-  #ficha{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);width:min(560px,calc(100% - 24px));background:var(--tinta);color:#fff;border-radius:14px;padding:16px 18px 16px 18px;box-shadow:0 12px 36px rgba(0,0,0,.3);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:9}
-  #ficha{visibility:hidden}#ficha.show{transform:translate(-50%,0);visibility:visible}
-  #ficha .k{font:700 12px 'Source Sans 3';letter-spacing:1px;text-transform:uppercase;color:var(--oro)}
-  #ficha h3{font-family:'Fraunces',serif;font-weight:800;font-size:22px;line-height:1.1;margin:4px 0 6px}
-  #ficha p{font-size:15px;line-height:1.4;color:#E9E4DC}
-  #ficha .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;opacity:.7}
-  .cifra{position:absolute;right:-6px;bottom:-14px;font-family:'Fraunces',serif;font-weight:800;font-size:64px;color:var(--papel);z-index:0;pointer-events:none}
-  .mes>*{position:relative;z-index:1}
+:root{--tinta:#1e3550;--azul:#46698f;--gris:#5b6f86;--papel:#f0f3f7;--linea:#dde4ec;--oro:#e3a52b;
+--c-cultura:#e3a52b;--c-historia:#46698f;--c-fe:#a0743a;--c-politica:#2e8b57;--c-economia:#7a5c99;--c-deporte:#d2691e;--c-sociedad:#2f9a9a;--c-gente:#c2417a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Source Sans 3',system-ui,sans-serif;background:var(--papel);color:var(--tinta);padding:18px 14px 24px}
+.wrap{max-width:1000px;margin:0 auto}
+header{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.big{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(52px,10vw,92px);line-height:.85;letter-spacing:-2px}.big span{color:var(--oro)}
+h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(19px,3vw,27px);line-height:1.1;max-width:600px}
+.barra{display:flex;gap:10px;align-items:stretch;margin-bottom:14px}
+.meses{flex:1;display:grid;grid-template-columns:repeat(12,1fr);gap:4px;background:#fff;border:1px solid var(--linea);border-radius:14px;padding:5px}
+.meses button,.aparte{font:inherit;border:0;cursor:pointer;border-radius:10px;background:transparent;color:var(--tinta);padding:8px 0 7px;transition:background .2s,color .2s}
+.meses button b{display:block;font:800 15px 'Source Sans 3';text-transform:uppercase;letter-spacing:.5px}
+.meses button i{display:block;font:700 11px 'Source Sans 3';font-style:normal;color:var(--gris);margin-top:1px}
+.meses button:hover{background:var(--papel)}
+.meses button.on{background:var(--tinta);color:#fff}.meses button.on i{color:var(--oro)}
+.aparte{background:#fff;border:1.5px dashed var(--azul);padding:8px 14px;font-weight:700;font-size:14px;line-height:1.1;min-width:112px}
+.aparte i{display:block;font-style:normal;font-size:11px;color:var(--gris);margin-top:2px}
+.aparte.on{background:var(--oro);border:1.5px solid var(--oro);color:var(--tinta)}.aparte.on i{color:var(--tinta)}
+.panel{background:#fff;border:1px solid var(--linea);border-radius:18px;padding:20px 22px 22px;position:relative;overflow:hidden;min-height:420px}
+.ghost{position:absolute;right:-6px;top:-18px;font-family:'Fraunces',serif;font-weight:800;font-size:200px;line-height:1;color:var(--papel);pointer-events:none;letter-spacing:-8px}
+.cab{position:relative;display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.cab h2{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(30px,5vw,44px);line-height:1}
+.cab .cnt{font:700 14px 'Source Sans 3';color:var(--gris);margin-top:6px}
+.nav{margin-left:auto;display:flex;gap:6px}
+.nav button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--tinta);background:#fff;color:var(--tinta);font-size:20px;cursor:pointer;line-height:1}
+.nav button:hover{background:var(--tinta);color:#fff}
+.lista{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.lista.tres{grid-template-columns:repeat(3,1fr)}
+.card{display:flex;gap:12px;background:var(--papel);border-radius:12px;padding:12px 14px;border-left:5px solid var(--c);animation:in .35s both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dia{font-family:'Fraunces',serif;font-weight:800;font-size:30px;line-height:.95;color:var(--c);min-width:40px;text-align:center}
+.dia small{display:block;font:800 10px 'Source Sans 3';letter-spacing:.6px;text-transform:uppercase;color:var(--gris);margin-top:3px}
+.card h3{font-size:16px;font-weight:800;line-height:1.15}
+.card p{font-size:14px;line-height:1.35;color:#3c4f66;margin-top:4px}
+.n{display:inline-block;font:800 12px 'Source Sans 3';color:#fff;background:var(--c);border-radius:5px;padding:2px 7px;margin-top:7px}
+.tres .card{padding:10px 12px}.tres .card p{font-size:13px}
+@media(max-width:760px){.barra{flex-direction:column}.meses{grid-template-columns:repeat(6,1fr)}.lista,.lista.tres{grid-template-columns:1fr}.ghost{font-size:140px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="big">20<span>27</span></div>
-    <h1>Aniversarios y centenarios de la provincia</h1>
-  </header>
-  <div class="anio" id="anio"></div>
+ <header><div class="big">20<span>27</span></div><h1>Aniversarios y centenarios de la provincia</h1></header>
+ <div class="barra"><div class="meses" id="meses"></div><button class="aparte" id="aparte">Sin fecha fija<i></i></button></div>
+ <section class="panel"><div class="ghost" id="ghost"></div>
+  <div class="cab"><div><h2 id="tit"></h2><div class="cnt" id="cnt"></div></div>
+  <div class="nav"><button id="prev" aria-label="Mes anterior">‹</button><button id="next" aria-label="Mes siguiente">›</button></div></div>
+  <div class="lista" id="lista"></div>
+ </section>
 </div>
-<div id="ficha" role="dialog" aria-live="polite"><button class="x" aria-label="Cerrar">×</button><div class="k"></div><h3></h3><p></p></div>
 <script>
-const CAT={cultura:'Cultura',historia:'Historia',fe:'Religión',politica:'Política',economia:'Economía',deporte:'Deporte',sociedad:'Sociedad',gente:'Personajes'};
 const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const EV=[
  {"m": 4, "d": "13", "c": "economia", "n": "5", "t": "Planta de hidrógeno verde de Puertollano", "x": "El Rey inauguró el 13 de mayo de 2022 la planta de Iberdrola y Fertiberia, la mayor de hidrógeno verde para uso industrial de Europa."},
@@ -141,26 +135,25 @@ const EV=[
  {"m": 11, "d": "21", "c": "economia", "n": "20", "t": "Centro Nacional del Hidrógeno", "x": "Convenio de creación firmado para Puertollano en 2007."},
  {"m": 11, "d": "24", "c": "historia", "n": "100", "t": "Tomelloso, ciudad", "x": "Alfonso XIII firmó el título en Nochebuena de 1927."}
 ];
-const anio=document.getElementById('anio'), ficha=document.getElementById('ficha');
-[-1,...MESES.keys()].forEach(i=>{
-  const nom=i<0?'Todo el año':MESES[i];
-  const evs=EV.filter(e=>e.m===i).sort((a,b)=>(parseInt(a.d)||99)-(parseInt(b.d)||99));
-  const box=document.createElement('section'); box.className='mes'+(i<0?' todo':'')+(evs.length?'':' vacio');
-  box.innerHTML=`<h2>${nom}<span>${i<0?'∞':String(i+1).padStart(2,'0')}</span></h2>`;
-  let wrap=box; if(i<0){wrap=document.createElement('div');wrap.className='todogrid';box.appendChild(wrap);}
-  evs.forEach(e=>{
-    const b=document.createElement('button'); b.className='ev'; b.dataset.c=e.c;
-    b.style.setProperty('--c',`var(--c-${e.c})`);
-    const dia=e.d==='Año'?`<span style="font-size:20px">✦</span>`:/^\d+$/.test(e.d)?`${e.d}${e.dd?`<small>${e.dd}</small>`:''}`:`<span style="font-size:13px">${e.d}</span>`;
-    b.innerHTML=`<div class="dia">${dia}</div><div><div class="t">${e.t}</div>${e.n?`<span class="n">${e.n} años</span>`:''}</div>`;
-    b.onclick=()=>{document.querySelectorAll('.ev.sel').forEach(z=>z.classList.remove('sel'));b.classList.add('sel');
-      ficha.querySelector('.k').textContent=`${CAT[e.c]} · ${/^\d+$/.test(e.d)?e.d+(e.dd?' '+e.dd:'')+' de '+nom.toLowerCase():(e.d==='Año'?'Todo el año':nom)}`;
-      ficha.querySelector('h3').textContent=e.t; ficha.querySelector('p').textContent=e.x; ficha.classList.add('show');};
-    wrap.appendChild(b);
-  });
-  anio.appendChild(box);
-});
-ficha.querySelector('.x').onclick=()=>{ficha.classList.remove('show');document.querySelectorAll('.ev.sel').forEach(z=>z.classList.remove('sel'));};
+const byM=m=>EV.filter(e=>e.m===m).sort((a,b)=>(parseInt(a.d)||99)-(parseInt(b.d)||99));
+const mesesEl=document.getElementById('meses'),ap=document.getElementById('aparte');
+MESES.forEach((n,i)=>{const b=document.createElement('button');b.innerHTML=`<b>${n.slice(0,3)}</b><i>${byM(i).length}</i>`;b.title=n;b.onclick=()=>show(i);mesesEl.appendChild(b);});
+ap.querySelector('i').textContent=byM(-1).length+' efemérides';ap.onclick=()=>show(-1);
+let cur=0;
+function show(i){cur=i;
+ [...mesesEl.children].forEach((b,k)=>b.classList.toggle('on',k===i));ap.classList.toggle('on',i<0);
+ const evs=byM(i);
+ document.getElementById('tit').textContent=i<0?'Sin fecha fija':MESES[i];
+ document.getElementById('cnt').textContent=evs.length+(evs.length===1?' aniversario':' aniversarios')+(i<0?' a lo largo del año':'');
+ document.getElementById('ghost').textContent=i<0?'27':String(i+1).padStart(2,'0');
+ const L=document.getElementById('lista');L.className='lista'+(i<0?' tres':'');
+ L.innerHTML=evs.map((e,k)=>{const num=/^\d+$/.test(e.d);const dia=num?`${e.d}<small>${MESES[i].slice(0,3)}</small>`:(i<0?'✦':`<small>${MESES[i].slice(0,3)}</small>`);
+  return `<div class="card" style="--c:var(--c-${e.c});animation-delay:${k*35}ms"><div class="dia">${dia}</div><div><h3>${e.t}</h3><p>${e.x}</p>${e.n?`<span class="n">${e.n} años</span>`:''}</div></div>`}).join('');
+}
+document.getElementById('prev').onclick=()=>show(cur<=0?11:cur-1);
+document.getElementById('next').onclick=()=>show(cur<0||cur>=11?0:cur+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')document.getElementById('prev').click();if(e.key==='ArrowRight')document.getElementById('next').click();});
+show(0);
 </script>
 </body>
 </html>
