@@ -56,9 +56,8 @@
 <div class="wrap">
   <header>
     <div class="big">20<span>27</span></div>
-    <h1>Aniversarios, centenarios y grandes citas de la provincia</h1>
+    <h1>Aniversarios y centenarios de la provincia</h1>
   </header>
-  <div class="filtros" id="filtros"></div>
   <div class="anio" id="anio"></div>
 </div>
 <div id="ficha" role="dialog" aria-live="polite"><button class="x" aria-label="Cerrar">×</button><div class="k"></div><h3></h3><p></p></div>
@@ -162,11 +161,6 @@ const anio=document.getElementById('anio'), ficha=document.getElementById('ficha
   anio.appendChild(box);
 });
 ficha.querySelector('.x').onclick=()=>{ficha.classList.remove('show');document.querySelectorAll('.ev.sel').forEach(z=>z.classList.remove('sel'));};
-const fil=document.getElementById('filtros'); let activo=null;
-const mk=(k,txt)=>{const b=document.createElement('button');b.innerHTML=(k?`<span class="pt" style="background:var(--c-${k})"></span>`:'')+txt;if(!k)b.classList.add('on');
-  b.onclick=()=>{activo=k;fil.querySelectorAll('button').forEach(z=>z.classList.remove('on'));b.classList.add('on');
-  document.querySelectorAll('.ev').forEach(ev=>ev.classList.toggle('off',!!k&&ev.dataset.c!==k));};fil.appendChild(b);};
-mk(null,'Todo'); Object.entries(CAT).forEach(([k,v])=>mk(k,v));
 </script>
 </body>
 </html>
