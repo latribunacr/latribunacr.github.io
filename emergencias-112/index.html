@@ -204,7 +204,7 @@ footer h2{font-size:22px}
   <h2 id="v-h"></h2>
   <div class="scrolly">
     <div class="sg"><div class="stage">
-      <div class="layer" data-l="v-dots"><p class="chart-t">Una vida, un punto</p><p class="chart-s">Fallecidos en los avisos del 112 en la provincia en 2026</p><svg id="v-dots"></svg><div class="legend" id="v-dots-leg"></div></div>
+      <div class="layer" data-l="v-dots"><p class="chart-t">Fallecidos en 2026</p><p class="chart-s">Provincia de Ciudad Real, según el tipo de aviso</p><svg id="v-dots"></svg><div class="legend" id="v-dots-leg"></div></div>
       <div class="layer" data-l="v-years"><p class="chart-t">Frente a los años anteriores</p><p class="chart-s">Fallecidos en la provincia entre el 1 de enero y el <span class="y-cut"></span> de cada año</p><svg id="v-years"></svg></div>
     </div></div>
     <div class="steps">
@@ -599,7 +599,7 @@ const labMax=Math.max(...labYears);const labTied=winYears.filter((y,k)=>y!==Y&&l
 const rK=rankOf(wN,'k');
 $('v-h').textContent=`La carretera, el trabajo y un toro: las ${fmt(nDead26)} vidas perdidas en ${YS}`;
 const ordK=wN.filter(o=>o.y!==Y&&o.k>wN.find(o=>o.y===Y).k).map(o=>o.y);
-$('s-v0').innerHTML=`En ${YS}, los avisos del 112 en la provincia recogen <strong>${fmt(nDead26)}</strong> personas fallecidas. Cada punto es una de ellas.`;
+$('s-v0').innerHTML=`En ${YS}, los avisos del 112 en la provincia recogen <strong>${fmt(nDead26)}</strong> personas fallecidas.`;
 $('s-v1').innerHTML=`La carretera se llevó <strong>${fmt(trDead26)}</strong> vidas: salidas de vía, choques frontales, motoristas y atropellos, entre ellos el de un hombre arrollado por su propio coche en San Carlos del Valle el 9 de diciembre.`;
 $('s-v2').innerHTML=`<strong>${title(NUM[labDead26]||fmt(labDead26))}</strong> personas murieron trabajando: caídas desde tejados y cubiertas, un atropello por un tractor, el arrollamiento de un operario en las vías del tren en Socuéllamos y la caída a un silo en una bodega de Valdepeñas.`;
 $('s-v3').innerHTML=`El año deja también el cadáver calcinado de Almadén, en marzo, investigado como asesinato, y la primera muerte por un toro en los avisos del 112 en la provincia desde 2018: un cazador de 86 años embestido durante una montería en San Lorenzo de Calatrava, el 5 de diciembre.`;
