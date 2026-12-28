@@ -63,7 +63,7 @@
 </div>
 <div id="ficha" role="dialog" aria-live="polite"><button class="x" aria-label="Cerrar">×</button><div class="k"></div><h3></h3><p></p></div>
 <script>
-const CAT={cultura:'Cultura',historia:'Historia',fe:'Religión',politica:'Política',economia:'Economía',deporte:'Deporte',sociedad:'Sociedad',gente:'Cumpleaños'};
+const CAT={cultura:'Cultura',historia:'Historia',fe:'Religión',politica:'Política',economia:'Economía',deporte:'Deporte',sociedad:'Sociedad',gente:'Personajes'};
 const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const EV=[
  {"m": 4, "d": "13", "c": "economia", "n": "5", "t": "Planta de hidrógeno verde de Puertollano", "x": "El Rey inauguró el 13 de mayo de 2022 la planta de Iberdrola y Fertiberia, la mayor de hidrógeno verde para uso industrial de Europa."},
@@ -74,15 +74,6 @@ const EV=[
  {"m": 2, "d": "25", "c": "historia", "n": "90", "t": "Bombardeo de Alcázar de San Juan", "x": "La aviación sublevada atacó cuatro veces el nudo ferroviario la noche del 25 al 26 de marzo de 1937."},
  {"m": 3, "d": "Abr", "c": "historia", "n": "20", "t": "Los primeros Tigre llegan a Almagro", "x": "En abril de 2007 aterrizan en la base Coronel Sánchez Bilbao los tres primeros helicópteros de ataque EC 665 Tigre."},
  {"m": 9, "d": "Oct", "c": "cultura", "n": "400", "t": "Muerte de Bernardo de Balbuena", "x": "Cuatro siglos de la muerte del poeta de Valdepeñas, obispo de Puerto Rico."},
- {"m": 5, "d": "28", "c": "gente", "n": "30", "t": "Paula Sevilla cumple 30", "x": "La velocista de La Solana, olímpica en París 2024."},
- {"m": 1, "d": "20", "c": "gente", "n": "70", "t": "Juan Gómez-Cornejo cumple 70", "x": "Diseñador de iluminación escénica de Valdepeñas, Premio Nacional de Teatro en 2011."},
- {"m": 9, "d": "14", "c": "gente", "n": "40", "t": "Tomás Pina cumple 40", "x": "Exfutbolista de Primera de Villarta de San Juan: Mallorca, Villarreal, Alavés."},
- {"m": 5, "d": "12", "c": "gente", "n": "35", "t": "María José Pérez cumple 35", "x": "Atleta internacional de fondo y obstáculos de Carrión de Calatrava."},
- {"m": 2, "d": "27", "c": "gente", "n": "45", "t": "Francisco José Pacheco cumple 45", "x": "Exciclista profesional de Valdepeñas."},
- {"m": 0, "d": "27", "c": "gente", "n": "70", "t": "Carmen Orellana cumple 70", "x": "Primera mujer que consiguió plaza de guarda forestal en España."},
- {"m": 0, "d": "4", "c": "gente", "n": "75", "t": "Juan Andrés Naranjo cumple 75", "x": "Exdiputado europeo del PP, de Ciudad Real."},
- {"m": -1, "d": "Año", "c": "gente", "n": "60", "t": "José Luis Serrano cumple 60", "x": "Escritor y matemático de Ciudad Real."},
- {"m": -1, "d": "Año", "c": "gente", "n": "65", "t": "Carmen García de Merlo cumple 65", "x": "Abogada valdepeñera y expresidenta de COGAM."},
  {"m": 0, "d": "7", "c": "gente", "n": "280", "t": "Nacimiento de Salvador Jiménez Coronado", "x": "Astrónomo de Ciudad Real, primer director del Real Observatorio de Madrid."},
  {"m": -1, "d": "Año", "c": "gente", "n": "200", "t": "Nacimiento de Antonio Hurtado de Mendoza", "x": "Pintor de Valdepeñas, nacido en 1827."},
  {"m": 5, "d": "18", "c": "gente", "n": "150", "t": "Nacimiento de Bernardo Mulleras", "x": "El médico que da nombre a una de las calles más céntricas de Ciudad Real."},
@@ -90,8 +81,6 @@ const EV=[
  {"m": 1, "d": "4", "c": "gente", "n": "90", "t": "Nacimiento de Félix Grande", "x": "Poeta y flamencólogo nacido en Mérida y criado en Tomelloso."},
  {"m": -1, "d": "Año", "c": "gente", "n": "80", "t": "Nacimiento de José Luis Cabañas", "x": "Ilustrador y humorista gráfico de Tomelloso."},
  {"m": 6, "d": "17", "c": "gente", "n": "70", "t": "Nacimiento de Julián Infante", "x": "Guitarrista de Tequila y Los Rodríguez, vinculado a Fuente el Fresno."},
- {"m": 6, "d": "30", "c": "gente", "n": "50", "t": "Javier Botet cumple 50", "x": "El actor de Ciudad Real, rostro de criaturas del cine de terror como «Mamá» o «It», nació el 30 de julio de 1977."},
- {"m": 9, "d": "11", "c": "gente", "n": "70", "t": "Casimiro García-Abadillo cumple 70", "x": "El periodista nació en La Solana el 11 de octubre de 1957."},
  {"m": 4, "d": "17", "c": "gente", "n": "80", "t": "Vicente Paniagua habría cumplido 80", "x": "El alero de Alcázar de San Juan, leyenda del Real Madrid de baloncesto con 21 títulos, nació el 17 de mayo de 1947 y murió en marzo de 2026."},
  {"m": 10, "d": "15", "c": "gente", "n": "75", "t": "Ángel Castellanos habría cumplido 75", "x": "El futbolista de Miguelturra, internacional y campeón de la Recopa con el Valencia en 1980, nació el 15 de noviembre de 1952. Murió en 2024."},
  {"m": 6, "d": "28", "c": "historia", "n": "50", "t": "La explosión de la estación de Ciudad Real", "x": "En la madrugada del 28 de julio de 1977 una gran explosión e incendio en la estación de Renfe sembró el pánico en la ciudad."},
