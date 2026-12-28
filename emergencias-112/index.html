@@ -34,15 +34,15 @@ html.static .scrolly .step{margin:0 0 14px;opacity:1}
 </style>
 <title>El mapa del 112</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
 /* Layout: columna de lectura de 1080px, cada pieza es una sección autónoma con titular, entradilla de datos y gráfico */
 :root{
   --bg:#FFFFFF; --surface:#F1F5F8; --ink:#2F2F2F; --muted:#5D6973; --line:#D7E0E7;
-  --brand:#00719B; --brand-dk:#004688; --nav:#3B6A92; --hot:#C8366E; --on-brand:#FFFFFF;
+  --brand:#00719B; --brand-dk:#004688; --nav:#3B6A92; --hot:#2F2F2F; --on-brand:#FFFFFF;
   --s1:#E1EDF3; --s2:#B3D2E1; --s3:#7DB1CA; --s4:#3F8DB0; --s5:#00719B; --s6:#004688;
-  --ph1:#00719B; --ph2:#3E8A4F; --ph3:#7A5FB8; --ph4:#C26A0A; --ph5:#8A969F;
-  --display:'Oswald','Arial Narrow',Arial,sans-serif;
+  --ph1:#00719B; --ph2:#3E8A4F; --ph3:#7A5FB8; --ph4:#8A969F; --ph5:#8A969F;
+  --display:'Source Sans 3','Segoe UI',Roboto,Arial,sans-serif;
   --body:'Source Sans 3','Segoe UI',Roboto,Arial,sans-serif;
 }
 
@@ -242,7 +242,7 @@ footer h2{font-size:22px}
   <h2>En la región, Urda</h2>
   <div class="scrolly">
     <div class="sg"><div class="stage">
-      <div class="layer" data-l="u-line"><p class="chart-t">Cómo fue informando el 112</p><p class="chart-s">Fallecidos confirmados y personas hospitalizadas según cada parte, del 28 de octubre al 7 de noviembre</p><svg id="u-line" role="img" aria-label="Evolución de fallecidos y hospitalizados en Urda según el 112"></svg><div class="legend"><span style="display:inline-block;width:14px;height:3px;background:#C8366E"></span>Fallecidos confirmados <span style="display:inline-block;width:14px;height:3px;background:#00719B;margin-left:10px"></span>Hospitalizados</div></div>
+      <div class="layer" data-l="u-line"><p class="chart-t">Cómo fue informando el 112</p><p class="chart-s">Fallecidos confirmados y personas hospitalizadas según cada parte, del 28 de octubre al 7 de noviembre</p><svg id="u-line" role="img" aria-label="Evolución de fallecidos y hospitalizados en Urda según el 112"></svg><div class="legend"><span style="display:inline-block;width:14px;height:3px;background:#2F2F2F"></span>Fallecidos confirmados <span style="display:inline-block;width:14px;height:3px;background:#00719B;margin-left:10px"></span>Hospitalizados</div></div>
       <div class="layer" data-l="u-top"><p class="chart-t">Sin precedentes</p><p class="chart-s">Avisos del 112 con más fallecidos en Castilla-La Mancha desde 2018</p><svg id="u-top"></svg></div>
     </div></div>
     <div class="steps">
@@ -331,14 +331,14 @@ function chips(container,labels,onPick,init){const c=$(container);const bs=label
   [0,40,80,120].forEach(v=>{el('line',{x1:pl,x2:W-pr,y1:Y(v),y2:Y(v),stroke:'var(--line)'},svg);txt(svg,pl-8,Y(v)+4,String(v),{'text-anchor':'end'})});
   [['2026-10-28T09:00:00','28 oct.'],['2026-11-01T00:00:00','1 nov.'],['2026-11-04T00:00:00','4 nov.'],['2026-11-07T00:00:00','7 nov.']].forEach(([t,l])=>{const x=X(hrs(t));el('line',{x1:x,x2:x,y1:pt,y2:H-pb,stroke:'var(--line)','stroke-dasharray':'2 3'},svg);txt(svg,x+4,H-pb+20,l)});
   const step=(pts,col)=>{let d='';pts.forEach(([t,v],i)=>{const x=X(hrs(t)),y=Y(v);d+=i?`H${x}V${y}`:`M${x},${y}`});el('path',{d,fill:'none',stroke:col,'stroke-width':2.5},svg);
-    pts.forEach(([t,v],i)=>{if(i===pts.length-1&&col==='#C8366E')return;const c=el('circle',{cx:X(hrs(t)),cy:Y(v),r:5,fill:col,stroke:'#fff','stroke-width':2},svg);
-      const dt=new Date(t);hov(c,`<b>${v} ${col==='#C8366E'?'fallecidos':'hospitalizados'}</b>${dt.getDate()} de ${dt.getMonth()===9?'octubre':'noviembre'}, ${String(dt.getHours()).padStart(2,'0')}.${String(dt.getMinutes()).padStart(2,'0')} h`)})};
-  step(dead,'#C8366E');step(hosp,'#00719B');
+    pts.forEach(([t,v],i)=>{if(i===pts.length-1&&col==='#2F2F2F')return;const c=el('circle',{cx:X(hrs(t)),cy:Y(v),r:5,fill:col,stroke:'#fff','stroke-width':2},svg);
+      const dt=new Date(t);hov(c,`<b>${v} ${col==='#2F2F2F'?'fallecidos':'hospitalizados'}</b>${dt.getDate()} de ${dt.getMonth()===9?'octubre':'noviembre'}, ${String(dt.getHours()).padStart(2,'0')}.${String(dt.getMinutes()).padStart(2,'0')} h`)})};
+  step(dead,'#2F2F2F');step(hosp,'#00719B');
   txt(svg,X(hrs('2026-11-01T00:00:00')),Y(69)-10,'69',{class:'val'}).style.cssText='font-family:var(--display);font-size:20px;font-weight:600';
   txt(svg,X(hrs('2026-10-28T19:39:00'))-12,Y(107)+6,'107',{'text-anchor':'end',class:'val'}).style.cssText='font-family:var(--display);font-size:20px;font-weight:600';
   const top=D.clm.filter(r=>r[4]>=3).sort((a,b)=>b[4]-a[4]||b[0].localeCompare(a[0])).slice(0,6);
   const PVn=p=>title(PV[p]);
-  hbars('u-top',top.map(r=>({l:`${r[0].slice(0,4)} · ${PVn(r[3])} · ${CATS[r[2]].split(' ')[0]}`,v:r[4],col:r[4]>=60?'#C8366E':'#5A7387',tip:`<b>${r[4]} fallecidos</b>${fd(r[0],true)} · provincia de ${PVn(r[3])} · ${CATS[r[2]]}`})),{lw:200,rh:34});
+  hbars('u-top',top.map(r=>({l:`${r[0].slice(0,4)} · ${PVn(r[3])} · ${CATS[r[2]].split(' ')[0]}`,v:r[4],col:r[4]>=60?'#2F2F2F':'#5A7387',tip:`<b>${r[4]} fallecidos</b>${fd(r[0],true)} · provincia de ${PVn(r[3])} · ${CATS[r[2]]}`})),{lw:200,rh:34});
   const TL=[['28 oct., 08.54','Colisión por alcance de dos trenes en la estación de Urda.'],['28 oct., 09.15','Se activa el Plan Territorial de Emergencia (PLATECAM) en fase de emergencia, situación operativa 1, en la provincia de Toledo.'],['28 oct., 10.36','El 112 habilita teléfonos de información para las familias, junto a los de Renfe e Iryo.'],['28 oct., 11.41','El PLATECAM sube al nivel 2 para activar a la Unidad Militar de Emergencias.'],['28 oct., 12.34','Primer balance: 30 fallecidos y cerca de un centenar de heridos.'],['28 oct., 14.08','64 fallecidos, 24 del tren de Iryo y 40 del AVE, y 58 heridos.'],['28 oct., 16.29','68 fallecidos y 77 heridos.'],['28 oct., 19.39','107 personas hospitalizadas en centros de Castilla-La Mancha.'],['29 oct., 10.53','Tras la reunión del CECOPI, los fallecidos son 69 y quedan 50 hospitalizados.'],['30 oct., 10.41','La UME termina su labor y el PLATECAM baja al nivel 1. Quedan 39 hospitalizados.'],['30 oct., 12.50','Se desactiva la línea de información del 112; siguen abiertas las de las compañías ferroviarias.'],['3 nov., 10.08','Quedan 26 hospitalizados, 7 de ellos en la UCI: 15 en Toledo, 6 en Ciudad Real, 4 en Alcázar de San Juan y 1 en Albacete.'],['6 nov., 10.06','Quedan 15 hospitalizados: 9 en Toledo, 4 en Ciudad Real, 1 en Alcázar de San Juan y 1 en Albacete.'],['7 nov., 09.30','Se desactiva el PLATECAM en Toledo, diez días después del accidente.']];
   $('u-tl').innerHTML=TL.map(([d,x])=>`<li><div class="d"><b>${d.split(',')[0]}</b>${d.split(', ')[1]} h</div><div><p>${x}</p></div></li>`).join('');
 })();
@@ -469,7 +469,7 @@ vbars('v-years',wN.map(o=>({l:String(o.y),v:o.k,hi:o.y===Y,muted:o.y!==Y,tip:`<b
 const vc={};dead26.forEach(i=>{const n=vioLbl(i);const g=['Tráfico','Laboral','Muerte violenta','Incendio en vivienda'].includes(n)?n:'Otros accidentes';vc[g]=(vc[g]||0)+i.k});
 
 // puntos
-(function(){const G=[['Tráfico','#C8366E'],['Laboral','#E58A3C'],['Muerte violenta','#2F2F2F'],['Caza','#7A5C2E'],['Otros accidentes','#7FA3BD']];
+(function(){const G=[['Tráfico','#004688'],['Laboral','#4FA3C7'],['Muerte violenta','#2F2F2F'],['Caza','#8A969F'],['Otros accidentes','#C9D6DE']];
   const grp=i=>{const n=vioLbl(i);return n==='Tráfico'||n==='Laboral'||n==='Muerte violenta'||n==='Caza'?n:'Otros accidentes'};
   const P=[];G.forEach(([g])=>dead26.filter(i=>grp(i)===g).sort((a,b)=>a.d.localeCompare(b.d)).forEach(i=>{for(let k=0;k<i.k;k++)P.push({i,g})}));
   const svg=$('v-dots');const cols=10,cs=46,W=cols*cs+20,rows=Math.ceil(P.length/cols),H=rows*cs+20;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
