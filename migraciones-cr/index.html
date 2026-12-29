@@ -70,6 +70,7 @@ h2{font:800 20px/1.15 Sora;color:var(--noche);margin:26px 0 10px}
 .mu .sep{grid-column:1/-1;height:1px;background:var(--linea);margin:4px 0}
 @media (max-width:520px){.mu2{grid-template-columns:112px 1fr}.mu2 .sh{display:inline}.mu2 .lg{display:none}#s2{margin-left:0}.mu{grid-template-columns:86px repeat(3,1fr) 50px;gap:4px 5px}.mu .nm{font-size:12px}.mu .c .t{font-size:10px}.ext{grid-template-columns:96px 1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.solo{--gana:#004688;--pierde:#a85400}.solo .chips,.solo .seg,.solo #exth,.solo #extleg,.solo #ext{display:none!important}.solo .card{margin-bottom:8px}.solo .wrap{max-width:600px}
 </style>
 </head>
 <body>
@@ -104,6 +105,7 @@ const AGES=['0-15','16-24','25-34','35-44','45-64','65+'],AGEL=['<16','16-24','2
 const val=(d,g,dir)=>g.k.reduce((s,k)=>s+(d[dir+k]||0),0);
 const metric=(d,g,m)=>m==='net'?val(d,g,'in')-val(d,g,'out'):val(d,g,m);
 const params=new URLSearchParams(location.search);
+const SOLO=params.get('solo')==='1',KG=SOLO?'#004688':'#2a6db0',KP=SOLO?'#f28c28':'#d9622b';if(SOLO)document.documentElement.classList.add('solo');
 const app=document.getElementById('app'),tip=document.getElementById('tip');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function showTip(html,ev){tip.innerHTML=html;tip.style.opacity=1;const w=tip.offsetWidth,x=Math.min(Math.max(ev.pageX-w/2,6),document.documentElement.clientWidth-w-6);tip.style.left=x+'px';tip.style.top=(ev.pageY-tip.offsetHeight-14)+'px'}
@@ -162,7 +164,7 @@ function mapa(){
   // arcs: top by |v|
   const shown=rows.filter(r=>r.v!==0).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)).slice(0,18);
   const wS=d3.scaleSqrt().domain([0,maxAbs]).range([0.8,16]);
-  const arcs=shown.map(r=>{const toCR=M==='in'||(M==='net'&&r.v>0);const a=toCR?cen[r.id]:crc,b=toCR?crc:cen[r.id];const ap=arcPath(a,b,toCR?0.18:-0.18);return {...r,...ap,toCR,c:(M==='net'?(r.v>0?'#2a6db0':'#d9622b'):(M==='in'?'#2a6db0':'#d9622b')),w:wS(Math.abs(r.v))}});
+  const arcs=shown.map(r=>{const toCR=M==='in'||(M==='net'&&r.v>0);const a=toCR?cen[r.id]:crc,b=toCR?crc:cen[r.id];const ap=arcPath(a,b,toCR?0.18:-0.18);return {...r,...ap,toCR,c:(M==='net'?(r.v>0?KG:KP):(M==='in'?KG:KP)),w:wS(Math.abs(r.v))}});
   const sel1=gA.selectAll('path').data(arcs,d=>d.id);
   sel1.exit().remove();
   const ent=sel1.enter().append('path').attr('class','arc');
@@ -174,7 +176,7 @@ function mapa(){
   const kz=800/Math.max(300,document.getElementById('map').clientWidth);const lab6=arcs.slice(0,kz>1.6?5:6);gL.attr('font-size',null);
   gL.selectAll('text.lbl').data(lab6,d=>d.id).join('text').attr('class','lbl').attr('text-anchor','middle').style('font-size',(13*Math.min(kz,2))+'px').style('stroke-width',(4*Math.min(kz,2))+'px')
    .attr('x',d=>cen[d.id][0]).attr('y',d=>cen[d.id][1]+(d.id==='45'?20*Math.min(kz,2):-10))
-   .html(d=>`${d.p.name} <tspan class="v" fill="${d.c}">${M==='net'?sg(d.v):fmt(d.v)}</tspan>`);
+   .html(d=>`${d.p.name} <tspan class="v" fill="${SOLO?(d.c===KG?KG:"#a85400"):d.c}">${M==='net'?sg(d.v):fmt(d.v)}</tspan>`);
   {const placed=[];gL.selectAll('text.lbl').each(function(){let bb=this.getBBox();let dy=0,tries=0;const hit=()=>placed.some(q=>!(bb.x+bb.width<q.x||q.x+q.width<bb.x||bb.y+dy+bb.height<q.y||q.y+q.height<bb.y+dy));while(hit()&&tries<8){dy+=bb.height*0.9;tries++}if(dy){this.setAttribute('y',+this.getAttribute('y')+dy)}placed.push({x:bb.x,y:bb.y+dy,width:bb.width,height:bb.height})})}
   // particles
   particles=[];gD.selectAll('*').remove();
@@ -184,7 +186,7 @@ function mapa(){
   cancelAnimationFrame(raf);
   if(!reduce){const tick=()=>{for(const p of particles){p.t=(p.t+p.s)%1;const pt=p.node.getPointAtLength(p.t*p.L);p.el.setAttribute('cx',pt.x);p.el.setAttribute('cy',pt.y);p.el.setAttribute('r',p.r*Math.sin(Math.PI*p.t)+.4)}raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
   // legend
-  document.getElementById('leg').innerHTML=M==='net'?`<span><i style="background:#2a6db0"></i>La provincia gana</span><span><i style="background:#d9622b"></i>La provincia pierde</span>`:`<span><i style="background:${M==='in'?'#2a6db0':'#d9622b'}"></i>${M==='in'?'Llegan a la provincia':'Se van de la provincia'}</span>`;
+  document.getElementById('leg').innerHTML=M==='net'?`<span><i style="background:${KG}"></i>La provincia gana</span><span><i style="background:${KP}"></i>La provincia pierde</span>`:`<span><i style="background:${M==='in'?KG:KP}"></i>${M==='in'?'Llegan a la provincia':'Se van de la provincia'}</span>`;
   card();ext();
  }
  function card(){
@@ -193,7 +195,7 @@ function mapa(){
   const p=DATA.P[sel];const i=val(p,G,'in'),o=val(p,G,'out');
   const nets=AGES.map(a=>(p['in'+a]||0)-(p['out'+a]||0));const mx=d3.max(nets,Math.abs)||1;
   el.innerHTML=`<h3>${p.name}</h3><div class="row"><div><b>${fmt(i)}</b>llegan</div><div><b>${fmt(o)}</b>se van</div><div><b class="${cls(i-o)}">${sg(i-o)}</b>saldo</div></div>
-  <div class="ages">${nets.map((n,k)=>{const h=Math.abs(n)/mx*34;return `<div><i class="zero"></i><i class="bar" style="background:${n>=0?'#2a6db0':'#d9622b'};height:${h}px;${n>=0?`bottom:50%`:`top:50%`}"></i><em style="${n>=0?`bottom:calc(50% + ${h+2}px)`:`top:calc(50% + ${h+2}px)`}">${sg(n)}</em><span>${AGEL[k]}</span></div>`}).join('')}</div><div style="height:18px"></div>`;
+  <div class="ages">${nets.map((n,k)=>{const h=Math.abs(n)/mx*34;return `<div><i class="zero"></i><i class="bar" style="background:${n>=0?KG:KP};height:${h}px;${n>=0?`bottom:50%`:`top:50%`}"></i><em style="${n>=0?`bottom:calc(50% + ${h+2}px)`:`top:calc(50% + ${h+2}px)`}">${sg(n)}</em><span>${AGEL[k]}</span></div>`}).join('')}</div><div style="height:18px"></div>`;
  }
  function ext(){
   const rows=DATA.C.map(c=>({c,i:val(c,G,'in'),o:val(c,G,'out')})).map(r=>({...r,v:M==='net'?r.i-r.o:M==='in'?r.i:r.o}));
@@ -203,7 +205,7 @@ function mapa(){
   document.getElementById('exth').innerHTML=`Con el extranjero: <span class="${M==='net'?cls(ti-to):M==='in'?'pos':'neg'}">${M==='net'?sg(ti-to):fmt(M==='in'?ti:to)}</span>`;
   document.getElementById('extleg').innerHTML=document.getElementById('leg').innerHTML;
   const net=M==='net';
-  document.getElementById('ext').innerHTML=list.map(r=>{const w=Math.abs(r.v)/mx*(net?48:88);const pos=r.v>=0;const c=net?(pos?'#2a6db0':'#d9622b'):(M==='in'?'#2a6db0':'#d9622b');
+  document.getElementById('ext').innerHTML=list.map(r=>{const w=Math.abs(r.v)/mx*(net?48:88);const pos=r.v>=0;const c=net?(pos?KG:KP):(M==='in'?KG:KP);
    const left=net?(pos?50:50-w):0;const tl=net?(pos?`left:calc(${50+w}% + 4px)`:`right:calc(${50+w}% + 4px)`):`left:calc(${w}% + 4px)`;
    return `<div class="nm">${r.c.name}</div><div class="tr" data-c="${r.c.code}">${net?'<i class="mid" style="left:50%"></i>':''}<i class="b" style="left:${left}%;width:${w}%;background:${c}"></i><span class="v" style="${tl}">${net?sg(r.v):fmt(r.v)}</span></div>`}).join('');
   document.querySelectorAll('#ext .tr').forEach(el=>{const r=list.find(x=>x.c.code===el.dataset.c);el.onmousemove=ev=>showTip(`<b>${r.c.name}</b><br>Llegan ${fmt(r.i)} · Se van ${fmt(r.o)}<br>Saldo <b>${sg(r.i-r.o)}</b>`,ev);el.onmouseleave=hideTip});
@@ -220,7 +222,7 @@ function municipios(){
  <div class="chips" id="s0">${V.map((v,i)=>`<button class="chip" data-k="${v[0]}" aria-pressed="${i==0}">${v[1]}</button>`).join('')}</div>
  <div class="seg" id="s1"><button data-r="all" aria-pressed="true">2021-2025</button><button data-r="2025" aria-pressed="false">Solo 2025</button></div>
  <div class="seg" id="s2"><button data-p="abs" aria-pressed="true">Personas</button><button data-p="rel" aria-pressed="false">Por 1.000 vecinos</button></div>
- <div class="legend"><span><i style="background:#2a6db0"></i>Gana población</span><span><i style="background:#d9622b"></i>Pierde población</span></div>
+ <div class="legend"><span><i style="background:${KG}"></i>Gana población</span><span><i style="background:${KP}"></i>Pierde población</span></div>
  <div class="ext mu2" id="mu"></div>
  <p class="src">Fuente: INE, Estadística de Migraciones y Cambios de Residencia (microdatos 2021-2025). La Tribuna de Ciudad Real.</p>`;
  function draw(){
@@ -233,7 +235,7 @@ function municipios(){
   const mP=d3.max(list,r=>Math.max(0,r.v))||0,mN=d3.max(list,r=>Math.max(0,-r.v))||0;
   const z=mN>0?16+68*mN/(mN+mP):2;
   const scale=v=>v>=0?(mP?v/mP*(100-z-17):0):(mN?-v/mN*(z-16):0);
-  document.getElementById('mu').innerHTML=list.map((r,i)=>{const w=scale(r.v),pos=r.v>=0;const c=pos?'#2a6db0':'#d9622b';
+  document.getElementById('mu').innerHTML=list.map((r,i)=>{const w=scale(r.v),pos=r.v>=0;const c=pos?KG:KP;
    return `${r.id==='resto'?'<div style="grid-column:1/-1;height:1px;background:var(--linea);margin:4px 0"></div>':''}<div class="nm" title="${r.m.name}"><span class="lg">${r.m.name}</span><span class="sh">${SH[r.id]||r.m.name}</span></div><div class="tr" data-i="${r.id}"><i class="mid" style="left:${z}%"></i><i class="b" style="left:${pos?z:z-w}%;width:${w}%;background:${c}"></i><span class="v" style="${pos?`left:calc(${z+w}% + 4px)`:`right:calc(${100-z+w}% + 4px)`}">${f(r.v)}</span></div>`}).join('');
   document.querySelectorAll('#mu .tr').forEach(el=>{const r=list.find(x=>x.id===el.dataset.i);el.onmousemove=ev=>showTip(`<b>${r.m.name}</b><br>Con la provincia ${f(r.prov)}<br>Con el resto de España ${f(r.esp)}<br>Con el extranjero ${f(r.ext)}<br>Total <b>${f(r.tot)}</b>`,ev);el.onmouseleave=hideTip});
  }
