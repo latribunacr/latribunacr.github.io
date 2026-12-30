@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cuándo fue más caro el gasóleo</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Source Sans 3',sans-serif;color:#2F2F2F;background:#fff}.w{max-width:760px;margin:0 auto;padding:8px}
+h2{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:clamp(20px,4.4vw,27px);line-height:1.1;color:#004688;margin-bottom:10px}
+.k{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-bottom:10px}.k i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.g{display:grid;grid-template-columns:40px 1fr 44px;gap:3px 8px;align-items:center}.g b{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14px}.g u{text-decoration:none;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:16px;text-align:right}.g u.z{color:#6b7b88;font-weight:600}
+canvas{width:100%;height:18px;display:block;border-radius:3px;touch-action:pan-y;animation:a .7s both cubic-bezier(.2,.8,.2,1);transform-origin:left}@keyframes a{from{transform:scaleX(0)}}@media(prefers-reduced-motion:reduce){canvas{animation:none}}
+.m{display:flex;font-size:12px;color:#566676}.m span{flex:1;text-align:center}.h{font-size:12px;color:#566676;text-align:right}
+.t{position:fixed;pointer-events:none;background:#002e5c;color:#fff;padding:8px 11px;border-radius:8px;font-size:14px;line-height:1.4;opacity:0;z-index:9}.t b{font-family:'Chakra Petch',sans-serif;display:block}.r{font-size:12px;color:#6b7b88;margin-top:10px}</style></head><body><div class="w"><h2>Cuándo fue más caro el gasóleo que la gasolina</h2>
+<div class="k"><span><i style="background:#F28C28"></i>Gasóleo más caro</span><span><i style="background:#BFE0EF"></i>Gasolina igual o más cara</span></div><div class="g" id="o"></div>
+<div class="r">2026, hasta el 29 de diciembre · Fuente: Ministerio para la Transición Ecológica · La Tribuna de Ciudad Real</div></div><div class="t" id="t"></div>
+<script src="datos.js?v=1"></script><script>
+const o=document.getElementById('o'),t=document.getElementById('t'),T0=Date.UTC(2007,0,1),ME='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' '),es=v=>(v/1000).toFixed(2).replace('.',',')+' €';
+const mk=(k,p,x)=>{const e=document.createElement(k);if(x!=null)e.textContent=x;p.appendChild(e);return e};
+mk('span',o);const m=mk('div',o);m.className='m';'EFMAMJJASOND'.split('').forEach(x=>mk('span',m,x));mk('span',o,'días').className='h';
+for(let y=2026;y>=2007;y--){const a=(Date.UTC(y,0,1)-T0)/864e5,n=(Date.UTC(y+1,0,1)-T0)/864e5-a;mk('b',o,y);const c=mk('canvas',o);c.width=n*4;c.height=1;c.style.animationDelay=(2026-y)*45+'ms';const x=c.getContext('2d');let k=0;
+for(let i=0;i<n;i++){const g=G[a+i],d=D[a+i];if(d>g)k++;x.fillStyle=!g?'#fff':d>g?'#F28C28':'#BFE0EF';x.fillRect(i*4,0,4,1)}
+const u=mk('u',o,k);if(!k)u.className='z';c.setAttribute('role','img');c.setAttribute('aria-label',`${y}: ${k} días con el gasóleo más caro`);
+const f=e=>{const r=c.getBoundingClientRect(),i=a+Math.max(0,Math.min(n-1,Math.floor((e.clientX-r.left)/r.width*n)));if(!G[i]){t.style.opacity=0;return}const q=new Date(T0+i*864e5);t.innerHTML=`<b>${q.getUTCDate()} de ${ME[q.getUTCMonth()]} de ${y}</b>Gasóleo ${es(D[i])}<br>Gasolina ${es(G[i])}`;t.style.opacity=1;t.style.left=Math.max(4,Math.min(e.clientX+12,innerWidth-t.offsetWidth-6))+'px';t.style.top=(r.top-t.offsetHeight-8<0?r.bottom+8:r.top-t.offsetHeight-8)+'px'};
+c.addEventListener('pointermove',f);c.addEventListener('pointerdown',f);c.addEventListener('pointerleave',()=>t.style.opacity=0)}
+const P=()=>parent.postMessage({type:'tcr-height',h:document.documentElement.scrollHeight},'*');P();addEventListener('resize',P);document.fonts&&document.fonts.ready.then(P);
+</script></body></html>

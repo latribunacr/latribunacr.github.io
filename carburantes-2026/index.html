@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>El precio en el surtidor</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--m:#004688;--n:#F28C28;--c:#1793C7;--t:#2F2F2F}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Source Sans 3',sans-serif;color:var(--t);background:#fff}
+.w{max-width:760px;margin:0 auto;padding:4px}
+.s{background:linear-gradient(160deg,#00539f,#00356a);border-radius:18px;padding:16px 16px 18px;color:#fff}
+h2{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:clamp(20px,4.4vw,27px);line-height:1.1}
+.f{font-size:16px;color:#cfe6f5;margin:4px 0 12px;font-variant-numeric:tabular-nums}
+.p{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.l{background:#021c36;border-radius:12px;padding:10px 12px;box-shadow:inset 0 2px 8px rgba(0,0,0,.6);border-left:6px solid var(--c)}.l.d{border-color:var(--n)}
+.l span{font-size:14px;color:#cfe0ee;display:block}.l b{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:clamp(30px,8.4vw,50px);line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.l small{font-family:'Chakra Petch',sans-serif;font-size:15px;margin-left:5px;color:#cfe0ee}
+.l em{font-style:normal;font-size:14px;color:#cfe0ee;display:block}
+svg{display:block;width:100%;touch-action:pan-y;overflow:visible;user-select:none;-webkit-user-select:none}
+#a{margin-top:16px;cursor:crosshair}#b{margin-top:14px;cursor:grab}#b:focus:not(:focus-visible){outline:none}
+text{font-family:'Source Sans 3';font-size:13px;fill:#566676}.e{font-weight:700;font-size:14px;fill:#2F2F2F;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.r{font-size:12px;color:#6b7b88;margin-top:8px}</style></head><body><div class="w">
+<div class="s"><h2>El precio en el surtidor</h2><div class="f" id="f"></div><div class="p"><div class="l"><span>Gasolina 95</span><b id="g"></b><small>€/l</small><em id="g5"></em></div><div class="l d"><span>Gasóleo A</span><b id="d"></b><small>€/l</small><em id="d5"></em></div></div></div>
+<svg id="a" height="270" role="img" aria-label="Precio diario de la gasolina 95 y el gasóleo A en la provincia de Ciudad Real"></svg><svg id="b" height="78" role="slider" tabindex="0" aria-label="Periodo mostrado" aria-valuemin="2007" aria-valuemax="2026"></svg>
+<div class="r">Fuente: Ministerio para la Transición Ecológica. Media provincial · La Tribuna de Ciudad Real</div></div>
+<script src="datos.js?v=1"></script><script>
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',N=G.length,L=364,T0=Date.UTC(2007,0,1),dt=i=>new Date(T0+i*864e5),ix=(y,m)=>Math.round((Date.UTC(y,m,1)-T0)/864e5);
+const ME='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' '),MC='E F M A M J J A S O N D'.split(' ');
+const es=(v,k)=>(v/1000).toFixed(k).replace('.',',');
+function el(t,a,p,x){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;p.appendChild(e);return e}
+let s=Math.min(ix(2026,0),N-L),cur=N-1,W=700,X,Y,cr;
+function read(i){while(i>0&&!G[i])i--;cur=i;const q=dt(i);$('f').textContent=q.getUTCDate()+' de '+ME[q.getUTCMonth()]+' de '+q.getUTCFullYear();$('g').textContent=es(G[i],2);$('d').textContent=es(D[i],2);$('g5').textContent='50 litros: '+es(G[i]*50,0)+' €';$('d5').textContent='50 litros: '+es(D[i]*50,0)+' €';
+ if(X){cr.l.setAttribute('x1',X(i));cr.l.setAttribute('x2',X(i));cr.g.setAttribute('cx',X(i));cr.g.setAttribute('cy',Y(G[i]));cr.d.setAttribute('cx',X(i));cr.d.setAttribute('cy',Y(D[i]))}}
+const line=(A,x,y,a,b,st)=>{let p='',m=1;for(let i=a;i<=b;i+=st){if(!A[i])continue;p+=(m?'M':'L')+x(i).toFixed(1)+' '+y(A[i]).toFixed(1);m=0}return p};
+function main(){const v=$('a');v.innerHTML='';const H=270,l=36,r=8,t=14,b=24,e=Math.min(N-1,s+L);let lo=1e9,hi=0;for(let i=s;i<=e;i++)if(G[i]){lo=Math.min(lo,G[i],D[i]);hi=Math.max(hi,G[i],D[i])}
+ lo=Math.floor((lo-30)/100)*100;hi=Math.ceil((hi+30)/100)*100;X=i=>l+(i-s)/L*(W-l-r);Y=q=>H-b-(q-lo)/(hi-lo)*(H-t-b);
+ const st=hi-lo>600?200:100;for(let q=lo;q<=hi;q+=st){el('line',{x1:l,x2:W-r,y1:Y(q),y2:Y(q),stroke:'#e3eaf0'},v);el('text',{x:l-6,y:Y(q)+4,'text-anchor':'end'},v,es(q,1))}
+ for(let i=s;i<=e;i++){const q=dt(i);if(q.getUTCDate()==15)el('text',{x:X(i),y:H-6,'text-anchor':'middle'},v,W>520?ME[q.getUTCMonth()].slice(0,3):MC[q.getUTCMonth()])}
+ // relleno por tramos según qué carburante es más caro
+ let run=[],sg=0;const fl=()=>{if(run.length>1)el('path',{d:'M'+run.map(i=>X(i).toFixed(1)+' '+Y(G[i]).toFixed(1)).join('L')+'L'+run.slice().reverse().map(i=>X(i).toFixed(1)+' '+Y(D[i]).toFixed(1)).join('L')+'Z',fill:sg>0?'#F28C28':'#7CCBEA','fill-opacity':sg>0?.3:.38},v)};
+ for(let i=s;i<=e;i++){if(!G[i])continue;const k=D[i]>G[i]?1:-1;if(k!=sg&&run.length){run.push(i);fl();run=[i]}else run.push(i);sg=k}fl();
+ el('path',{d:line(G,X,Y,s,e,1),fill:'none',stroke:'#1793C7','stroke-width':2.4,'stroke-linejoin':'round'},v);el('path',{d:line(D,X,Y,s,e,1),fill:'none',stroke:'#F28C28','stroke-width':2.6,'stroke-linejoin':'round'},v);
+ let z=e;while(!G[z])z--;const up=D[z]>G[z];el('text',{x:X(z)-4,y:Y(D[z])+(up?-12:22),'text-anchor':'end',class:'e'},v,'Gasóleo A');el('text',{x:X(z)-4,y:Y(G[z])+(up?22:-12),'text-anchor':'end',class:'e'},v,'Gasolina 95');
+ cr={l:el('line',{y1:t,y2:H-b,stroke:'#2F2F2F','stroke-dasharray':'3 3'},v),g:el('circle',{r:6,fill:'#1793C7',stroke:'#fff','stroke-width':2},v),d:el('circle',{r:6,fill:'#F28C28',stroke:'#fff','stroke-width':2},v)};
+ read(Math.max(s,Math.min(e,cur)))}
+let win,bx;function mini(){const v=$('b');v.innerHTML='';bx=i=>2+i/(N-1)*(W-4);const y=q=>56-(q-800)/1400*50;
+ el('rect',{x:0,y:0,width:W,height:58,rx:8,fill:'#E8F4F9'},v);el('path',{d:line(G,bx,y,0,N-1,5),fill:'none',stroke:'#1793C7','stroke-width':1.3},v);el('path',{d:line(D,bx,y,0,N-1,5),fill:'none',stroke:'#F28C28','stroke-width':1.3},v);
+ for(let a=2007;a<=2026;a+=W>520?2:4)el('text',{x:a==2007?2:bx(ix(a,6)),y:75,'text-anchor':a==2007?'start':'middle'},v,a);
+ win=el('g',{},v);el('rect',{y:1,height:56,rx:6,width:bx(L)-bx(0),fill:'#004688','fill-opacity':.16,stroke:'#004688','stroke-width':2.5},win);const c=(bx(L)-bx(0))/2;for(const o of[-3,3])el('line',{x1:c+o,x2:c+o,y1:22,y2:36,stroke:'#004688','stroke-width':2,'stroke-linecap':'round'},win);pos()}
+function pos(){win.setAttribute('transform',`translate(${bx(s)-bx(0)+1} 0)`);$('b').setAttribute('aria-valuenow',dt(s+180).getUTCFullYear())}
+function move(n){n=Math.round(Math.max(0,Math.min(N-1-L,n)));const o=cur-s;s=n;cur=s+o;main();pos()}
+const px=(e,v)=>e.clientX-v.getBoundingClientRect().left;
+for(const k of['pointerdown','pointermove'])$('a').addEventListener(k,e=>{read(Math.max(s,Math.min(N-1,s+L,Math.round(s+(px(e,$('a'))-36)/(W-44)*L))))});
+let dr=null;const B=$('b');B.addEventListener('pointerdown',e=>{const i=(px(e,B)-2)/(W-4)*(N-1);if(i<s||i>s+L)move(i-L/2);dr=i-s;B.setPointerCapture(e.pointerId);B.style.cursor='grabbing'});
+B.addEventListener('pointermove',e=>{if(dr!=null)move((px(e,B)-2)/(W-4)*(N-1)-dr)});for(const k of['pointerup','pointercancel'])B.addEventListener(k,()=>{dr=null;B.style.cursor='grab'});
+B.addEventListener('keydown',e=>{const k={ArrowLeft:-30,ArrowRight:30}[e.key];if(k){move(s+k);e.preventDefault()}});
+function all(){W=document.querySelector('.w').clientWidth-8;for(const i of['a','b'])$(i).setAttribute('viewBox',`0 0 ${W} ${i=='a'?270:78}`);main();mini();parent.postMessage({type:'tcr-height',h:document.documentElement.scrollHeight},'*')}
+all();addEventListener('resize',all);document.fonts&&document.fonts.ready.then(all);
+</script></body></html>
