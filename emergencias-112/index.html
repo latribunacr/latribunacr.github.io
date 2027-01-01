@@ -256,8 +256,8 @@ footer h2{font-size:22px}
 <section class="piece" id="mapa">
   <div class="sec-k">El mapa de 2026</div>
   <h2 id="m-h"></h2>
-  <p class="intro"><span id="m-y"></span> En toda la serie, la capital acumula <strong id="m-cap"></strong> avisos, y detrás vienen Tomelloso (<strong id="m-tom"></strong>) y Puertollano (<strong id="m-pue"></strong>). <span id="m-none"></span> Cambia el año para ver la serie completa y toca un municipio para ver sus avisos.</p>
-  <div class="ctrls" id="map-cats" role="group" aria-label="Tipo de aviso"></div>
+  <p class="intro"><span id="m-y"></span> <span id="m-none"></span>Cambia el año para ver la serie completa y toca un municipio para ver sus avisos.<strong id="m-cap" hidden></strong><strong id="m-tom" hidden></strong><strong id="m-pue" hidden></strong></p>
+  <div class="ctrls" id="map-cats" role="group" aria-label="Tipo de aviso" hidden></div>
   <div class="ctrls"><label for="map-year" class="sec-k" style="margin-right:4px">Año</label><select id="map-year"></select></div>
   <div class="grid2">
     <div class="fig">
@@ -274,7 +274,7 @@ footer h2{font-size:22px}
 <section class="piece memoria" id="memoria">
   <div class="sec-k">La memoria</div>
   <h2>Nueve años de avisos del 112, de 2018 a 2026</h2>
-  <p class="intro">Estas son las cifras de toda la serie, de enero de 2018 a diciembre de 2026,<b id="t-msgs" hidden></b> y lo que dicen de la provincia: el peso del trabajo, las horas de más riesgo, las carreteras, los fallecidos, la violencia, las estaciones y los temporales.</p>
+  <p class="intro">Estas son las cifras de toda la serie, de enero de 2018 a diciembre de 2026,<b id="t-msgs" hidden></b> y lo que dicen de la provincia: el peso del trabajo, los fallecidos, la violencia y los temporales.</p>
   <div class="tiles">
     <div class="tile"><div class="n" id="t-inc"></div><div class="l">avisos de incidentes en Castilla-La Mancha</div></div>
     <div class="tile"><div class="n" id="t-cr"></div><div class="l">en la provincia de Ciudad Real</div></div>
@@ -282,7 +282,7 @@ footer h2{font-size:22px}
     <div class="tile"><div class="n" id="t-plans"></div><div class="l">activaciones de planes de emergencia en la región</div></div>
   </div>
   
-  <nav class="toc" aria-label="Secciones de la memoria"><a href="#laborales">Laborales</a><a href="#reloj">El reloj</a><a href="#carreteras">Carreteras</a><a href="#fallecidos">Fallecidos</a><a href="#violencia">Violencia</a><a href="#calendario">Calendario</a><a href="#planes">Planes</a><a href="#rarezas">Rarezas</a></nav>
+  
 </section>
 
 <section class="piece" id="laborales">
@@ -302,27 +302,9 @@ footer h2{font-size:22px}
   </div>
 </section>
 
-<section class="piece" id="reloj">
-  <div class="sec-k">El reloj de las emergencias</div>
-  <h2>Mediodía y media tarde, las horas con más emergencias</h2>
-  <p class="intro">Según la hora que da el 112 para cada incidente, la provincia vive sus horas más intensas entre las once de la mañana y las dos de la tarde, con el pico de doce a una, y vuelve a subir de cinco a seis de la tarde. La madrugada, entre las dos y las cinco, es la franja más tranquila. Cambia el tipo para ver cómo se mueve el reloj.</p>
-  <div class="ctrls" id="clock-cats" role="group" aria-label="Tipo de aviso"></div>
-  <div class="grid2">
-    <div class="fig"><svg id="clock" role="img" aria-label="Avisos por hora del día"></svg></div>
-    <div class="fig"><p class="chart-t">Día de la semana</p><p class="chart-s" id="wk-s">Avisos en Ciudad Real según el día</p><svg id="week"></svg><p class="note" id="clock-note"></p></div>
-  </div>
-</section>
 
-<section class="piece" id="carreteras">
-  <div class="sec-k">Las carreteras</div>
-  <h2>La A-4 aparece en más avisos que cualquier otra vía</h2>
-  <p class="intro">De los avisos de tráfico y cortes de carretera en la provincia que citan la vía, la autovía de Andalucía gana con diferencia. La A-43 y la N-430 completan el podio, empatadas. La barra gris oscuro marca los fallecidos que comunicó el 112.</p>
-  <div class="grid2">
-    <div class="fig"><p class="chart-t">Carreteras con más avisos en la provincia</p><p class="chart-s">Avisos de tráfico y cortes que mencionan la vía, 2018-2026</p><svg id="roads"></svg>
-      <div class="legend"><span style="display:inline-block;width:14px;height:10px;background:var(--brand);border-radius:2px"></span>Avisos <span style="display:inline-block;width:14px;height:10px;background:var(--hot);border-radius:2px;margin-left:10px"></span>Fallecidos</div></div>
-    <div class="fig"><p class="chart-t">Cómo son los avisos de tráfico</p><p class="chart-s">Lo que describen los avisos de tráfico en la provincia</p><svg id="tr-kind"></svg><p class="note" id="road-note"></p></div>
-  </div>
-</section>
+
+
 
 <section class="piece" id="fallecidos">
   <div class="sec-k">Los fallecidos</div>
@@ -368,14 +350,7 @@ footer h2{font-size:22px}
   </div>
 </section>
 
-<section class="piece" id="calendario">
-  <div class="sec-k">El calendario</div>
-  <h2>Cada estación tiene sus emergencias</h2>
-  <p class="intro">En Castilla-La Mancha, los incendios de viviendas alcanzan su máximo en diciembre, igual que las intoxicaciones por gas. Los avisos en el agua se concentran en julio y agosto, los taurinos en las fiestas de agosto y septiembre, y los de caza llegan con las monterías de otoño e invierno. Los planes de emergencia por el tiempo se activan sobre todo en junio y agosto, los meses de las tormentas. Cada fila se colorea respecto a su propio mes más intenso.</p>
-  <div class="ctrls" id="cal-scope" role="group" aria-label="Ámbito"></div>
-  <div class="scroll-x"><svg id="cal" role="img" aria-label="Calendario de avisos por tipo y mes"></svg></div>
-  <div class="callout" id="pool"></div>
-</section>
+
 
 <section class="piece" id="planes">
   <div class="sec-k">Los planes de emergencia</div>
@@ -398,12 +373,7 @@ footer h2{font-size:22px}
   <p class="note">Las incidencias son las que el 112 va contando en sus partes de seguimiento durante cada episodio, por tramos horarios. Cuando dos partes cubren las mismas horas se cuenta solo uno. No incluyen las incidencias de días sin plan activo.</p>
 </section>
 
-<section class="piece" id="rarezas">
-  <div class="sec-k">Las rarezas</div>
-  <h2>Un globo entre encinas, un rebaño en la carretera y dos terremotos</h2>
-  <p class="intro">Entre miles de colisiones y caídas, el 112 deja también avisos que nadie esperaría. Una selección de los más insólitos en la provincia, con el texto tal como lo envió el servicio de emergencias.</p>
-  <div class="cards" id="cards"></div>
-</section>
+
 
 <section class="piece" id="buscador">
   <div class="sec-k">Tu pueblo</div>
@@ -499,7 +469,7 @@ const RAMP=['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)','var(--s
 $('ramp').innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join('');
 const mapState={g:0,year:2026};
 const years=[...new Set(cr.map(i=>yr(i.d)))].sort();
-const ys=$('map-year');ys.innerHTML='<option value="0">Todos (2018-2026)</option>'+years.map(y=>`<option value="${y}">${y}${y===2026?' (hasta 27 dic.)':''}</option>`).join('');
+const ys=$('map-year');ys.innerHTML='<option value="0">Todos (2018-2026)</option>'+years.map(y=>`<option value="${y}">${y}${y===2026?'':''}</option>`).join('');
 ys.value='2026';ys.onchange=()=>{mapState.year=+ys.value;drawMap()};
 chips('map-cats',GROUPS.map(g=>g[0]),i=>{mapState.g=i;drawMap()},0);
 function binsFor(max){ // límites "redondos"
@@ -672,44 +642,6 @@ const lm=Array(12).fill(0);lab.forEach(i=>lm[+i.d.slice(5,7)-1]++);
 const top2=[...lm].sort((a,b)=>b-a).slice(0,2);
 vbars('l-month',lm.map((v,i)=>({l:MES[i],v,hi:top2.includes(v),tip:`<b>${MES[i]}</b>${v} avisos laborales, 2018-2026`})));
 
-// ---------- RELOJ ----------
-const clockState={g:0};
-chips('clock-cats',GROUPS.map(g=>g[0]),i=>{clockState.g=i;drawClock()},0);
-function drawClock(){
-  const f=GROUPS[clockState.g][1];const L=cr.filter(i=>f(i.c));const H=Array(24).fill(0);L.forEach(i=>{if(i.h!=null&&i.h>=0)H[i.h]++});
-  const svg=$('clock');svg.innerHTML='';const S=440,cx=S/2,cy=S/2,r0=58,r1=180;svg.setAttribute('viewBox',`-20 -6 ${S+40} ${S+12}`);
-  const max=Math.max(...H);
-  [.5,1].forEach(t=>el('circle',{cx,cy,r:r0+(r1-r0)*t,fill:'none',stroke:'var(--line)','stroke-dasharray':'2 3'},svg));
-  const tot=H.reduce((a,b)=>a+b,0);const peak=H.indexOf(max);
-  H.forEach((v,h)=>{const a0=(h/24)*2*Math.PI-Math.PI/2+0.02,a1=((h+1)/24)*2*Math.PI-Math.PI/2-0.02;const r=r0+(r1-r0)*(v/max);
-    const p=`M${cx+r0*Math.cos(a0)},${cy+r0*Math.sin(a0)} L${cx+r*Math.cos(a0)},${cy+r*Math.sin(a0)} A${r},${r} 0 0 1 ${cx+r*Math.cos(a1)},${cy+r*Math.sin(a1)} L${cx+r0*Math.cos(a1)},${cy+r0*Math.sin(a1)} A${r0},${r0} 0 0 0 ${cx+r0*Math.cos(a0)},${cy+r0*Math.sin(a0)}Z`;
-    const pa=el('path',{d:p,fill:(h>=7&&h<21)?'var(--brand)':'var(--s3)'},svg);
-    hov(pa,`<b>De ${h} a ${h+1} h</b>${v} avisos · ${(100*v/tot).toFixed(1).replace('.',',')}%`);
-    if(h%3===0){const am=(h/24)*2*Math.PI-Math.PI/2;txt(svg,cx+(r1+18)*Math.cos(am),cy+(r1+18)*Math.sin(am)+4,`${h} h`,{'text-anchor':'middle',class:'lbl'})}
-  });
-  txt(svg,cx,cy-4,fmt(tot),{'text-anchor':'middle',class:'val'}).style.cssText='font-family:var(--display);font-size:26px;font-weight:600';
-  txt(svg,cx,cy+16,'avisos con hora',{'text-anchor':'middle'});
-  // semana
-  const W=Array(7).fill(0);L.forEach(i=>{W[(new Date(i.d+'T12:00').getDay()+6)%7]++});
-  const DN=['lun','mar','mié','jue','vie','sáb','dom'];const wmax=Math.max(...W);
-  vbars('week',W.map((v,i)=>({l:DN[i],v,hi:v===wmax,tip:`<b>${['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'][i]}</b>${v} avisos`})),{h:190});
-  const night=H.slice(0,6).reduce((a,b)=>a+b,0);
-  $('clock-note').textContent=`Hora punta: de ${peak} a ${peak+1} h, con ${max} avisos. Entre medianoche y las seis de la mañana se concentra el ${Math.round(100*night/tot)}% de los avisos. En azul claro, las horas nocturnas.`;
-}
-drawClock();
-
-// ---------- CARRETERAS ----------
-const TR=[ci('Tráfico'),ci('Corte de carretera')];
-const tr=cr.filter(i=>TR.includes(i.c));
-const rd={};tr.forEach(i=>i.r.forEach(r=>{rd[r]=rd[r]||{v:0,k:0};rd[r].v++;rd[r].k+=i.k}));
-const rRows=Object.entries(rd).sort((a,b)=>b[1].v-a[1].v||b[1].k-a[1].k).slice(0,12).map(([l,o])=>({l,v:o.v,v2:o.k,tip:`<b>${l}</b>${o.v} avisos · ${o.k} fallecido${o.k===1?'':'s'}`}));
-hbars('roads',rRows,{lw:80,rh:32});
-const withRoad=tr.filter(i=>i.r.length).length;
-const KIND=[['Salida de vía o vuelco',/salida de v[ií]a|vuelc|vuelco/i],['Colisión',/colisi|choque|chocan|alcance/i],['Atropello',/atropell|arrollad/i],['Moto o bicicleta',/motoc|motorist|moto\b|ciclist|bicicleta/i],['Camión implicado',/cami[oó]n|tr[aá]iler|góndola/i],['Con atrapados',/atrapad|excarcel/i]];
-const trf=cr.filter(i=>i.c===ci('Tráfico'));
-hbars('tr-kind',KIND.map(([l,re])=>{const L=trf.filter(i=>re.test(i.x));const k=L.reduce((s,i)=>s+i.k,0);return{l,v:L.length,v2:k,tip:`<b>${l}</b>${L.length} avisos de ${trf.length} · ${k} fallecidos`}}).sort((a,b)=>b.v-a.v),{lw:150,rh:32});
-$('road-note').textContent=`Solo ${withRoad} de los ${tr.length} avisos de tráfico y cortes en la provincia (${Math.round(100*withRoad/tr.length)}%) dicen en qué vía ocurrió, así que el ranking de carreteras es orientativo. Un mismo aviso puede entrar en varias categorías del gráfico de tipos.`;
-
 // ---------- FALLECIDOS ----------
 (function(){
   const dead=cr.filter(i=>i.k>0);const N=dead.reduce((a,i)=>a+i.k,0);
@@ -770,28 +702,6 @@ $('road-note').textContent=`Solo ${withRoad} de los ${tr.length} avisos de tráf
   hbars('vi-prov',pv.map(o=>({l:o.l,v:o.v,col:o.l==='Ciudad Real'?'var(--hot)':'var(--s3)',tip:`<b>${o.l}</b>${o.v} muertes en ${o.n} avisos por violencia`})),{lw:110});
 })();
 
-// ---------- CALENDARIO ----------
-const CALROWS=[['Incendios en viviendas',c=>c===ci('Incendio en vivienda')],['Gas e intoxicaciones',c=>c===ci('Gas e intoxicaciones')],['Tráfico',c=>c===ci('Tráfico')],['Laborales',c=>c===LAB],['Seguridad ciudadana',c=>c===ci('Seguridad ciudadana')],['Incendios industriales',c=>c===ci('Incendio industrial')],['Acuáticos y piscinas',c=>c===ci('Acuático')],['Deportivos y montaña',c=>c===ci('Deportivo')||c===ci('Rescate')],['Taurinos',c=>c===ci('Taurino')],['Caza',c=>c===ci('Caza')]];
-const calState={s:1};
-chips('cal-scope',['Ciudad Real','Castilla-La Mancha'],i=>{calState.s=i;drawCal()},1);
-function drawCal(){
-  const rows=calState.s===0?cr.map(i=>[i.d,i.c]):clm.map(r=>[r[0],r[2]]);
-  const PL=(calState.s===0?D.plans.filter(o=>o.scope.includes('Ciudad Real')):D.plans).map(o=>[o.s,-9]);
-  const ROWS=CALROWS.concat([['Planes por el tiempo',c=>c===-9]]);const allRows=rows.concat(PL);
-  const svg=$('cal');svg.innerHTML='';const lw=200,cw=58,ch=30,top=26,W=lw+cw*12,Hh=top+ROWS.length*ch+10;svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);svg.style.minWidth='640px';
-  MES.forEach((m,j)=>txt(svg,lw+j*cw+cw/2,16,m,{'text-anchor':'middle',class:'lbl'}));
-  ROWS.forEach(([name,f],r)=>{const v=Array(12).fill(0);allRows.forEach(([d,c])=>{if(f(c))v[+d.slice(5,7)-1]++});const yo=r===ROWS.length-1?6:0;const mx=Math.max(1,...v);const tot=v.reduce((a,b)=>a+b,0);
-    txt(svg,lw-10,top+r*ch+ch/2+4+yo,name,{'text-anchor':'end',class:'lbl'}).style.fontSize='13px';
-    txt(svg,lw-10,top+r*ch+ch/2+4,'',{});
-    v.forEach((x,j)=>{const k=x?Math.min(5,Math.floor(x/mx*5.999)):-1;const c=el('rect',{x:lw+j*cw+1,y:top+r*ch+1+yo,width:cw-2,height:ch-2,rx:3,fill:k<0?'var(--surface)':RAMP[k]},svg);
-      hov(c,`<b>${name} · ${MES[j]}</b>${x} ${f(-9)?'activacion'+(x===1?'':'es'):'aviso'+(x===1?'':'s')} · ${tot?Math.round(100*x/tot):0}% del año`)});
-  });
-}
-drawCal();
-const pool=cr.filter(i=>/piscina|alberca/i.test(i.x));const poolY={};pool.forEach(i=>{poolY[yr(i.d)]=(poolY[yr(i.d)]||0)+1});
-const poolMax=Object.entries(poolY).sort((a,b)=>b[1]-a[1])[0];
-$('pool').innerHTML=`<b>El verano de las piscinas.</b> En la provincia, ${pool.length} avisos del 112 hablan de piscinas o albercas, y dejan ${pool.reduce((s,i)=>s+i.k,0)} fallecidos. ${poolMax[0]} fue el peor año, con ${poolMax[1]} avisos.`;
-
 // ---------- PLANES ----------
 const PLN=D.plans, PHS=['Lluvia, tormentas e inundaciones','Viento','Nieve y hielo','Calor','Sin especificar'];
 const PHC={'Lluvia, tormentas e inundaciones':'var(--ph1)','Viento':'var(--ph2)','Nieve y hielo':'var(--ph3)','Calor':'var(--ph4)','Sin especificar':'var(--ph5)'};
@@ -831,12 +741,6 @@ function drawPlRank(){const key=plState.s===1?'cr':'tot';const L=PLN.slice().sor
 drawPlRank();
 $('pl-special').innerHTML=D.special.slice().reverse().map(o=>`<li class="${o.scope.includes('Ciudad Real')?'crl':''}"><div class="d"><b>${o.plan}</b>${fdl(o.s)}</div><div><div class="where">${o.where}</div><h3>${o.t}</h3><p>${o.x}</p></div></li>`).join('');
 
-// ---------- RAREZAS ----------
-const RARE=[['2020-06-03','Valdepeñas','El tejado de la Asunción, a la calle','Patrimonio'],['2024-09-17','Almodóvar del Campo','Un globo atrapado entre dos encinas','Aéreo'],['2020-06-02','Membrilla','Un guardia civil contra un rebaño','Tráfico'],['2021-09-18','Torre de Juan Abad','Al pastor le golpeó una oveja','Laboral'],['2020-08-10','Puertollano','Un rayo sobre el complejo petroquímico','Incendio'],['2023-07-26','Valdepeñas','La tierra tiembla en Valdepeñas','Sismo'],['2026-03-18','Ciudad Real','Un terremoto en Alborán que se sintió aquí','Sismo'],['2018-11-27','Malagón','Cuatro horas en el fondo de un pozo','Rescate'],['2021-12-15','Argamasilla de Alba','Un pozo de 30 metros','Rescate'],['2024-01-29','Malagón','Un 4x4 atrapado en el río Bañuelos','Rescate','4X4'],['2026-02-05','Malagón','Un coche arrastrado por el arroyo','Rescate'],['2019-04-28','Ciudad Real','Caída en paramotor','Deportivo']];
-$('cards').innerHTML=RARE.map(([d,m,h,t,kw])=>{const it=cr.find(i=>i.d===d&&i.m===m&&(!kw||i.x.includes(kw)));if(!it)return'';return`<article class="card"><div class="tag">${t}</div><h3>${h}</h3><p>${it.x.replace(/^:\s*⏰.*?\)\s*/,'')}</p><div class="when">${m} · ${fd(d,true)}</div></article>`}).join('');
-
-
-
 // ---------- SCROLLIFY MEMORIA ----------
 (function(){
   const split=h=>h.split(/(?<=[.:])\s+(?=[A-ZÁÉÍÓÚ¿0-9<])/);
@@ -849,12 +753,13 @@ $('cards').innerHTML=RARE.map(([d,m,h,t,kw])=>{const it=cr.find(i=>i.d===d&&i.m=
     sc.appendChild(sg);sc.appendChild(steps);
     const anchor=intro||sec.querySelector('h2');anchor.after(sc);
     if(intro)intro.remove();const fx=sec.querySelector(':scope>.facts');if(fx)fx.remove();
+    [...sec.children].forEach(ch=>{if(!ch.matches('.sec-k,h2,.scrolly'))ch.remove()});
   }
   const fact=(id,k)=>{const f=$(id).querySelectorAll(':scope>.facts .fact')[k];return f?f.querySelector('.n').textContent:''};
   scrollify('laborales',[{l:'l-prov',s:[0]},{l:'l-sub',s:[1]},{l:'l-year',html:`El 112 ha difundido <strong>${fact('laborales',0)}</strong> avisos por accidentes de trabajo en la provincia desde 2018, y en ellos murieron <strong>${fact('laborales',1)}</strong> trabajadores.`}]);
   scrollify('fallecidos',[{l:'fa-year',s:[0]},{l:'fa-year',s:[2]},{l:'fa-cat',s:[1]}]);
   scrollify('violencia',[{l:'vi-year',s:[0]},{l:'vi-muni',s:[2]},{l:'vi-arm',s:[3]},{l:'vi-year',s:[1,4]}]);
-  scrollify('planes',[{l:'pl-strip',s:[0]},{l:'pl-strip',s:[1]},{l:'pl-scope',s:[2]}]);
+  (()=>{const c=$('pl-scope');if(c)c.style.display='none'})();scrollify('planes',[{l:'pl-strip',s:[0]},{l:'pl-strip',s:[1]},{l:'pl-scope',s:[2]}]);
 })();
 
 // ---------- SCROLLY ----------
