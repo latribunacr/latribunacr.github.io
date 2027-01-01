@@ -274,7 +274,7 @@ footer h2{font-size:22px}
 <section class="piece memoria" id="memoria">
   <div class="sec-k">La memoria</div>
   <h2>Nueve años de avisos del 112, de 2018 a 2026</h2>
-  <p class="intro">Estas son las cifras de toda la serie, de enero de 2018 a diciembre de 2026,<b id="t-msgs" hidden></b> y lo que dicen de la provincia: el peso del trabajo, los fallecidos, la violencia y los temporales.</p>
+  <p class="intro">Estas son las cifras de toda la serie, de enero de 2018 a diciembre de 2026,<b id="t-msgs" hidden></b> y lo que dicen de la provincia: el peso del trabajo, las horas de más riesgo, los fallecidos, la violencia, las estaciones y los temporales.</p>
   <div class="tiles">
     <div class="tile"><div class="n" id="t-inc"></div><div class="l">avisos de incidentes en Castilla-La Mancha</div></div>
     <div class="tile"><div class="n" id="t-cr"></div><div class="l">en la provincia de Ciudad Real</div></div>
@@ -305,6 +305,17 @@ footer h2{font-size:22px}
 
 
 
+
+<section class="piece" id="reloj">
+  <div class="sec-k">El reloj de las emergencias</div>
+  <h2>Mediodía y media tarde, las horas con más emergencias</h2>
+  <p class="intro">Según la hora que da el 112 para cada incidente, la provincia vive sus horas más intensas entre las once de la mañana y las dos de la tarde, con el pico de doce a una, y vuelve a subir de cinco a seis de la tarde. La madrugada, entre las dos y las cinco, es la franja más tranquila. Cambia el tipo para ver cómo se mueve el reloj.</p>
+  <div class="ctrls" id="clock-cats" role="group" aria-label="Tipo de aviso"></div>
+  <div class="grid2">
+    <div class="fig"><svg id="clock" role="img" aria-label="Avisos por hora del día"></svg></div>
+    <div class="fig"><p class="chart-t">Día de la semana</p><p class="chart-s" id="wk-s">Avisos en Ciudad Real según el día</p><svg id="week"></svg><p class="note" id="clock-note"></p></div>
+  </div>
+</section>
 
 <section class="piece" id="fallecidos">
   <div class="sec-k">Los fallecidos</div>
@@ -351,6 +362,15 @@ footer h2{font-size:22px}
 </section>
 
 
+
+<section class="piece" id="calendario">
+  <div class="sec-k">El calendario</div>
+  <h2>Cada estación tiene sus emergencias</h2>
+  <p class="intro">En Castilla-La Mancha, los incendios de viviendas alcanzan su máximo en diciembre, igual que las intoxicaciones por gas. Los avisos en el agua se concentran en julio y agosto, los taurinos en las fiestas de agosto y septiembre, y los de caza llegan con las monterías de otoño e invierno. Los planes de emergencia por el tiempo se activan sobre todo en junio y agosto, los meses de las tormentas. Cada fila se colorea respecto a su propio mes más intenso.</p>
+  <div class="ctrls" id="cal-scope" role="group" aria-label="Ámbito"></div>
+  <div class="scroll-x"><svg id="cal" role="img" aria-label="Calendario de avisos por tipo y mes"></svg></div>
+  <div class="callout" id="pool"></div>
+</section>
 
 <section class="piece" id="planes">
   <div class="sec-k">Los planes de emergencia</div>
@@ -642,6 +662,32 @@ const lm=Array(12).fill(0);lab.forEach(i=>lm[+i.d.slice(5,7)-1]++);
 const top2=[...lm].sort((a,b)=>b-a).slice(0,2);
 vbars('l-month',lm.map((v,i)=>({l:MES[i],v,hi:top2.includes(v),tip:`<b>${MES[i]}</b>${v} avisos laborales, 2018-2026`})));
 
+// ---------- RELOJ ----------
+const clockState={g:0};
+chips('clock-cats',GROUPS.map(g=>g[0]),i=>{clockState.g=i;drawClock()},0);
+function drawClock(){
+  const f=GROUPS[clockState.g][1];const L=cr.filter(i=>f(i.c));const H=Array(24).fill(0);L.forEach(i=>{if(i.h!=null&&i.h>=0)H[i.h]++});
+  const svg=$('clock');svg.innerHTML='';const S=440,cx=S/2,cy=S/2,r0=58,r1=180;svg.setAttribute('viewBox',`-20 -6 ${S+40} ${S+12}`);
+  const max=Math.max(...H);
+  [.5,1].forEach(t=>el('circle',{cx,cy,r:r0+(r1-r0)*t,fill:'none',stroke:'var(--line)','stroke-dasharray':'2 3'},svg));
+  const tot=H.reduce((a,b)=>a+b,0);const peak=H.indexOf(max);
+  H.forEach((v,h)=>{const a0=(h/24)*2*Math.PI-Math.PI/2+0.02,a1=((h+1)/24)*2*Math.PI-Math.PI/2-0.02;const r=r0+(r1-r0)*(v/max);
+    const p=`M${cx+r0*Math.cos(a0)},${cy+r0*Math.sin(a0)} L${cx+r*Math.cos(a0)},${cy+r*Math.sin(a0)} A${r},${r} 0 0 1 ${cx+r*Math.cos(a1)},${cy+r*Math.sin(a1)} L${cx+r0*Math.cos(a1)},${cy+r0*Math.sin(a1)} A${r0},${r0} 0 0 0 ${cx+r0*Math.cos(a0)},${cy+r0*Math.sin(a0)}Z`;
+    const pa=el('path',{d:p,fill:(h>=7&&h<21)?'var(--brand)':'var(--s3)'},svg);
+    hov(pa,`<b>De ${h} a ${h+1} h</b>${v} avisos · ${(100*v/tot).toFixed(1).replace('.',',')}%`);
+    if(h%3===0){const am=(h/24)*2*Math.PI-Math.PI/2;txt(svg,cx+(r1+18)*Math.cos(am),cy+(r1+18)*Math.sin(am)+4,`${h} h`,{'text-anchor':'middle',class:'lbl'})}
+  });
+  txt(svg,cx,cy-4,fmt(tot),{'text-anchor':'middle',class:'val'}).style.cssText='font-family:var(--display);font-size:26px;font-weight:600';
+  txt(svg,cx,cy+16,'avisos con hora',{'text-anchor':'middle'});
+  // semana
+  const W=Array(7).fill(0);L.forEach(i=>{W[(new Date(i.d+'T12:00').getDay()+6)%7]++});
+  const DN=['lun','mar','mié','jue','vie','sáb','dom'];const wmax=Math.max(...W);
+  vbars('week',W.map((v,i)=>({l:DN[i],v,hi:v===wmax,tip:`<b>${['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'][i]}</b>${v} avisos`})),{h:190});
+  const night=H.slice(0,6).reduce((a,b)=>a+b,0);
+  $('clock-note').textContent=`Hora punta: de ${peak} a ${peak+1} h, con ${max} avisos. Entre medianoche y las seis de la mañana se concentra el ${Math.round(100*night/tot)}% de los avisos. En azul claro, las horas nocturnas.`;
+}
+drawClock();
+
 // ---------- FALLECIDOS ----------
 (function(){
   const dead=cr.filter(i=>i.k>0);const N=dead.reduce((a,i)=>a+i.k,0);
@@ -701,6 +747,28 @@ vbars('l-month',lm.map((v,i)=>({l:MES[i],v,hi:top2.includes(v),tip:`<b>${MES[i]}
   const pv=PV.map((p,pi)=>{const L=clm.filter(r=>r[3]===pi&&(r[2]===SEG||r[6]));return{l:title(p),v:L.reduce((a,r)=>a+r[4],0),n:L.length}}).sort((a,b)=>b.v-a.v);
   hbars('vi-prov',pv.map(o=>({l:o.l,v:o.v,col:o.l==='Ciudad Real'?'var(--hot)':'var(--s3)',tip:`<b>${o.l}</b>${o.v} muertes en ${o.n} avisos por violencia`})),{lw:110});
 })();
+
+// ---------- CALENDARIO ----------
+const CALROWS=[['Incendios en viviendas',c=>c===ci('Incendio en vivienda')],['Gas e intoxicaciones',c=>c===ci('Gas e intoxicaciones')],['Tráfico',c=>c===ci('Tráfico')],['Laborales',c=>c===LAB],['Seguridad ciudadana',c=>c===ci('Seguridad ciudadana')],['Incendios industriales',c=>c===ci('Incendio industrial')],['Acuáticos y piscinas',c=>c===ci('Acuático')],['Deportivos y montaña',c=>c===ci('Deportivo')||c===ci('Rescate')],['Taurinos',c=>c===ci('Taurino')],['Caza',c=>c===ci('Caza')]];
+const calState={s:1};
+chips('cal-scope',['Ciudad Real','Castilla-La Mancha'],i=>{calState.s=i;drawCal()},1);
+function drawCal(){
+  const rows=calState.s===0?cr.map(i=>[i.d,i.c]):clm.map(r=>[r[0],r[2]]);
+  const PL=(calState.s===0?D.plans.filter(o=>o.scope.includes('Ciudad Real')):D.plans).map(o=>[o.s,-9]);
+  const ROWS=CALROWS.concat([['Planes por el tiempo',c=>c===-9]]);const allRows=rows.concat(PL);
+  const svg=$('cal');svg.innerHTML='';const lw=200,cw=58,ch=30,top=26,W=lw+cw*12,Hh=top+ROWS.length*ch+10;svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);svg.style.minWidth='640px';
+  MES.forEach((m,j)=>txt(svg,lw+j*cw+cw/2,16,m,{'text-anchor':'middle',class:'lbl'}));
+  ROWS.forEach(([name,f],r)=>{const v=Array(12).fill(0);allRows.forEach(([d,c])=>{if(f(c))v[+d.slice(5,7)-1]++});const yo=r===ROWS.length-1?6:0;const mx=Math.max(1,...v);const tot=v.reduce((a,b)=>a+b,0);
+    txt(svg,lw-10,top+r*ch+ch/2+4+yo,name,{'text-anchor':'end',class:'lbl'}).style.fontSize='13px';
+    txt(svg,lw-10,top+r*ch+ch/2+4,'',{});
+    v.forEach((x,j)=>{const k=x?Math.min(5,Math.floor(x/mx*5.999)):-1;const c=el('rect',{x:lw+j*cw+1,y:top+r*ch+1+yo,width:cw-2,height:ch-2,rx:3,fill:k<0?'var(--surface)':RAMP[k]},svg);
+      hov(c,`<b>${name} · ${MES[j]}</b>${x} ${f(-9)?'activacion'+(x===1?'':'es'):'aviso'+(x===1?'':'s')} · ${tot?Math.round(100*x/tot):0}% del año`)});
+  });
+}
+drawCal();
+const pool=cr.filter(i=>/piscina|alberca/i.test(i.x));const poolY={};pool.forEach(i=>{poolY[yr(i.d)]=(poolY[yr(i.d)]||0)+1});
+const poolMax=Object.entries(poolY).sort((a,b)=>b[1]-a[1])[0];
+$('pool').innerHTML=`<b>El verano de las piscinas.</b> En la provincia, ${pool.length} avisos del 112 hablan de piscinas o albercas, y dejan ${pool.reduce((s,i)=>s+i.k,0)} fallecidos. ${poolMax[0]} fue el peor año, con ${poolMax[1]} avisos.`;
 
 // ---------- PLANES ----------
 const PLN=D.plans, PHS=['Lluvia, tormentas e inundaciones','Viento','Nieve y hielo','Calor','Sin especificar'];
