@@ -378,7 +378,7 @@ footer h2{font-size:22px}
 <section class="piece" id="buscador">
   <div class="sec-k">Tu pueblo</div>
   <h2>¿Qué ha contado el 112 de tu pueblo?</h2>
-  <p class="intro">Busca por municipio, por tipo de aviso o por cualquier palabra. Están los <strong id="b-n"></strong> avisos de la provincia desde enero de 2018, del más reciente al más antiguo, junto con los planes de emergencia que se activaron en la provincia.</p>
+  <p class="intro">Elige tu municipio, un tipo de aviso o escribe cualquier palabra para ver los <strong id="b-n"></strong> avisos de la provincia desde enero de 2018.</p>
   <div class="finder">
     <label for="f-muni">Municipio<select id="f-muni"></select></label>
     <label for="f-cat">Tipo<select id="f-cat"></select></label>
@@ -796,7 +796,7 @@ const fq=$('f-q');let shown=25;
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const sorted=crB.slice().sort((a,b)=>b.d.localeCompare(a.d));
 function filtered(){const m=fm.value,c=fc.value,q=norm(fq.value.trim());return sorted.filter(i=>(!m||i.m===m)&&(!c||(c==='fire'?isFire(i.c):i.c===+c))&&(!q||norm(i.x+' '+(i.m||'')+' '+i.r.join(' ')+' '+(i.a||[]).join(' ')).includes(q)))}
-function render(){const L=filtered();const k=L.reduce((s,i)=>s+i.k,0);
+function render(){if(!fm.value&&!fc.value&&!fq.value.trim()){$('f-sum').innerHTML='';$('f-list').innerHTML='';$('f-more').hidden=true;return}const L=filtered();const k=L.reduce((s,i)=>s+i.k,0);
   $('f-sum').innerHTML=L.length?`<b>${fmt(L.length)}</b> aviso${L.length===1?'':'s'}${fm.value?' en '+esc(fm.value):''}${k?` · <b>${k}</b> fallecido${k===1?'':'s'}`:''}`:'Ningún aviso con esos filtros. Prueba con otra palabra o con toda la provincia.';
   $('f-list').innerHTML=L.slice(0,shown).map(i=>`<div class="item"><div class="dt"><b>${fd(i.d)}</b>${i.h!=null?String(i.h).padStart(2,'0')+' h':''}</div><div><div class="ty">${CATS[i.c]} · ${esc(i.m||'Provincia')}${i.k?`<span class="k">${i.k} fallecido${i.k===1?'':'s'}</span>`:''}</div><p>${esc(i.x.replace(/^:\s*⏰.*?\)\s*/,''))}</p>${(i.a||[]).map(a=>`<div class="amp">Ampliación: ${esc(a)}</div>`).join('')}</div></div>`).join('');
   $('f-more').hidden=L.length<=shown;}
